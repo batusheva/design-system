@@ -29,6 +29,7 @@ if (demoButton) {
             'state-focus',
             'size-small',
             'size-large',
+            'size-default',
             'style-outline'
         );
 
@@ -38,7 +39,9 @@ if (demoButton) {
         }
 
         // Размер
-        if (size !== 'default') {
+        if (size === 'default') {
+            demoButton.classList.add('size-default');
+        } else {
             demoButton.classList.add(`size-${size}`);
         }
 
@@ -110,3 +113,18 @@ document.querySelectorAll('.swatch').forEach(s => {
     });
 });
 
+const playgroundInput = document.getElementById('playgroundInput');
+const playgroundStyle = document.getElementById('playgroundStyle');
+const playgroundOutput = document.getElementById('playgroundOutput');
+
+if (playgroundInput && playgroundStyle && playgroundOutput) {
+    function updatePlayground() {
+        playgroundOutput.textContent = playgroundInput.value || 'Your text will appear here';
+        playgroundOutput.className = playgroundStyle.value;
+    }
+
+    playgroundInput.addEventListener('input', updatePlayground);
+    playgroundStyle.addEventListener('change', updatePlayground);
+
+    updatePlayground();
+}

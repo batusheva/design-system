@@ -1,0 +1,482 @@
+
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+  <title>BN Design System — Typography</title>
+</head>
+
+<body>
+<div class="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div>
+        <div class="brand-mark">BN</div>
+        <div class="brand-name">Design System</div>
+      </div>
+    </div>
+
+    <div class="search">
+      <span>Введите текст</span>
+      <span>⌕</span>
+    </div>
+
+    <nav>
+      <div class="nav-group">
+        <div class="nav-heading">
+          Styleguide <span class="chevron">⌃</span>
+        </div>
+        <div class="nav-sub">
+          <a class="nav-link" href="index.html">Colors</a>
+          <a class="nav-link active" href="typography.html">Typography</a>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-heading">
+          Components <span class="chevron">⌃</span>
+        </div>
+        <div class="nav-sub">
+
+          <div class="nav-heading" style="font-size:17px;margin:13px 0 5px">
+            Atom <span class="chevron">⌃</span>
+          </div>
+          <a class="nav-link" href="#icons">Icons</a>
+          <a class="nav-link" href="#radiobutton">Radiobutton</a>
+          <a class="nav-link" href="#checkbox">Checkbox</a>
+          <a class="nav-link" href="#toggle">Toggle</a>
+
+          <div class="nav-heading" style="font-size:17px;margin:13px 0 5px">
+            Molecule <span class="chevron">⌃</span>
+          </div>
+          <a class="nav-link" href="#badges">Badges</a>
+          <a class="nav-link" href="buttons.html">Buttons</a>
+          <a class="nav-link" href="#chips">Chips</a>
+          <a class="nav-link" href="#input">Input</a>
+          <a class="nav-link" href="#select">Select</a>
+          <a class="nav-link" href="#textarea">Text area</a>
+
+          <div class="nav-heading" style="font-size:17px;margin:13px 0 5px">
+            Organism <span class="chevron">⌃</span>
+          </div>
+          <a class="nav-link" href="#table">Table</a>
+          <a class="nav-link" href="#modals">Modals</a>
+          <a class="nav-link" href="#datepicker">Date picker</a>
+          <a class="nav-link" href="#uploader">File uploader</a>
+
+        </div>
+      </div>
+    </nav>
+
+    <a class="figma-link"
+       href="https://www.figma.com/design/VcT1dkcrr0aIZUdzHJV1p/ДС.-Нагаева.-Батушева?node-id=0-1"
+       target="_blank"
+       rel="noreferrer">
+      Go to Figma&nbsp; →
+    </a>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+
+    <!-- Mobile navigation -->
+    <div class="mobile-nav">
+      <a href="index.html">Colors</a>
+      <a class="active" href="typography.html">Typography</a>
+      <a href="buttons.html">Buttons</a>
+    </div>
+
+    <div class="content">
+
+      <!-- Page banner -->
+      <header class="page-banner">
+        <h1>Typography</h1>
+      </header>
+
+      <!-- Intro -->
+      <div class="intro">
+        <div class="eyebrow">Styleguide / Typography</div>
+        <h2>Типографика задаёт характер интерфейса</h2>
+        <p>
+          Типографическая система помогает выстраивать визуальную
+          иерархию, делать информацию понятной и поддерживать
+          единый стиль всех элементов интерфейса.
+        </p>
+      </div>
+
+      <!-- 01 / Font family -->
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">01 / Font family</div>
+            <h2>Семейство шрифтов</h2>
+            <p>
+              В основе типографики используется Manrope —
+              современный шрифт с хорошей читаемостью
+              в интерфейсах и на разных размерах.
+            </p>
+          </div>
+        </div>
+
+        <div class="font-family-card">
+          <div class="font-family-info">
+            <div class="font-family-name">Manrope</div>
+            <div class="font-family-description">
+              Основное семейство шрифтов
+            </div>
+          </div>
+
+          <div class="font-family-example">
+            <div class="font-example-large">Aa Бб</div>
+            <div class="font-example-alphabet">
+              ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>
+              abcdefghijklmnopqrstuvwxyz<br>
+              0123456789
+            </div>
+          </div>
+
+          <div class="font-weights">
+            <div class="font-weight-item">
+              <span class="weight-regular">Regular</span>
+              <span>400</span>
+            </div>
+            <div class="font-weight-item">
+              <span class="weight-medium">Medium</span>
+              <span>500</span>
+            </div>
+            <div class="font-weight-item">
+              <span class="weight-semibold">SemiBold</span>
+              <span>600</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 / Type scale -->
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">02 / Type scale</div>
+            <h2>Система текстовых стилей</h2>
+            <p>
+              Набор готовых стилей для разных уровней информации.
+              Каждый стиль имеет фиксированные параметры размера,
+              межстрочного интервала и начертания.
+            </p>
+          </div>
+          <span class="section-kicker">11 TEXT STYLES</span>
+        </div>
+
+        <!-- Headings -->
+        <div class="type-category">
+          <div class="type-category-heading">
+            <div>
+              <h3>Заголовки / Headings</h3>
+              <p>
+                Для названий страниц, разделов и визуальных акцентов.
+                Помогают выстраивать иерархию контента.
+              </p>
+            </div>
+            <span class="type-category-count">06 styles</span>
+          </div>
+
+          <div class="type-list">
+
+            <div class="type-card">
+              <div class="type-preview">
+                <span class="type-sample heading-xxl">Heading XXL</span>
+              </div>
+              <div class="type-meta">
+                <strong>Heading XXL</strong>
+                <span>96 px / 112 px</span>
+                <span>SemiBold · 600</span>
+              </div>
+            </div>
+
+            <div class="type-card">
+              <div class="type-preview">
+                <span class="type-sample heading-xl">Heading XL</span>
+              </div>
+              <div class="type-meta">
+                <strong>Heading XL</strong>
+                <span>48 px / 64 px</span>
+                <span>SemiBold · 600</span>
+              </div>
+            </div>
+
+            <div class="type-card">
+              <div class="type-preview">
+                <span class="type-sample heading-l">Heading L</span>
+              </div>
+              <div class="type-meta">
+                <strong>Heading L</strong>
+                <span>40 px / 48 px</span>
+                <span>SemiBold · 600</span>
+              </div>
+            </div>
+
+            <div class="type-card">
+              <div class="type-preview">
+                <span class="type-sample heading-m">Heading M</span>
+              </div>
+              <div class="type-meta">
+                <strong>Heading M</strong>
+                <span>32 px / 40 px</span>
+                <span>SemiBold · 600</span>
+              </div>
+            </div>
+
+            <div class="type-card">
+              <div class="type-preview">
+                <span class="type-sample heading-s">Heading S</span>
+              </div>
+              <div class="type-meta">
+                <strong>Heading S</strong>
+                <span>24 px / 28 px</span>
+                <span>SemiBold · 600</span>
+              </div>
+            </div>
+
+            <div class="type-card">
+              <div class="type-preview">
+                <span class="type-sample heading-xs">Heading XS</span>
+              </div>
+              <div class="type-meta">
+                <strong>Heading XS</strong>
+                <span>16 px / 22 px</span>
+                <span>SemiBold · 600</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Body -->
+        <div class="type-category">
+          <div class="type-category-heading">
+            <div>
+              <h3>Основной текст / Body</h3>
+              <p>
+                Для параграфов, описаний и длинного чтения.
+                Приоритет — комфортное восприятие и читаемость.
+              </p>
+            </div>
+            <span class="type-category-count">03 styles</span>
+          </div>
+
+          <div class="type-list">
+
+            <div class="type-card">
+              <div class="type-preview">
+                <span class="type-sample body-l">
+                  Body L — пример основного текста
+                </span>
+              </div>
+              <div class="type-meta">
+                <strong>Body L</strong>
+                <span>20 px / 28 px</span>
+                <span>Medium · 500</span>
+              </div>
+            </div>
+
+            <div class="type-card">
+              <div class="type-preview">
+                <span class="type-sample body-m">
+                  Body M — пример основного текста
+                </span>
+              </div>
+              <div class="type-meta">
+                <strong>Body M</strong>
+                <span>16 px / 24 px</span>
+                <span>Medium · 500</span>
+              </div>
+            </div>
+
+            <div class="type-card">
+              <div class="type-preview">
+                <span class="type-sample body-s">
+                  Body S — пример основного текста
+                </span>
+              </div>
+              <div class="type-meta">
+                <strong>Body S</strong>
+                <span>14 px / 20 px</span>
+                <span>Medium · 500</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Captions -->
+        <div class="type-category">
+          <div class="type-category-heading">
+            <div>
+              <h3>Вспомогательный текст / Caption</h3>
+              <p>
+                Для подписей к полям, меток, сносок,
+                дат и дополнительной информации.
+              </p>
+            </div>
+            <span class="type-category-count">02 styles</span>
+          </div>
+
+          <div class="type-list">
+
+            <div class="type-card">
+              <div class="type-preview">
+                <span class="type-sample caption-m">
+                  Caption M — вспомогательная информация
+                </span>
+              </div>
+              <div class="type-meta">
+                <strong>Caption M</strong>
+                <span>12 px / 16 px</span>
+                <span>Regular · 400</span>
+              </div>
+            </div>
+
+            <div class="type-card">
+              <div class="type-preview">
+                <span class="type-sample caption-s">
+                  Caption S — дополнительная подпись
+                </span>
+              </div>
+              <div class="type-meta">
+                <strong>Caption S</strong>
+                <span>10 px / 12 px</span>
+                <span>Regular · 400</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 / Text hierarchy -->
+      <section class="content-section" id="playground">
+    <div class="section-heading">
+        <div class="eyebrow">03 / Test playground</div>
+        <h2>Проверка стилей текста</h2>
+    </div>
+
+    <p class="section-description">
+        Введите свой текст, выберите типографический стиль и посмотрите, как он будет выглядеть.
+    </p>
+
+    <div class="text-playground">
+        <div class="playground-controls">
+            <label for="playgroundInput">Ваш текст</label>
+            <textarea
+                id="playgroundInput"
+                placeholder="Введите текст..."
+                rows="3"
+            >Съешь ещё этих мягких французских булок, да выпей чаю.</textarea>
+
+            <label for="playgroundStyle">Стиль текста</label>
+            <select id="playgroundStyle">
+                <optgroup label="Заголовки">
+                    <option value="heading-xxl">Заголовок XXL</option>
+                    <option value="heading-xl">Заголовок XL</option>
+                    <option value="heading-l">Заголовок L</option>
+                    <option value="heading-m">Заголовок M</option>
+                    <option value="heading-s">Заголовок S</option>
+                    <option value="heading-xs">Заголовок XS</option>
+                </optgroup>
+
+                <optgroup label="Основной текст">
+                    <option value="body-l">Основной текст L</option>
+                    <option value="body-m" selected>Основной текст M</option>
+                    <option value="body-s">Основной текст S</option>
+                </optgroup>
+
+                <optgroup label="Вспомогательный текст">
+                    <option value="caption-m">Вспомогательный текст M</option>
+                    <option value="caption-s">Вспомогательный текст S</option>
+                </optgroup>
+            </select>
+        </div>
+
+        <div class="playground-preview">
+            <span class="playground-preview-label">Предпросмотр</span>
+            <div id="playgroundOutput" class="body-m">
+                Съешь ещё этих мягких французских булок, да выпей чаю.
+            </div>
+        </div>
+    </div>
+</section>
+
+      <!-- 04 / Usage guidelines -->
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">04 / Usage guidelines</div>
+            <h2>Правила использования</h2>
+            <p>
+              Рекомендации помогают сохранять единообразие
+              и читаемость текста во всех частях интерфейса.
+            </p>
+          </div>
+        </div>
+
+        <div class="guidelines-grid">
+
+          <div class="guideline-card">
+            <div class="guideline-number">01</div>
+            <h3>Заголовки</h3>
+            <p>
+              Используйте разные уровни заголовков для обозначения
+              структуры страницы. Соблюдайте последовательность
+              и не пропускайте уровни без необходимости.
+            </p>
+          </div>
+
+          <div class="guideline-card">
+            <div class="guideline-number">02</div>
+            <h3>Основной текст</h3>
+            <p>
+              Выбирайте Body в зависимости от объёма и назначения
+              информации. Для длинного чтения отдавайте предпочтение
+              более комфортным размерам.
+            </p>
+          </div>
+
+          <div class="guideline-card">
+            <div class="guideline-number">03</div>
+            <h3>Вспомогательный текст</h3>
+            <p>
+              Используйте Caption для второстепенной информации.
+              Не применяйте мелкие размеры для важных сообщений
+              и ключевых действий.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div>
+        <div class="brand-mark">BN</div>
+        <div class="brand-name">Design System</div>
+      </div>
+
+      <small>
+        Olga Batusheva and Inna Nagaeva<br>
+        © 2026. All rights reserved
+      </small>
+    </footer>
+
+  </main>
+</div>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>
