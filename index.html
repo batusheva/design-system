@@ -1,0 +1,233 @@
+
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BN Design System — Colors</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/script.js" defer></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div>
+        <div class="brand-mark">BN</div>
+        <div class="brand-name">Design System</div>
+      </div>
+    </div>
+
+    <div class="search"><span>Введите текст</span><span>⌕</span></div>
+
+    <nav>
+      <div class="nav-group">
+        <div class="nav-heading">Styleguide <span class="chevron">⌃</span></div>
+        <div class="nav-sub">
+          <a class="nav-link active" href="index.html">Colors</a>
+          <a class="nav-link" href="#typography">Typography</a>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-heading">Components <span class="chevron">⌃</span></div>
+        <div class="nav-sub">
+          <div class="nav-heading" style="font-size:17px;margin:13px 0 5px">Atom <span class="chevron">⌃</span></div>
+          <a class="nav-link" href="#icons">Icons</a>
+          <a class="nav-link" href="#radiobutton">Radiobutton</a>
+          <a class="nav-link" href="#checkbox">Checkbox</a>
+          <a class="nav-link" href="#toggle">Toggle</a>
+
+          <div class="nav-heading" style="font-size:17px;margin:13px 0 5px">Molecule <span class="chevron">⌃</span></div>
+          <a class="nav-link" href="#badges">Badges</a>
+          <a class="nav-link" href="buttons.html">Buttons</a>
+          <a class="nav-link" href="#chips">Chips</a>
+          <a class="nav-link" href="#input">Input</a>
+          <a class="nav-link" href="#select">Select</a>
+          <a class="nav-link" href="#textarea">Text area</a>
+
+          <div class="nav-heading" style="font-size:17px;margin:13px 0 5px">Organism <span class="chevron">⌃</span></div>
+          <a class="nav-link" href="#table">Table</a>
+          <a class="nav-link" href="#modals">Modals</a>
+          <a class="nav-link" href="#datepicker">Date picker</a>
+          <a class="nav-link" href="#uploader">File uploader</a>
+        </div>
+      </div>
+    </nav>
+
+    <a class="figma-link" href="https://www.figma.com/design/VcT1dkcrr0aIZUdzHJV1p/ДС.-Нагаева.-Батушева?node-id=0-1" target="_blank" rel="noreferrer">Go to Figma&nbsp; →</a>
+  </aside>
+
+
+  <!-- Кнопки сверху, потом УДАЛИТЬ!!!!!!-->
+  <main class="main">
+    <div class="mobile-nav">
+      <a class="active" href="index.html">Colors</a>
+      <a href="buttons.html">Buttons</a>
+    </div>
+
+
+    <div class="content">
+      <header class="page-banner"><h1>Colors</h1></header>
+
+      <div class="intro">
+        <div class="eyebrow">Styleguide / Foundations</div>
+        <h2>Цвет задаёт характер интерфейса</h2>
+        <p>Основные цвета формируют визуальный язык системы, помогают расставлять акценты и поддерживают целостность всех компонентов.</p>
+      </div>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">01 / Main color</div>
+            <h2>Primary</h2>
+            <p>Главный цвет системы — для ключевых действий, активных состояний и важных акцентов.</p>
+          </div>
+          <span class="section-kicker">CORE PALETTE</span>
+        </div>
+
+        <div class="primary-feature">
+          <div class="feature-copy">
+            <div class="eyebrow">The signature color</div>
+            <h2>Выразительный.<br>Узнаваемый. Ваш.</h2>
+            <p>Primary ведёт пользователя по интерфейсу и помогает выделить главное. Его насыщенность создаёт фирменный акцент, а светлые оттенки поддерживают композицию.</p>
+            <div class="feature-meta">
+              <span class="pill">Actions</span>
+              <span class="pill">Active states</span>
+              <span class="pill">Highlights</span>
+            </div>
+          </div>
+
+          <div class="color-art">
+            <div class="orb-ring"></div>
+            <div class="orb"></div>
+            <div class="orb-dot"></div>
+          </div>
+        </div>
+
+        <div class="palette-panel" style="margin-top:15px">
+          <div class="palette-row">
+            <button class="swatch main-swatch swatch-primary-850" data-color="--primary-850" aria-label="Primary 850"></button>
+            <button class="swatch swatch-primary-1000" data-color="--primary-1000" aria-label="Primary 1000"></button>
+            <button class="swatch swatch-primary-700" data-color="--primary-700" aria-label="Primary 700"></button>
+            <button class="swatch swatch-primary-600" data-color="--primary-600" aria-label="Primary 600"></button>
+            <button class="swatch swatch-primary-400" data-color="--primary-400" aria-label="Primary 400"></button>
+            <button class="swatch light swatch-primary-200" data-color="--primary-200" aria-label="Primary 200"></button>
+          </div>
+          <div class="swatch-label">
+            <span>Primary scale</span>
+            <span>Нажми на оттенок, чтобы скопировать HEX</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">02 / Supporting color</div>
+            <h2>Secondary</h2>
+            <p>Дополнительный цвет добавляет глубину и разнообразие, не перетягивая внимание с основного действия.</p>
+          </div>
+          <span class="section-kicker">ACCENT PALETTE</span>
+        </div>
+
+        <div class="secondary-layout">
+          <div class="secondary-note">
+            <div class="mini-orb"></div>
+            <h3>Второй голос палитры</h3>
+            <p>Используется дозированно: для альтернативных акцентов, небольших выделений и декоративных деталей.</p>
+          </div>
+
+          <div class="secondary-swatches">
+            <div style="width:100%"> 
+              <div class="palette-row">
+                <button class="swatch main-swatch swatch-secondary-900" data-color="--secondary-900" aria-label="Secondary 900"></button>
+                <button class="swatch swatch-secondary-1000" data-color="--secondary-1000" aria-label="Secondary 800"></button>
+                <button class="swatch swatch-secondary-600" data-color="--secondary-600" aria-label="Secondary 600"></button>
+                <button class="swatch swatch-secondary-400" data-color="--secondary-400" aria-label="Secondary 400"></button>
+                <button class="swatch light swatch-secondary-200" data-color="--secondary-200" aria-label="Secondary 200"></button>
+              </div>
+              <div class="swatch-label">
+                <span>Secondary scale</span>
+                <span>Accent</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">03 / In context</div>
+            <h2>Цвета в интерфейсе</h2>
+            <p>Не просто палитра, а сочетание ролей: основной цвет ведёт к действию, дополнительный поддерживает акцент.</p>
+          </div>
+        </div>
+
+        <div class="context-card">
+          <div class="context-copy">
+            <h3>Один визуальный язык — разные роли</h3>
+            <p>Посмотри, как Primary и Secondary работают вместе в небольшом примере интерфейса. Это демонстрация принципа, а не отдельный продуктовый экран.</p>
+            <div class="note-line"><span class="note-dot"></span><span>Primary — главное действие и активное состояние.</span></div>
+            <div class="note-line"><span class="note-dot"></span><span>Secondary — поддерживающий акцент.</span></div>
+          </div>
+
+          <div class="mock-ui">
+            <div class="mock-top">
+              <span class="mock-logo">BN / Studio</span>
+              <span class="mock-status">New collection</span>
+            </div>
+            <h3>Make space<br>for good ideas.</h3>
+            <p>Пример сочетания фирменных цветов в интерфейсе.</p>
+            <div class="actions">
+              <button class="btn">Explore system</button>
+              <button class="btn secondary">Learn more</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">04 / Supporting tones</div>
+            <h2>Нейтральная палитра</h2>
+            <p>Спокойная основа для текста, фона и разделителей — она помогает основным цветам оставаться заметными.</p>
+          </div>
+        </div>
+
+        <div class="palette-panel">
+          <div class="neutral-row">
+            <div class="neutral-chip neutral-900 swatch" data-color="--neutral-900"></div>
+            <div class="neutral-chip neutral-700 swatch" data-color="--neutral-700"></div>
+            <div class="neutral-chip neutral-500 swatch" data-color="--neutral-500"></div>
+            <div class="neutral-chip neutral-300 swatch" data-color="--neutral-300"></div>
+            <div class="neutral-chip neutral-150 swatch" data-color="--neutral-150"></div>
+            <div class="neutral-chip neutral-white swatch" data-color="--neutral-white"></div>
+        </div>
+          <div class="neutral-labels">
+            <span>Ink</span>
+            <span>Slate</span>
+            <span>Muted</span>
+            <span>Border</span>
+            <span>Surface</span>
+            <span>White</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <div>
+        <div class="brand-mark">BN</div>
+        <div class="brand-name">Design System</div>
+      </div>
+      <small>Olga Batusheva and Inna Nagaeva<br>© 2026. All rights reserved</small>
+    </footer>
+  </main>
+</div>
+
+<div class="toast" id="toast">HEX скопирован</div>
+</body>
+</html>

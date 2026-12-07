@@ -1,0 +1,294 @@
+
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/style.css">
+<title>BN Design System — Buttons</title>
+</head>
+
+<body>
+<div class="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div>
+        <div class="brand-mark">BN</div>
+        <div class="brand-name">Design System</div>
+      </div>
+    </div>
+
+    <div class="search">
+      <span>Введите текст</span>
+      <span>⌕</span>
+    </div>
+
+    <nav>
+      <div class="nav-group">
+        <div class="nav-heading">Styleguide <span class="chevron">⌃</span></div>
+        <div class="nav-sub">
+          <a class="nav-link" href="index.html">Colors</a>
+          <a class="nav-link" href="#typography">Typography</a>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-heading">Components <span class="chevron">⌃</span></div>
+        <div class="nav-sub">
+
+          <div class="nav-heading" style="font-size:17px;margin:13px 0 5px">
+            Atom <span class="chevron">⌃</span>
+          </div>
+          <a class="nav-link" href="#icons">Icons</a>
+          <a class="nav-link" href="#radiobutton">Radiobutton</a>
+          <a class="nav-link" href="#checkbox">Checkbox</a>
+          <a class="nav-link" href="#toggle">Toggle</a>
+
+          <div class="nav-heading" style="font-size:17px;margin:13px 0 5px">
+            Molecule <span class="chevron">⌃</span>
+          </div>
+          <a class="nav-link" href="#badges">Badges</a>
+          <a class="nav-link active" href="buttons.html">Buttons</a>
+          <a class="nav-link" href="#chips">Chips</a>
+          <a class="nav-link" href="#input">Input</a>
+          <a class="nav-link" href="#select">Select</a>
+          <a class="nav-link" href="#textarea">Text area</a>
+
+          <div class="nav-heading" style="font-size:17px;margin:13px 0 5px">
+            Organism <span class="chevron">⌃</span>
+          </div>
+          <a class="nav-link" href="#table">Table</a>
+          <a class="nav-link" href="#modals">Modals</a>
+          <a class="nav-link" href="#datepicker">Date picker</a>
+          <a class="nav-link" href="#uploader">File uploader</a>
+
+        </div>
+      </div>
+    </nav>
+
+    <a class="figma-link"
+       href="https://www.figma.com/design/VcT1dkcrr0aIZUdzHJV1p/ДС.-Нагаева.-Батушева?node-id=0-1"
+       target="_blank"
+       rel="noreferrer">
+      Go to Figma&nbsp; →
+    </a>
+  </aside>
+
+
+  <!-- Main -->
+  <main class="main">
+
+    <!-- Mobile navigation -->
+    <div class="mobile-nav">
+      <a href="index.html">Colors</a>
+      <a class="active" href="buttons.html">Buttons</a>
+    </div>
+
+    <!-- Buttons page -->
+    <div class="content">
+
+      <header class="page-banner">
+        <h1>Buttons</h1>
+      </header>
+
+      <div class="intro">
+        <div class="eyebrow">Components / Molecules</div>
+        <h2>Действие начинается с кнопки</h2>
+        <p>
+          Кнопки помогают запускать действия и направлять пользователя.
+          Их визуальная иерархия показывает, какое действие главное,
+          а какое — дополнительное.
+        </p>
+      </div>
+
+
+      <!-- 01 / Component playground -->
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">01 / Component playground</div>
+            <h2>Настрой свой Button</h2>
+            <p>
+              Измени параметры и посмотри, как меняется компонент.
+              Настройки влияют на демонстрацию справа.
+            </p>
+          </div>
+          <span class="section-kicker">LIVE PREVIEW</span>
+        </div>
+
+        <div class="playground">
+
+          <div class="preview">
+            <div class="preview-top">Live component preview</div>
+
+            <div class="preview-stage">
+              <button class="demo-button" id="demoButton">Button</button>
+            </div>
+
+            <div class="preview-caption">
+              Предпросмотр выбранного варианта
+            </div>
+          </div>
+
+          <div class="controls">
+
+            <div class="control">
+              <label for="stateSelect">State</label>
+              <select id="stateSelect">
+                <option value="default">Default</option>
+                <option value="hover">Hover</option>
+                <option value="active">Active</option>
+                <option value="disabled">Disabled</option>
+                <option value="focus">Focus</option>
+              </select>
+            </div>
+
+            <div class="control">
+              <label for="sizeSelect">Size</label>
+              <select id="sizeSelect">
+                <option value="default">Default</option>
+                <option value="small">Small</option>
+                <option value="large">Large</option>
+              </select>
+            </div>
+
+            <div class="control">
+              <label for="styleSelect">Style</label>
+              <select id="styleSelect">
+                <option value="primary-900">Primary</option>
+                <option value="outline">Outline</option>
+              </select>
+            </div>
+
+            <div class="check-row">
+              <label for="counterToggle">Show counter</label>
+              <input class="switch" id="counterToggle" type="checkbox">
+            </div>
+
+            <div class="check-row">
+              <label for="leftIconToggle">Show left icon</label>
+              <input class="switch" id="leftIconToggle" type="checkbox">
+            </div>
+
+            <div class="check-row">
+              <label for="rightIconToggle">Show right icon</label>
+              <input class="switch" id="rightIconToggle" type="checkbox">
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+
+      <!-- 02 / Interaction states -->
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">02 / Interaction states</div>
+            <h2>Состояния компонента</h2>
+            <p>
+              Один компонент — разные визуальные реакции
+              на действия пользователя.
+            </p>
+          </div>
+        </div>
+
+        <div class="states">
+          <div class="state-list">
+
+            <div class="state-item">
+              <div class="state-name">Default</div>
+              <button class="state-sample">Button</button>
+            </div>
+
+            <div class="state-item">
+              <div class="state-name">Hover</div>
+              <button class="state-sample hover">Button</button>
+            </div>
+
+            <div class="state-item">
+              <div class="state-name">Active</div>
+              <button class="state-sample active">Button</button>
+            </div>
+
+            <div class="state-item">
+              <div class="state-name">Disabled</div>
+              <button class="state-sample disabled" disabled>Button</button>
+            </div>
+
+            <div class="state-item">
+              <div class="state-name">Focus</div>
+              <button class="state-sample focus">Button</button>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="info-grid">
+
+          <div class="info">
+            <strong>Default & Hover</strong>
+            <p>
+              Базовое состояние и реакция на наведение помогают
+              показать интерактивность элемента.
+            </p>
+          </div>
+
+          <div class="info">
+            <strong>Active & Disabled</strong>
+            <p>
+              Active подтверждает нажатие, Disabled обозначает
+              временную недоступность действия.
+            </p>
+          </div>
+
+          <div class="info">
+            <strong>Focus</strong>
+            <p>
+              Видимый контур помогает ориентироваться
+              при клавиатурной навигации.
+            </p>
+          </div>
+
+          <div class="info">
+            <strong>Consistency</strong>
+            <p>
+              Сохраняй одинаковую логику состояний
+              во всех компонентах системы.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div>
+        <div class="brand-mark">BN</div>
+        <div class="brand-name">Design System</div>
+      </div>
+
+      <small>
+        Olga Batusheva and Inna Nagaeva<br>
+        © 2026. All rights reserved
+      </small>
+    </footer>
+
+  </main>
+</div>
+
+
+<!-- Toast -->
+<div class="toast" id="toast">HEX скопирован</div>
+
+
+<!-- JavaScript -->
+<script src="js/script.js"></script>
+
+</body>
+</html>
