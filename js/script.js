@@ -301,3 +301,29 @@ if (demoIconButton) {
 
     updateIconButton();
 }
+
+
+// ==========================================
+// SMOOTH PAGE TRANSITIONS
+// Мягкое затухание при переходе между страницами
+// ==========================================
+
+document.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (!link) return;
+
+    const href = link.getAttribute('href');
+    const isInternal = href && /\.html(#.*)?$/.test(href) && link.target !== '_blank';
+    if (!isInternal || event.metaKey || event.ctrlKey || event.shiftKey) return;
+
+    const current = location.pathname.split('/').pop();
+    if (href === current) return;
+
+    event.preventDefault();
+    document.body.classList.add('page-leave');
+    setTimeout(() => { location.href = href; }, 240);
+});
+
+window.addEventListener('pageshow', () => {
+    document.body.classList.remove('page-leave');
+});

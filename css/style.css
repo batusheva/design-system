@@ -152,13 +152,20 @@ body {
 }
 
 .main {
-  animation: page-fade .45s ease-out both;
+  animation: page-fade .6s cubic-bezier(.22, .61, .36, 1) both;
+}
+
+body.page-leave .main {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .25s ease, transform .25s ease;
+  animation: none;
 }
 
 @keyframes page-fade {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(14px);
   }
 
   to {
@@ -253,29 +260,16 @@ select {
   font: inherit;
 }
 
-/* Scrollbar */
+/* Scrollbar — скрыт, прокрутка сохраняется */
 
 * {
-  scrollbar-width: thin;
-  scrollbar-color: var(--primary-50) transparent;
+  scrollbar-width: none;
 }
 
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--primary-50);
-  border-radius: 10px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--primary-60);
+  width: 0;
+  height: 0;
+  display: none;
 }
 
 .app {
@@ -369,6 +363,10 @@ select {
 
 .nav-heading.collapsed .chevron {
   transform: rotate(180deg);
+}
+
+.nav-heading .chevron {
+  color: var(--primary-90);
 }
 
 .nav-hidden {
@@ -984,7 +982,7 @@ p {
   white-space: nowrap;
 }
 
-keyframes float-dot {
+@keyframes float-dot {
   0%, 100% {
     transform: translateY(0);
   }
@@ -994,7 +992,7 @@ keyframes float-dot {
   }
 }
 
-keyframes float {
+@keyframes float {
   0%, 100% {
     transform: translateY(0) rotate(-18deg);
   }
@@ -1511,8 +1509,13 @@ select {
   width: 100%;
   border: 1px solid var(--neutral-30);
   border-radius: 8px;
-  padding: 9px 32px 9px 11px;
-  background: var(--neutral-0);
+  padding: 9px 36px 9px 11px;
+  background-color: var(--neutral-0);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M6 9l6 6 6-6' stroke='%238077E0' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  appearance: none;
+  -webkit-appearance: none;
   color: var(--primary-70);
   font-size: 12px;
   outline: none;
@@ -1559,7 +1562,7 @@ select {
 }
 
 .states {
-  background: var(--neutral-10);
+  background: var(--primary-20);
   border-radius: 20px;
   padding: 22px;
   margin-top: 22px;
@@ -1574,6 +1577,18 @@ select {
 .state-item {
   text-align: center;
   min-width: 0;
+}
+
+.state-item .demo-button {
+  transition: transform .2s ease;
+}
+
+.state-item:hover .demo-button:not(:disabled) {
+  transform: translateY(-4px);
+}
+
+.state-item:hover .demo-button:disabled {
+  transform: translateY(-2px);
 }
 
 .state-name {
@@ -1608,13 +1623,14 @@ select {
 }
 
 .info {
-  border-left: 2px solid var(--neutral-30);
+  border-left: 2px solid var(--primary-90);
   padding: 4px 0 4px 13px;
 }
 
 .info strong {
   display: block;
   font-size: 12px;
+  color: var(--primary-90);
   margin-bottom: 5px;
 }
 
@@ -1626,8 +1642,9 @@ select {
   background: var(--primary-90);
   color: var(--neutral-0);
   padding: 36px 52px;
+  min-height: 252px;
   display: flex;
-  align-items: end;
+  align-items: center;
   justify-content: space-between;
   gap: 24px;
 }
@@ -2298,10 +2315,10 @@ media (max-width: 680px) {
 .playground-controls textarea,
 .playground-controls select {
     width: 100%;
-    padding: 12px 14px;
+    padding: 12px 36px 12px 14px;
     border: 1px solid var(--neutral-30);
     border-radius: 10px;
-    background: var(--neutral-0);
+    background-color: var(--neutral-0);
     color: var(--neutral-90);
     font: inherit;
     resize: vertical;
@@ -2612,8 +2629,8 @@ media (max-width: 680px) {
 
 /* Розовый блоб — тот же стиль, что и основной, растягивается так же */
 .orb-pink {
-  width: 120px;
-  height: 120px;
+  width: 95px;
+  height: 95px;
   background: linear-gradient(
     135deg,
     #e3a4f1 5%,
