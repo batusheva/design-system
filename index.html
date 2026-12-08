@@ -117,16 +117,19 @@
             </div>
         </div>
         <div class="palette-panel" style="margin-top:15px">
-          <div class="palette-row">
-            <button class="swatch swatch-primary-1000" data-color="--primary-1000" aria-label="Primary 1000"></button>
-            <button class="swatch swatch-primary-700" data-color="--primary-700" aria-label="Primary 700"></button>
-            <button class="swatch swatch-primary-600" data-color="--primary-600" aria-label="Primary 600"></button>
-            <button class="swatch swatch-primary-400" data-color="--primary-400" aria-label="Primary 400"></button>
-            <button class="swatch light swatch-primary-200" data-color="--primary-200" aria-label="Primary 200"></button>
+          <div class="palette-grid palette-grid-4">
+            <div class="swatch-item"><button class="swatch swatch-primary-1000" data-color="--primary-1000" aria-label="Primary 1000"></button><span class="swatch-num">1000</span></div>
+            <div class="swatch-item"><button class="swatch swatch-primary-900" data-color="--primary-900" aria-label="Primary 900"></button><span class="swatch-num">900</span></div>
+            <div class="swatch-item"><button class="swatch swatch-primary-700" data-color="--primary-700" aria-label="Primary 700"></button><span class="swatch-num">700</span></div>
+            <div class="swatch-item"><button class="swatch swatch-primary-600" data-color="--primary-600" aria-label="Primary 600"></button><span class="swatch-num">600</span></div>
+          </div>
+          <div class="palette-grid palette-grid-4">
+            <div class="swatch-item"><button class="swatch swatch-primary-500" data-color="--primary-500" aria-label="Primary 500"></button><span class="swatch-num">500</span></div>
+            <div class="swatch-item"><button class="swatch swatch-primary-400" data-color="--primary-400" aria-label="Primary 400"></button><span class="swatch-num">400</span></div>
+            <div class="swatch-item"><button class="swatch swatch-primary-300" data-color="--primary-300" aria-label="Primary 300"></button><span class="swatch-num">300</span></div>
+            <div class="swatch-item"><button class="swatch light swatch-primary-200" data-color="--primary-200" aria-label="Primary 200"></button><span class="swatch-num">200</span></div>
           </div>
           <div class="swatch-label swatch-label-grid">
-            <!-- <span class="swatch-label-first">Dark</span>
-            <span></span><span></span><span></span><span></span><span></span> -->
             <span class="swatch-label-hint">Нажми на оттенок, чтобы скопировать HEX</span>
           </div>
         </div>
@@ -150,30 +153,20 @@
           </span>
         </button>
 
-        <div class="secondary-layout">
-          <div class="secondary-note">
-            <div class="mini-orb"></div>
-            <h3>Второй голос палитры</h3>
-            <p>Используется дозированно: для альтернативных акцентов, небольших выделений и декоративных деталей.</p>
+        <div class="palette-panel" style="margin-top:15px">
+          <div class="palette-grid palette-grid-4">
+            <div class="swatch-item"><button class="swatch swatch-secondary-1000" data-color="--secondary-1000" aria-label="Secondary 1000"></button><span class="swatch-num">1000</span></div>
+            <div class="swatch-item"><button class="swatch swatch-secondary-800" data-color="--secondary-800" aria-label="Secondary 800"></button><span class="swatch-num">800</span></div>
+            <div class="swatch-item"><button class="swatch swatch-secondary-700" data-color="--secondary-700" aria-label="Secondary 700"></button><span class="swatch-num">700</span></div>
+            <div class="swatch-item"><button class="swatch swatch-secondary-600" data-color="--secondary-600" aria-label="Secondary 600"></button><span class="swatch-num">600</span></div>
           </div>
-          
-
-          <div class="secondary-swatches">
-            <div style="width:100%"> 
-              <div class="palette-row">
-                <button class="swatch swatch-secondary-1000" data-color="--secondary-1000" aria-label="Secondary 1000"></button>
-                <button class="swatch swatch-secondary-700" data-color="--secondary-700" aria-label="Secondary 700"></button>
-                <button class="swatch swatch-secondary-600" data-color="--secondary-600" aria-label="Secondary 600"></button>
-                <button class="swatch swatch-secondary-400" data-color="--secondary-400" aria-label="Secondary 400"></button>
-                <button class="swatch light swatch-secondary-200" data-color="--secondary-200" aria-label="Secondary 200"></button>
-              </div>
-              <div class="swatch-label swatch-label-grid">
-                <!-- <span class="swatch-label-first">Dark</span>
-                <span></span><span></span><span></span><span></span>
-                <span class="swatch-label-hint">Light</span> -->
-                <span class="swatch-label-hint">Нажми на оттенок, чтобы скопировать HEX</span>
-              </div>
-            </div>
+          <div class="palette-grid palette-grid-4">
+            <div class="swatch-item"><button class="swatch swatch-secondary-500" data-color="--secondary-500" aria-label="Secondary 500"></button><span class="swatch-num">500</span></div>
+            <div class="swatch-item"><button class="swatch swatch-secondary-400" data-color="--secondary-400" aria-label="Secondary 400"></button><span class="swatch-num">400</span></div>
+            <div class="swatch-item"><button class="swatch light swatch-secondary-200" data-color="--secondary-200" aria-label="Secondary 200"></button><span class="swatch-num">200</span></div>
+          </div>
+          <div class="swatch-label swatch-label-grid">
+            <span class="swatch-label-hint">Нажми на оттенок, чтобы скопировать HEX</span>
           </div>
         </div>
       </section>
@@ -219,22 +212,114 @@
           </div>
         </div>
 
-        <div class="palette-panel">
-          <div class="neutral-row">
-            <div class="neutral-chip neutral-900 swatch" data-color="--neutral-900"></div>
-            <div class="neutral-chip neutral-700 swatch" data-color="--neutral-700"></div>
-            <div class="neutral-chip neutral-500 swatch" data-color="--neutral-500"></div>
-            <div class="neutral-chip neutral-300 swatch" data-color="--neutral-300"></div>
-            <div class="neutral-chip neutral-150 swatch" data-color="--neutral-150"></div>
-            <div class="neutral-chip neutral-white swatch" data-color="--neutral-white"></div>
+        <div>
+          <button class="main-color-card" data-color="--neutral-900">
+            <span class="main-color-preview neutral-preview"></span>
+            <span class="main-color-info">
+              <span class="main-color-name">Neutral</span>
+              <span class="main-color-description">Основной цвет текста</span>
+              <span class="main-color-hex" style="color: var(--neutral-900)">#383C5E</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="palette-panel" style="margin-top:15px">
+          <div class="palette-grid palette-grid-6">
+            <div class="swatch-item"><button class="swatch neutral-1000" data-color="--neutral-1000" aria-label="Neutral 1000"></button><span class="swatch-num">1000</span></div>
+            <div class="swatch-item"><button class="swatch neutral-800" data-color="--neutral-800" aria-label="Neutral 800"></button><span class="swatch-num">800</span></div>
+            <div class="swatch-item"><button class="swatch neutral-700" data-color="--neutral-700" aria-label="Neutral 700"></button><span class="swatch-num">700</span></div>
+            <div class="swatch-item"><button class="swatch neutral-500" data-color="--neutral-500" aria-label="Neutral 500"></button><span class="swatch-num">500</span></div>
+            <div class="swatch-item"><button class="swatch neutral-300" data-color="--neutral-300" aria-label="Neutral 300"></button><span class="swatch-num">300</span></div>
+            <div class="swatch-item"><button class="swatch neutral-150" data-color="--neutral-150" aria-label="Neutral 150"></button><span class="swatch-num">150</span></div>
           </div>
-          <div class="neutral-labels">
-            <span>Ink</span>
-            <span>Slate</span>
-            <span>Muted</span>
-            <span>Border</span>
-            <span>Surface</span>
-            <span>White</span>
+          <div class="palette-grid palette-grid-6">
+            <div class="swatch-item"><button class="swatch neutral-100" data-color="--neutral-100" aria-label="Neutral 100"></button><span class="swatch-num">100</span></div>
+            <div class="swatch-item"><button class="swatch light neutral-white" data-color="--neutral-white" aria-label="Neutral White"></button><span class="swatch-num">White</span></div>
+          </div>
+          <div class="swatch-label swatch-label-grid">
+            <span class="swatch-label-hint">Нажми на оттенок, чтобы скопировать HEX</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">05 / Functional colors</div>
+            <h2>Функциональные цвета</h2>
+            <p>Статусные цвета интерфейса — работают вне фирменной палитры.</p>
+          </div>
+          <span class="section-kicker">SYSTEM FEEDBACK</span>
+        </div>
+
+        <p class="functional-intro">
+          Функциональные цвета сообщают пользователю о результате действия или состоянии системы.
+          <strong>Красный</strong> — ошибки, деструктивные действия и критические уведомления.
+          <strong>Желтый</strong> — предупреждения и состояния, требующие внимания.
+          <strong>Зеленый</strong> — успешные операции и подтверждения.
+          Используйте их только для статусов, чтобы они не конкурировали с фирменными Primary и Secondary.
+        </p>
+
+        <div class="functional-block">
+          <button class="main-color-card" data-color="--red-900">
+            <span class="main-color-preview red-preview"></span>
+            <span class="main-color-info">
+              <span class="main-color-name">Error</span>
+              <span class="main-color-description">Ошибки и деструктивные действия</span>
+              <span class="main-color-hex" style="color: var(--red-900)">#EA4D50</span>
+            </span>
+          </button>
+          <div class="palette-panel">
+            <div class="palette-grid palette-grid-6">
+              <div class="swatch-item"><button class="swatch swatch-red-1000" data-color="--red-1000" aria-label="Red 1000"></button><span class="swatch-num">1000</span></div>
+              <div class="swatch-item"><button class="swatch swatch-red-800" data-color="--red-800" aria-label="Red 800"></button><span class="swatch-num">800</span></div>
+              <div class="swatch-item"><button class="swatch swatch-red-600" data-color="--red-600" aria-label="Red 600"></button><span class="swatch-num">600</span></div>
+              <div class="swatch-item"><button class="swatch swatch-red-400" data-color="--red-400" aria-label="Red 400"></button><span class="swatch-num">400</span></div>
+              <div class="swatch-item"><button class="swatch swatch-red-200" data-color="--red-200" aria-label="Red 200"></button><span class="swatch-num">200</span></div>
+              <span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="functional-block">
+          <button class="main-color-card" data-color="--yellow-900">
+            <span class="main-color-preview yellow-preview"></span>
+            <span class="main-color-info">
+              <span class="main-color-name">Warning</span>
+              <span class="main-color-description">Предупреждения и внимание</span>
+              <span class="main-color-hex" style="color: #b3a410">#F7E45A</span>
+            </span>
+          </button>
+          <div class="palette-panel">
+            <div class="palette-grid palette-grid-6">
+              <div class="swatch-item"><button class="swatch swatch-yellow-1000" data-color="--yellow-1000" aria-label="Yellow 1000"></button><span class="swatch-num">1000</span></div>
+              <div class="swatch-item"><button class="swatch swatch-yellow-800" data-color="--yellow-800" aria-label="Yellow 800"></button><span class="swatch-num">800</span></div>
+              <div class="swatch-item"><button class="swatch swatch-yellow-600" data-color="--yellow-600" aria-label="Yellow 600"></button><span class="swatch-num">600</span></div>
+              <div class="swatch-item"><button class="swatch swatch-yellow-400" data-color="--yellow-400" aria-label="Yellow 400"></button><span class="swatch-num">400</span></div>
+              <div class="swatch-item"><button class="swatch swatch-yellow-200" data-color="--yellow-200" aria-label="Yellow 200"></button><span class="swatch-num">200</span></div>
+              <span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="functional-block">
+          <button class="main-color-card" data-color="--green-900">
+            <span class="main-color-preview green-preview"></span>
+            <span class="main-color-info">
+              <span class="main-color-name">Success</span>
+              <span class="main-color-description">Успешные действия и подтверждения</span>
+              <span class="main-color-hex" style="color: var(--green-900)">#7BD167</span>
+            </span>
+          </button>
+          <div class="palette-panel">
+            <div class="palette-grid palette-grid-6">
+              <div class="swatch-item"><button class="swatch swatch-green-1000" data-color="--green-1000" aria-label="Green 1000"></button><span class="swatch-num">1000</span></div>
+              <div class="swatch-item"><button class="swatch swatch-green-800" data-color="--green-800" aria-label="Green 800"></button><span class="swatch-num">800</span></div>
+              <div class="swatch-item"><button class="swatch swatch-green-600" data-color="--green-600" aria-label="Green 600"></button><span class="swatch-num">600</span></div>
+              <div class="swatch-item"><button class="swatch swatch-green-400" data-color="--green-400" aria-label="Green 400"></button><span class="swatch-num">400</span></div>
+              <div class="swatch-item"><button class="swatch swatch-green-200" data-color="--green-200" aria-label="Green 200"></button><span class="swatch-num">200</span></div>
+              <span></span>
+            </div>
           </div>
         </div>
       </section>

@@ -19,6 +19,7 @@
   --secondary-800: #D992F3;
   --secondary-700: #E3ADF6;
   --secondary-600: #ECC9F9;
+  --secondary-500: #F1D7FB;
   --secondary-400: #F6E4FC;
   --secondary-200: #FBF2FE;
 
@@ -2383,3 +2384,108 @@ select {
   margin-top: 5px;
 }
 
+
+/* ==========================================
+   PALETTE GRIDS (numbered swatches)
+========================================== */
+
+.palette-grid {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.palette-grid:last-of-type {
+  margin-bottom: 0;
+}
+
+.palette-grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.palette-grid-6 {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.swatch-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.swatch-item .swatch {
+  height: 64px;
+  width: 100%;
+  flex: none;
+}
+
+.swatch-item .swatch:hover {
+  flex: none;
+}
+
+.swatch-num {
+  font-size: 10px;
+  color: var(--neutral-500);
+  text-align: center;
+  letter-spacing: .4px;
+}
+
+/* Дополнительные оттенки */
+
+.swatch-primary-900 { background: var(--primary-900); }
+.swatch-primary-500 { background: var(--primary-500); }
+.swatch-primary-300 { background: var(--primary-300); }
+.swatch-secondary-800 { background: var(--secondary-800); }
+.swatch-secondary-500 { background: var(--secondary-500); }
+.swatch-secondary-700 { background: var(--secondary-700); }
+
+.swatch-red-1000 { background: var(--red-1000); }
+.swatch-red-900 { background: var(--red-900); }
+.swatch-red-800 { background: var(--red-800); }
+.swatch-red-600 { background: var(--red-600); }
+.swatch-red-400 { background: var(--red-400); }
+.swatch-red-200 { background: var(--red-200); }
+
+.swatch-yellow-1000 { background: var(--yellow-1000); }
+.swatch-yellow-900 { background: var(--yellow-900); }
+.swatch-yellow-800 { background: var(--yellow-800); }
+.swatch-yellow-600 { background: var(--yellow-600); }
+.swatch-yellow-400 { background: var(--yellow-400); }
+.swatch-yellow-200 { background: var(--yellow-200); }
+
+.swatch-green-1000 { background: var(--green-1000); }
+.swatch-green-900 { background: var(--green-900); }
+.swatch-green-800 { background: var(--green-800); }
+.swatch-green-600 { background: var(--green-600); }
+.swatch-green-400 { background: var(--green-400); }
+.swatch-green-200 { background: var(--green-200); }
+
+/* Превью основных цветов */
+
+.neutral-preview { background: var(--neutral-900); }
+.red-preview { background: var(--red-900); }
+.yellow-preview { background: var(--yellow-900); }
+.green-preview { background: var(--green-900); }
+
+/* Функциональные цвета */
+
+.functional-block {
+  margin-bottom: 22px;
+}
+
+.functional-block .palette-panel {
+  margin-top: 15px;
+}
+
+.functional-intro {
+  max-width: 720px;
+  margin: 0 0 20px 12px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--neutral-500);
+}
+
+.neutral-1000 { background: var(--neutral-1000); }
+.neutral-800 { background: var(--neutral-800); }
+.neutral-100 { background: var(--neutral-100); }
