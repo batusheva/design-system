@@ -3,7 +3,8 @@
 
   /* Primary palette */
   --primary-100: #5E56BA;
-  --primary-90: #8077E0;
+  --primary-90: #7066DC;
+  --primary-80: #8077E0;
   --primary-70: #9088E4;
   --primary-60: #AFA9EB;
   --primary-50: #D0CCF4;
@@ -1511,7 +1512,7 @@ select {
   border-radius: 8px;
   padding: 9px 36px 9px 11px;
   background-color: var(--neutral-0);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M6 9l6 6 6-6' stroke='%238077E0' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M6 9l6 6 6-6' stroke='%237066DC' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 14px center;
   appearance: none;
@@ -1789,7 +1790,7 @@ media (max-width: 680px) {
   }
 
   .mobile-nav a.active {
-    background: #7067dc;
+    background: var(--primary-90);
     color: var(--neutral-0);
   }
 
@@ -2495,6 +2496,7 @@ media (max-width: 680px) {
 
 /* Дополнительные оттенки */
 
+.swatch-primary-80 { background: var(--primary-80); }
 .swatch-primary-50 { background: var(--primary-50); }
 .swatch-primary-30 { background: var(--primary-30); }
 .swatch-secondary-80 { background: var(--secondary-80); }
