@@ -330,7 +330,7 @@ select {
 }
 
 .nav-heading.collapsed .chevron {
-  transform: scaleX(1.4) rotate(180deg);
+  transform: rotate(180deg);
 }
 
 .nav-hidden {
@@ -339,10 +339,10 @@ select {
 
 .chevron {
   display: inline-block;
-  font-size: 14px;
+  width: 16px;
+  height: 16px;
+  vertical-align: -3px;
   color: var(--neutral-500);
-  transform: scaleX(1.4);
-  transform-origin: center;
   transition: transform .2s;
 }
 
@@ -364,6 +364,94 @@ select {
 
 .nav-sub {
   padding-left: 9px;
+}
+
+/* Icons page */
+
+.icon-sprite-source {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.chip {
+  border: 1px solid var(--primary-300);
+  background: var(--neutral-white);
+  color: var(--neutral-500);
+  border-radius: 30px;
+  padding: 8px 15px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.chip:hover {
+  color: var(--primary-900);
+  border-color: var(--primary-600);
+}
+
+.chip.active {
+  background: var(--primary-900);
+  border-color: var(--primary-900);
+  color: var(--neutral-white);
+}
+
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+  gap: 10px;
+}
+
+.icon-cell {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid var(--neutral-300);
+  border-radius: 12px;
+  background: var(--neutral-white);
+  color: var(--neutral-900);
+  cursor: pointer;
+  transition: .2s;
+}
+
+.icon-cell svg {
+  width: 24px;
+  height: 24px;
+}
+
+.icon-cell:hover {
+  border-color: var(--primary-600);
+  color: var(--primary-900);
+  transform: translateY(-3px);
+}
+
+.icon-cell.active {
+  background: var(--primary-200);
+  border-color: var(--primary-900);
+  color: var(--primary-900);
+}
+
+.icon-preview {
+  display: inline-grid;
+  place-items: center;
+  color: var(--neutral-900);
+}
+
+.icon-preview svg {
+  width: 100%;
+  height: 100%;
 }
 
 .figma-link {
