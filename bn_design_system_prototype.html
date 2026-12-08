@@ -9,11 +9,11 @@
 <body>
 <div class="app">
   <aside class="sidebar">
-    <div class="brand"><div><div class="brand-mark">BN</div><div class="brand-name">Design System</div></div></div>
-    <div class="search"><span>Введите текст</span><span>⌕</span></div>
+    <div class="brand"><div><img class="brand-mark" src="img/logo.svg" alt="BN"></div></div>
+    <div class="search"><input type="text" placeholder="Введите текст" aria-label="Поиск"><span>⌕</span></div>
     <nav>
       <div class="nav-group"><div class="nav-heading">Styleguide <span class="chevron">⌃</span></div>
-        <div class="nav-sub"><a class="nav-link active" href="#colors" data-page="colors">Colors</a><a class="nav-link" href="#typography">Typography</a></div>
+        <div class="nav-sub"><a class="nav-link active" href="#colors" data-page="colors">Colors</a><a class="nav-link" href="typography.html">Typography</a></div>
       </div>
       <div class="nav-group"><div class="nav-heading">Components <span class="chevron">⌃</span></div>
         <div class="nav-sub">
@@ -26,7 +26,7 @@
         </div>
       </div>
     </nav>
-    <a class="figma-link" href="https://www.figma.com/design/VcT1dkcrr0aIZUdzHJV1p/ДС.-Нагаева.-Батушева?node-id=0-1" target="_blank" rel="noreferrer">Go to Figma&nbsp; →</a>
+    <a class="figma-link" href="https://www.figma.com/design/VcT1dkcrr0aIZUdzHJV1pT/%D0%94%D0%A1.-%D0%9D%D0%B0%D0%B3%D0%B0%D0%B5%D0%B2%D0%B0.-%D0%91%D0%B0%D1%82%D1%83%D1%88%D0%B5%D0%B2%D0%B0?node-id=0-1&t=jiyOrPauaGtOYL0h-1" target="_blank" rel="noreferrer">Go to Figma&nbsp; →</a>
   </aside>
   <main class="main">
     <div class="mobile-nav"><a class="active" href="#colors" data-page="colors">Colors</a><a href="#buttons" data-page="buttons">Buttons</a></div>
@@ -37,8 +37,8 @@
       <section class="section">
         <div class="section-head"><div><div class="eyebrow">01 / Main color</div><h2>Primary</h2><p>Главный цвет системы — для ключевых действий, активных состояний и важных акцентов.</p></div><span class="section-kicker">CORE PALETTE</span></div>
         <div class="primary-feature">
-          <div class="feature-copy"><div class="eyebrow">The signature color</div><h2>Выразительный.<br>Узнаваемый. Ваш.</h2><p>Primary ведёт пользователя по интерфейсу и помогает выделить главное. Его насыщенность создаёт фирменный акцент, а светлые оттенки поддерживают композицию.</p><div class="feature-meta"><span class="pill">Actions</span><span class="pill">Active states</span><span class="pill">Highlights</span></div></div>
-          <div class="color-art"><div class="orb-ring"></div><div class="orb"></div><div class="orb-dot"></div></div>
+          <div class="feature-copy"><div class="eyebrow">The signature color</div><h2>Выразительный.<br>Узнаваемый.</h2><p>Primary ведёт пользователя по интерфейсу и помогает выделить главное. Его насыщенность создаёт фирменный акцент, а светлые оттенки поддерживают композицию.</p><div class="feature-meta"><span class="pill">Actions</span><span class="pill">Active states</span><span class="pill">Highlights</span></div></div>
+          <div class="color-art"><div class="orb-ring"></div><div class="orb"></div><div class="orb-dot"></div><div class="orb-hint">Потяни меня</div></div>
         </div>
         <div class="palette-panel" style="margin-top:15px">
           <div class="palette-row">
@@ -115,7 +115,7 @@
         </div>
       </section>
     </div>
-    <footer class="footer"><div><div class="brand-mark">BN</div><div class="brand-name">Design System</div></div><small>Olga Batusheva and Inna Nagaeva<br>© 2026. All rights reserved</small></footer>
+    <footer class="footer"><div><img class="brand-mark" src="img/logo.svg" alt="BN"></div><div class="footer-right"><small>Olga Batusheva and Inna Nagaeva<br>© 2026. All rights reserved</small></div></footer>
   </main>
 </div>
 <div class="toast" id="toast">HEX скопирован</div>
@@ -153,6 +153,28 @@ document.querySelectorAll('.swatch').forEach(s=>s.addEventListener('click',async
   try{await navigator.clipboard.writeText(hex)}catch(e){}
   const toast=document.getElementById('toast');toast.textContent=hex+' — скопировано';toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1500);
 }));
+// Деформация блоба мышкой: вправо/влево — ширина, вверх/вниз — высота
+document.querySelectorAll('.orb').forEach(orb=>{
+  let on=false,sx=0,sy=0,sw=0,sh=0;
+  orb.addEventListener('pointerdown',e=>{on=true;orb.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;sw=orb.offsetWidth;sh=orb.offsetHeight;orb.style.cursor='grabbing';e.preventDefault();});
+  orb.addEventListener('pointermove',e=>{if(!on)return;const c=orb.parentElement;
+    orb.style.width=Math.min(c.clientWidth,Math.max(60,sw+(e.clientX-sx)*2))+'px';
+    orb.style.height=Math.min(c.clientHeight,Math.max(60,sh+(e.clientY-sy)*2))+'px';});
+  ['pointerup','pointercancel'].forEach(t=>orb.addEventListener(t,()=>{on=false;orb.style.cursor='';}));
+});
+// Поиск по пунктам бокового меню
+const sidebarSearch=document.querySelector('.sidebar .search input');
+if(sidebarSearch){
+  const navLinks=Array.from(document.querySelectorAll('.sidebar .nav-link'));
+  sidebarSearch.addEventListener('input',()=>{
+    const q=sidebarSearch.value.trim().toLowerCase();
+    navLinks.forEach(l=>l.classList.toggle('nav-hidden',!!q&&!l.textContent.trim().toLowerCase().includes(q)));
+    document.querySelectorAll('.sidebar .nav-group').forEach(g=>g.classList.toggle('nav-hidden',!!q&&!g.querySelector('.nav-link:not(.nav-hidden)')));
+  });
+  sidebarSearch.addEventListener('keydown',e=>{
+    if(e.key==='Enter'){const first=document.querySelector('.sidebar .nav-link:not(.nav-hidden)');if(first)first.click();}
+  });
+}
 </script>
 </body>
 </html>

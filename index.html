@@ -13,12 +13,11 @@
   <aside class="sidebar">
     <div class="brand">
       <div>
-        <div class="brand-mark">BN</div>
-        <div class="brand-name">Design System</div>
+        <img class="brand-mark" src="img/logo.svg" alt="BN">
       </div>
     </div>
 
-    <div class="search"><span>Введите текст</span><span>⌕</span></div>
+    <div class="search"><input type="text" placeholder="Введите текст" aria-label="Поиск"><span>⌕</span></div>
 
     <nav>
       <div class="nav-group">
@@ -55,7 +54,7 @@
       </div>
     </nav>
 
-    <a class="figma-link" href="https://www.figma.com/design/VcT1dkcrr0aIZUdzHJV1p/ДС.-Нагаева.-Батушева?node-id=0-1" target="_blank" rel="noreferrer">Go to Figma&nbsp; →</a>
+    <a class="figma-link" href="https://www.figma.com/design/VcT1dkcrr0aIZUdzHJV1pT/%D0%94%D0%A1.-%D0%9D%D0%B0%D0%B3%D0%B0%D0%B5%D0%B2%D0%B0.-%D0%91%D0%B0%D1%82%D1%83%D1%88%D0%B5%D0%B2%D0%B0?node-id=0-1&t=jiyOrPauaGtOYL0h-1" target="_blank" rel="noreferrer">Go to Figma&nbsp; →</a>
   </aside>
 
 
@@ -89,7 +88,7 @@
         <div class="primary-feature">
           <div class="feature-copy">
             <div class="eyebrow">The signature color</div>
-            <h2>Выразительный.<br>Узнаваемый. Ваш.</h2>
+            <h2>Выразительный.<br>Узнаваемый.</h2>
             <p>Primary ведёт пользователя по интерфейсу и помогает выделить главное. Его насыщенность создаёт фирменный акцент, а светлые оттенки поддерживают композицию.</p>
             <div class="feature-meta">
               <span class="pill">Actions</span>
@@ -102,6 +101,7 @@
             <div class="orb-ring"></div>
             <div class="orb"></div>
             <div class="orb-dot"></div>
+            <div class="orb-hint">Потяни меня</div>
           </div>
         </div>
 
@@ -114,9 +114,10 @@
             <button class="swatch swatch-primary-400" data-color="--primary-400" aria-label="Primary 400"></button>
             <button class="swatch light swatch-primary-200" data-color="--primary-200" aria-label="Primary 200"></button>
           </div>
-          <div class="swatch-label">
-            <span>Primary scale</span>
-            <span>Нажми на оттенок, чтобы скопировать HEX</span>
+          <div class="swatch-label swatch-label-grid">
+            <span class="swatch-label-first">Основной цвет палитры</span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span class="swatch-label-hint">Нажми на оттенок, чтобы скопировать HEX</span>
           </div>
         </div>
       </section>
@@ -147,9 +148,10 @@
                 <button class="swatch swatch-secondary-400" data-color="--secondary-400" aria-label="Secondary 400"></button>
                 <button class="swatch light swatch-secondary-200" data-color="--secondary-200" aria-label="Secondary 200"></button>
               </div>
-              <div class="swatch-label">
-                <span>Secondary scale</span>
-                <span>Accent</span>
+              <div class="swatch-label swatch-label-grid">
+                <span class="swatch-label-first">Основной цвет палитры</span>
+                <span></span><span></span><span></span><span></span>
+                <span class="swatch-label-hint">Accent</span>
               </div>
             </div>
           </div>
@@ -205,7 +207,7 @@
             <div class="neutral-chip neutral-300 swatch" data-color="--neutral-300"></div>
             <div class="neutral-chip neutral-150 swatch" data-color="--neutral-150"></div>
             <div class="neutral-chip neutral-white swatch" data-color="--neutral-white"></div>
-        </div>
+          </div>
           <div class="neutral-labels">
             <span>Ink</span>
             <span>Slate</span>
@@ -220,10 +222,11 @@
 
     <footer class="footer">
       <div>
-        <div class="brand-mark">BN</div>
-        <div class="brand-name">Design System</div>
+        <img class="brand-mark" src="img/logo.svg" alt="BN">
       </div>
-      <small>Olga Batusheva and Inna Nagaeva<br>© 2026. All rights reserved</small>
+      <div class="footer-right">
+        <small>Olga Batusheva and Inna Nagaeva<br>© 2026. All rights reserved</small>
+      </div>
     </footer>
   </main>
 </div>

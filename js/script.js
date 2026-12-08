@@ -128,3 +128,142 @@ if (playgroundInput && playgroundStyle && playgroundOutput) {
 
     updatePlayground();
 }
+
+
+// ==========================================
+// SIDEBAR NAV
+// Сворачивание групп меню по клику на заголовок
+// ==========================================
+
+document.querySelectorAll('.sidebar .nav-heading').forEach(heading => {
+    heading.addEventListener('click', () => {
+        const collapsed = heading.classList.toggle('collapsed');
+
+        let el = heading.nextElementSibling;
+        while (el && !el.classList.contains('nav-heading')) {
+            el.classList.toggle('nav-hidden', collapsed);
+            el = el.nextElementSibling;
+        }
+    });
+});
+
+
+
+// ==========================================
+// SIDEBAR SEARCH
+// Фильтрация пунктов бокового меню по тексту
+// ==========================================
+
+const sidebarSearch = document.querySelector('.sidebar .search input');
+
+if (sidebarSearch) {
+    const navLinks = Array.from(document.querySelectorAll('.sidebar .nav-link'));
+    const navGroups = Array.from(document.querySelectorAll('.sidebar .nav-group'));
+
+    function applyFilter() {
+        const query = sidebarSearch.value.trim().toLowerCase();
+
+        if (!query) {
+            // Сброс: показать всё меню
+            document.querySelectorAll('.sidebar .nav-hidden')
+                .forEach(el => el.classList.remove('nav-hidden'));
+            return;
+        }
+
+        // Раскрываем свёрнутые группы, чтобы результаты были видны
+        document.querySelectorAll('.sidebar .nav-heading.collapsed')
+            .forEach(h => h.classList.remove('collapsed'));
+        document.querySelectorAll('.sidebar .nav-sub.nav-hidden, .sidebar .nav-sub .nav-heading.nav-hidden')
+            .forEach(el => el.classList.remove('nav-hidden'));
+
+        // Скрываем пункты, не подходящие под запрос
+        navLinks.forEach(link => {
+            const match = link.textContent.trim().toLowerCase().includes(query);
+            link.classList.toggle('nav-hidden', !match);
+        });
+
+        // Скрываем заголовки, под которыми не осталось видимых пунктов
+        document.querySelectorAll('.sidebar .nav-heading').forEach(heading => {
+            let hasVisible = false;
+            let el = heading.nextElementSibling;
+            while (el && !el.classList.contains('nav-heading')) {
+                if (el.classList.contains('nav-link') && !el.classList.contains('nav-hidden')) {
+                    hasVisible = true;
+                    break;
+                }
+                if (el.querySelector('.nav-link:not(.nav-hidden)')) {
+                    hasVisible = true;
+                    break;
+                }
+                el = el.nextElementSibling;
+            }
+            heading.classList.toggle('nav-hidden', !hasVisible);
+        });
+
+        // Скрываем группы целиком, если в них ничего не найдено
+        navGroups.forEach(group => {
+            const hasVisible = group.querySelector('.nav-link:not(.nav-hidden)');
+            group.classList.toggle('nav-hidden', !hasVisible);
+        });
+    }
+
+    sidebarSearch.addEventListener('input', applyFilter);
+
+    // Enter — переход по первому найденному пункту
+    sidebarSearch.addEventListener('keydown', event => {
+        if (event.key === 'Enter') {
+            const first = document.querySelector('.sidebar .nav-link:not(.nav-hidden)');
+            if (first) first.click();
+        }
+    });
+}
+
+
+
+// ==========================================
+// PRIMARY ORB STRETCH
+// Деформация фиолетового блоба мышкой:
+// тяга вправо/влево меняет ширину,
+// вверх/вниз — высоту
+// ==========================================
+
+document.querySelectorAll('.orb').forEach(orb => {
+    let stretching = false;
+    let startX = 0;
+    let startY = 0;
+    let startW = 0;
+    let startH = 0;
+
+    orb.addEventListener('pointerdown', event => {
+        stretching = true;
+        orb.setPointerCapture(event.pointerId);
+        startX = event.clientX;
+        startY = event.clientY;
+        startW = orb.offsetWidth;
+        startH = orb.offsetHeight;
+        orb.style.cursor = 'grabbing';
+        event.preventDefault();
+    });
+
+    orb.addEventListener('pointermove', event => {
+        if (!stretching) return;
+
+        const container = orb.parentElement;
+        const maxW = container.clientWidth;
+        const maxH = container.clientHeight;
+
+        // Тянем от центра, поэтому смещение умножаем на 2
+        const newW = Math.min(maxW, Math.max(60, startW + (event.clientX - startX) * 2));
+        const newH = Math.min(maxH, Math.max(60, startH + (event.clientY - startY) * 2));
+
+        orb.style.width = newW + 'px';
+        orb.style.height = newH + 'px';
+    });
+
+    ['pointerup', 'pointercancel'].forEach(type => {
+        orb.addEventListener(type, () => {
+            stretching = false;
+            orb.style.cursor = '';
+        });
+    });
+});
