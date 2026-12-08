@@ -2567,7 +2567,7 @@ media (max-width: 680px) {
   grid-template-columns: 1.05fr 0.95fr;
   gap: 32px;
   align-items: center;
-  padding: 20px 0 30px;
+  padding: 0 0 30px;
 }
 
 .home-hero-title {
