@@ -24,6 +24,10 @@
 
     <nav>
       <div class="nav-group">
+        <a class="nav-heading nav-heading-link" href="home.html">Home</a>
+      </div>
+
+      <div class="nav-group">
         <div class="nav-heading">Styleguide <svg class="chevron" viewBox="160 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M177 15.2501C176.902 15.2506 176.804 15.2313 176.713 15.1936C176.622 15.1558 176.539 15.1002 176.47 15.0301L172 10.5601L167.53 15.0001C167.389 15.0915 167.222 15.1329 167.054 15.1177C166.887 15.1025 166.73 15.0316 166.607 14.9163C166.485 14.8011 166.405 14.6481 166.38 14.482C166.355 14.3158 166.387 14.1461 166.47 14.0001L171.47 9.0001C171.611 8.85965 171.801 8.78076 172 8.78076C172.199 8.78076 172.389 8.85965 172.53 9.0001L177.53 14.0001C177.671 14.1407 177.749 14.3314 177.749 14.5301C177.749 14.7289 177.671 14.9195 177.53 15.0601C177.385 15.1908 177.195 15.2591 177 15.2501Z" fill="currentColor"/></svg></div>
         <div class="nav-sub">
           <a class="nav-link" href="index.html">Colors</a>
@@ -34,8 +38,9 @@
       <div class="nav-group">
         <div class="nav-heading">Components <svg class="chevron" viewBox="160 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M177 15.2501C176.902 15.2506 176.804 15.2313 176.713 15.1936C176.622 15.1558 176.539 15.1002 176.47 15.0301L172 10.5601L167.53 15.0001C167.389 15.0915 167.222 15.1329 167.054 15.1177C166.887 15.1025 166.73 15.0316 166.607 14.9163C166.485 14.8011 166.405 14.6481 166.38 14.482C166.355 14.3158 166.387 14.1461 166.47 14.0001L171.47 9.0001C171.611 8.85965 171.801 8.78076 172 8.78076C172.199 8.78076 172.389 8.85965 172.53 9.0001L177.53 14.0001C177.671 14.1407 177.749 14.3314 177.749 14.5301C177.749 14.7289 177.671 14.9195 177.53 15.0601C177.385 15.1908 177.195 15.2591 177 15.2501Z" fill="currentColor"/></svg></div>
         <div class="nav-sub">
-          <a class="nav-link" href="icons.html">Icons</a>
           <a class="nav-link active" href="buttons.html">Buttons</a>
+          <a class="nav-link" href="icons.html">Icons</a>
+
 
         </div>
       </div>
@@ -54,10 +59,12 @@
 
     <!-- Mobile navigation -->
     <div class="mobile-nav">
+      <a href="home.html">Home</a>
       <a href="index.html">Colors</a>
       <a href="typography.html">Typography</a>
-      <a href="icons.html">Icons</a>
       <a class="active" href="buttons.html">Buttons</a>
+      <a href="icons.html">Icons</a>
+
     </div>
 
     <!-- Buttons page -->
@@ -236,24 +243,74 @@
       </section>
 
 
-      <!-- 03 / Button icons -->
+      <!-- 03 / Icon button playground -->
       <section class="section">
         <div class="section-head">
           <div>
-            <div class="eyebrow">03 / Button icons</div>
-            <h2>Кнопки-иконки</h2>
+            <div class="eyebrow">03 / Component playground</div>
+            <h2>Настрой свой Icon Button</h2>
             <p>
-              Компактные круглые кнопки с иконкой вместо текста.
-              Используются в Menu Item, слот-листах, строках таблиц
-              и тулбарах — там, где действие узнается по иконке
-              и важно сэкономить место.
+              Кнопка с иконкой вместо текстовой подписи.
+              Используется для выполнения быстрых действий и управления
+              состоянием интерфейса: открытия и закрытия, переключения
+              режимов, изменения настроек и других взаимодействий.
+              Подходит для компактных элементов управления, где назначение
+              действия понятно по иконке.
             </p>
           </div>
-          <span class="section-kicker">STATES MATRIX</span>
+          <span class="section-kicker">LIVE PREVIEW</span>
         </div>
 
-        <div class="ib-matrix-wrap">
-          <div class="ib-matrix" id="buttonIconsMatrix"></div>
+        <div class="playground">
+
+          <div class="preview">
+            <div class="preview-top">Live component preview</div>
+
+            <div class="preview-stage">
+              <button class="icon-btn ib-primary ib-l" id="demoIconButton" title="Icon button">
+                <svg viewBox="192 744 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M209.2 764.75C209.078 764.75 208.958 764.719 208.85 764.66L204 762.11L199.15 764.66C199.027 764.726 198.888 764.757 198.748 764.748C198.608 764.739 198.474 764.691 198.36 764.61C198.246 764.527 198.158 764.413 198.105 764.283C198.052 764.152 198.037 764.009 198.06 763.87L199 758.47L195.06 754.65C194.961 754.551 194.892 754.427 194.861 754.291C194.829 754.155 194.836 754.013 194.88 753.88C194.922 753.747 195.001 753.629 195.107 753.539C195.213 753.449 195.342 753.39 195.48 753.37L200.9 752.58L203.33 747.67C203.399 747.554 203.498 747.458 203.615 747.391C203.732 747.325 203.865 747.29 204 747.29C204.135 747.29 204.268 747.325 204.386 747.391C204.503 747.458 204.601 747.554 204.67 747.67L207.1 752.58L212.52 753.37C212.658 753.39 212.788 753.449 212.894 753.539C213 753.629 213.078 753.747 213.12 753.88C213.165 754.013 213.172 754.155 213.14 754.291C213.108 754.427 213.039 754.551 212.94 754.65L209 758.47L209.93 763.87C209.954 764.009 209.938 764.152 209.885 764.283C209.832 764.413 209.744 764.527 209.63 764.61C209.503 764.697 209.354 764.746 209.2 764.75ZM204 760.52C204.121 760.522 204.241 760.549 204.35 760.6L208.2 762.6L207.47 758.31C207.45 758.19 207.459 758.067 207.496 757.95C207.532 757.834 207.595 757.728 207.68 757.64L210.8 754.64L206.49 754C206.371 753.981 206.258 753.934 206.161 753.863C206.063 753.792 205.984 753.698 205.93 753.59L204 749.69L202.07 753.6C202.016 753.708 201.937 753.802 201.84 753.873C201.742 753.944 201.629 753.991 201.51 754.01L197.2 754.64L200.32 757.64C200.405 757.728 200.468 757.834 200.505 757.95C200.541 758.067 200.55 758.19 200.53 758.31L199.8 762.63L203.65 760.63C203.758 760.568 203.877 760.531 204 760.52Z" fill="currentColor"/></svg>
+              </button>
+            </div>
+
+            <div class="preview-caption">
+              Предпросмотр выбранного варианта
+            </div>
+          </div>
+
+          <div class="controls">
+
+            <div class="control">
+              <label for="ibStateSelect">State</label>
+              <select id="ibStateSelect">
+                <option value="default">Default</option>
+                <option value="hover">Hover</option>
+                <option value="active">Active</option>
+                <option value="disabled">Disabled</option>
+                <option value="focus">Focus</option>
+              </select>
+            </div>
+
+            <div class="control">
+              <label for="ibSizeSelect">Size</label>
+              <select id="ibSizeSelect">
+                <option value="ib-l" selected>Large</option>
+                <option value="ib-m">Medium</option>
+                <option value="ib-s">Small</option>
+              </select>
+            </div>
+
+            <div class="control">
+              <label for="ibVariantSelect">Style</label>
+              <select id="ibVariantSelect">
+                <option value="ib-primary">Primary</option>
+                <option value="ib-secondary">Secondary</option>
+                <option value="ib-accent">Accent</option>
+                <option value="ib-link">Link</option>
+                <option value="ib-outline">Outline</option>
+              </select>
+            </div>
+
+          </div>
         </div>
       </section>
 
@@ -265,9 +322,17 @@
         <img class="brand-mark" src="img/logo.svg" alt="BN">
       </div>
 
+      <nav class="footer-nav">
+        <a href="home.html">Home</a>
+        <a href="index.html">Colors</a>
+        <a href="typography.html">Typography</a>
+        <a href="buttons.html">Buttons</a>
+        <a href="icons.html">Icons</a>
+      </nav>
+
       <div class="footer-right">
         <small>
-          Olga Batusheva and Inna Nagaeva<br>
+          Olga Batusheva &amp; Inna Nagaeva<br>
           © 2026. All rights reserved
         </small>
       </div>

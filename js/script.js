@@ -272,81 +272,32 @@ document.querySelectorAll('.orb').forEach(orb => {
 
 
 // ==========================================
-// BUTTON ICONS MATRIX
-// Матрица кнопок-иконок: варианты x размеры x состояния
-// Работает на страницах icons.html и buttons.html
+// ICON BUTTON PLAYGROUND
+// Работает только на странице buttons.html
 // ==========================================
 
-(function () {
-    const matrix = document.getElementById('buttonIconsMatrix');
-    if (!matrix) return;
+const demoIconButton = document.getElementById('demoIconButton');
 
-    // Звездочка из пака иконок (Feedback 7)
-    const STAR_VIEWBOX = '192 744 24 24';
-    const STAR_D = 'M209.2 764.75C209.078 764.75 208.958 764.719 208.85 764.66L204 762.11L199.15 764.66C199.027 764.726 198.888 764.757 198.748 764.748C198.608 764.739 198.474 764.691 198.36 764.61C198.246 764.527 198.158 764.413 198.105 764.283C198.052 764.152 198.037 764.009 198.06 763.87L199 758.47L195.06 754.65C194.961 754.551 194.892 754.427 194.861 754.291C194.829 754.155 194.836 754.013 194.88 753.88C194.922 753.747 195.001 753.629 195.107 753.539C195.213 753.449 195.342 753.39 195.48 753.37L200.9 752.58L203.33 747.67C203.399 747.554 203.498 747.458 203.615 747.391C203.732 747.325 203.865 747.29 204 747.29C204.135 747.29 204.268 747.325 204.386 747.391C204.503 747.458 204.601 747.554 204.67 747.67L207.1 752.58L212.52 753.37C212.658 753.39 212.788 753.449 212.894 753.539C213 753.629 213.078 753.747 213.12 753.88C213.165 754.013 213.172 754.155 213.14 754.291C213.108 754.427 213.039 754.551 212.94 754.65L209 758.47L209.93 763.87C209.954 764.009 209.938 764.152 209.885 764.283C209.832 764.413 209.744 764.527 209.63 764.61C209.503 764.697 209.354 764.746 209.2 764.75ZM204 760.52C204.121 760.522 204.241 760.549 204.35 760.6L208.2 762.6L207.47 758.31C207.45 758.19 207.459 758.067 207.496 757.95C207.532 757.834 207.595 757.728 207.68 757.64L210.8 754.64L206.49 754C206.371 753.981 206.258 753.934 206.161 753.863C206.063 753.792 205.984 753.698 205.93 753.59L204 749.69L202.07 753.6C202.016 753.708 201.937 753.802 201.84 753.873C201.742 753.944 201.629 753.991 201.51 754.01L197.2 754.64L200.32 757.64C200.405 757.728 200.468 757.834 200.505 757.95C200.541 758.067 200.55 758.19 200.53 758.31L199.8 762.63L203.65 760.63C203.758 760.568 203.877 760.531 204 760.52Z';
+if (demoIconButton) {
+    const ibStateSelect = document.getElementById('ibStateSelect');
+    const ibSizeSelect = document.getElementById('ibSizeSelect');
+    const ibVariantSelect = document.getElementById('ibVariantSelect');
 
-    const variants = [
-        { name: 'Primary', cls: 'ib-primary' },
-        { name: 'Secondary', cls: 'ib-secondary' },
-        { name: 'Accent', cls: 'ib-accent' },
-        { name: 'Link', cls: 'ib-link' },
-        { name: 'Outline', cls: 'ib-outline' }
-    ];
+    function updateIconButton() {
+        const state = ibStateSelect?.value || 'default';
+        const size = ibSizeSelect?.value || 'ib-l';
+        const variant = ibVariantSelect?.value || 'ib-primary';
 
-    const sizes = [
-        { name: 'Large', cls: 'ib-l' },
-        { name: 'Medium', cls: 'ib-m' },
-        { name: 'Small', cls: 'ib-s' }
-    ];
+        demoIconButton.className = ['icon-btn', variant, size]
+            .concat(state !== 'default' ? [`is-${state}`] : [])
+            .join(' ');
 
-    const states = [
-        { name: 'Default', cls: '' },
-        { name: 'Hover', cls: 'is-hover' },
-        { name: 'Active', cls: 'is-active' },
-        { name: 'Disabled', cls: 'is-disabled' },
-        { name: 'Focus', cls: 'is-focus' }
-    ];
-
-    function starSvg() {
-        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        svg.setAttribute('viewBox', STAR_VIEWBOX);
-        svg.setAttribute('fill', 'none');
-        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        path.setAttribute('d', STAR_D);
-        path.setAttribute('fill', 'currentColor');
-        svg.appendChild(path);
-        return svg;
+        demoIconButton.disabled = state === 'disabled';
     }
 
-    matrix.appendChild(document.createElement('span'));
-    states.forEach(state => {
-        const head = document.createElement('span');
-        head.className = 'ib-col-name';
-        head.textContent = state.name;
-        matrix.appendChild(head);
+    [ibStateSelect, ibSizeSelect, ibVariantSelect].forEach(control => {
+        control?.addEventListener('change', updateIconButton);
     });
 
-    variants.forEach(variant => {
-        const title = document.createElement('div');
-        title.className = 'ib-variant-name';
-        title.textContent = variant.name;
-        matrix.appendChild(title);
-
-        sizes.forEach(size => {
-            const label = document.createElement('span');
-            label.className = 'ib-row-name';
-            label.textContent = size.name;
-            matrix.appendChild(label);
-
-            states.forEach(state => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = ['icon-btn', variant.cls, size.cls, state.cls].join(' ').trim();
-                btn.title = `${variant.name} / ${size.name} / ${state.name}`;
-                if (state.cls === 'is-disabled') btn.disabled = true;
-                btn.appendChild(starSvg());
-                matrix.appendChild(btn);
-            });
-        });
-    });
-})();
+    updateIconButton();
+}
