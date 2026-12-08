@@ -30,7 +30,10 @@ if (demoButton) {
             'size-small',
             'size-large',
             'size-default',
-            'style-outline'
+            'style-outline', 
+            'style-secondary',
+            'style-accent',
+            'style-link',
         );
 
         // Состояние
@@ -46,8 +49,8 @@ if (demoButton) {
         }
 
         // Стиль
-        if (style === 'outline') {
-            demoButton.classList.add('style-outline');
+        if (style !== 'primary') {
+            demoButton.classList.add(`style-${style}`);
         }
 
         // Отключение кнопки

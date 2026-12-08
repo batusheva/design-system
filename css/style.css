@@ -547,16 +547,19 @@ select {
 .icon-btn.ib-l {
   width: 56px;
   height: 56px;
+  --ib-focus-width: 2.5px;
 }
 
 .icon-btn.ib-m {
   width: 40px;
   height: 40px;
+  --ib-focus-width: 2px;
 }
 
 .icon-btn.ib-s {
   width: 28px;
   height: 28px;
+  --ib-focus-width: 1.25px;
 }
 
 /* Primary */
@@ -641,7 +644,7 @@ select {
 /* Outline */
 
 .icon-btn.ib-outline {
-  border: 1.5px solid var(--neutral-90);
+  border: var(--ib-focus-width) solid var(--neutral-90);
   color: var(--neutral-90);
 }
 
@@ -666,8 +669,8 @@ select {
 
 .icon-btn.is-focus {
   box-shadow:
-    0 0 0 2px var(--neutral-0),
-    0 0 0 4px var(--secondary-90);
+    0 0 0 var(--ib-focus-width) var(--neutral-0),
+    0 0 0 calc(var(--ib-focus-width) * 2) var(--secondary-90);
 }
 
 /* Usage cards */
@@ -1479,7 +1482,85 @@ p {
     color: var(--primary-100);
     border-color: var(--secondary-90);
 }
+/* SECONDARY */
+.demo-button.style-secondary {
+  background: var(--secondary-90);
+  color: var(--neutral-0);
+  box-shadow: 0 5px 12px rgba(182, 106, 210, .15);
+}
 
+.demo-button.style-secondary.state-hover {
+  background: var(--secondary-80);
+}
+
+.demo-button.style-secondary.state-active {
+  background: var(--secondary-100);
+}
+
+.demo-button.style-secondary.state-disabled {
+  background: var(--secondary-20);
+  color: var(--neutral-0);
+  box-shadow: none;
+}
+
+/* ACCENT */
+.demo-button.style-accent {
+  background: var(--neutral-90);
+  color: var(--neutral-0);
+  box-shadow: 0 5px 12px rgba(37, 40, 62, .15);
+}
+
+.demo-button.style-accent.state-hover {
+  background: var(--neutral-80);
+}
+
+.demo-button.style-accent.state-active {
+  background: var(--neutral-100);
+}
+
+.demo-button.style-accent.state-disabled {
+  background: var(--neutral-30);
+  color: var(--neutral-0);
+  box-shadow: none;
+}
+
+/* LINK */
+.demo-button.style-link {
+  background: transparent;
+  color: var(--primary-90);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.demo-button.style-link.state-hover {
+  background: transparent;
+  color: var(--primary-70);
+}
+
+.demo-button.style-link.state-active {
+  background: transparent;
+  color: var(--primary-100);
+}
+
+.demo-button.style-link.state-disabled {
+  background: transparent;
+  color: var(--primary-50);
+  box-shadow: none;
+}
+
+/* FOCUS — общий стиль для всех вариантов */
+.demo-button.state-focus {
+  outline: none;
+  box-shadow:
+    0 0 0 var(--button-focus-width) var(--neutral-0),
+    0 0 0 calc(var(--button-focus-width) * 2) var(--secondary-90);
+}
+
+/* Для Link оставляем прозрачный фон */
+.demo-button.style-link.state-focus {
+  background: transparent;
+  color: var(--primary-90);
+}
 
 .preview-caption {
   font-size: 11px;
@@ -1715,7 +1796,7 @@ select {
 }
 
 /* Адаптация для планшетов */
-media (max-width: 900px) {
+@media (max-width: 900px) {
   .app {
     grid-template-columns: 210px 1fr;
   }
@@ -1734,7 +1815,7 @@ media (max-width: 900px) {
 }
 
 /* Адаптация для мобильных устройств */
-media (max-width: 680px) {
+@media (max-width: 680px) {
   .app {
     display: block;
   }
@@ -2208,7 +2289,7 @@ media (max-width: 680px) {
 
 /* Typography responsive */
 
-media (max-width: 900px) {
+@media (max-width: 900px) {
   .hierarchy-layout {
     grid-template-columns: 1fr;
   }
@@ -2219,7 +2300,7 @@ media (max-width: 900px) {
   }
 }
 
-media (max-width: 680px) {
+@media (max-width: 680px) {
   .font-family-card {
     grid-template-columns: 1fr;
     padding: 20px;
@@ -2347,7 +2428,7 @@ media (max-width: 680px) {
     white-space: pre-wrap;
 }
 
-media (max-width: 680px) {
+@media (max-width: 680px) {
     .text-playground {
         grid-template-columns: 1fr;
     }

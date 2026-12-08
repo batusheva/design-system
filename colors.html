@@ -1,0 +1,362 @@
+
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BN Design System — Colors</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/script.js" defer></script>
+</head>
+<body>
+<div class="app">
+  
+<aside class="sidebar">
+    <div class="brand">
+      <div>
+        <img class="brand-mark" src="img/logo.svg" alt="BN">
+      </div>
+    </div>
+
+    <nav>
+      <div class="nav-group">
+        <a class="nav-heading nav-heading-link" href="index.html">Home</a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-heading">
+          Styleguide <svg class="chevron" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="nav-sub">
+          <a class="nav-link active" href="colors.html">Colors</a>
+          <a class="nav-link" href="typography.html">Typography</a>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-heading">
+          Components <svg class="chevron" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="nav-sub">
+          <a class="nav-link" href="buttons.html">Buttons</a>
+          <a class="nav-link" href="icons.html">Icons</a>
+
+
+        </div>
+      </div>
+    </nav>
+
+    <a class="figma-link"
+       href="https://www.figma.com/design/VcT1dkcrr0aIZUdzHJV1pT/%D0%94%D0%A1.-%D0%9D%D0%B0%D0%B3%D0%B0%D0%B5%D0%B2%D0%B0.-%D0%91%D0%B0%D1%82%D1%83%D1%88%D0%B5%D0%B2%D0%B0?node-id=0-1&t=jiyOrPauaGtOYL0h-1"
+       target="_blank"
+       rel="noreferrer">
+      Go to Figma&nbsp; <svg class="link-arrow" viewBox="32 32 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M45 50.7501C44.9015 50.7506 44.8038 50.7313 44.7128 50.6936C44.6218 50.6558 44.5392 50.6002 44.47 50.5301C44.3295 50.3895 44.2507 50.1988 44.2507 50.0001C44.2507 49.8013 44.3295 49.6107 44.47 49.4701L49.94 44.0001L44.47 38.5301C44.3375 38.3879 44.2654 38.1999 44.2688 38.0056C44.2723 37.8113 44.351 37.6259 44.4884 37.4885C44.6258 37.3511 44.8112 37.2723 45.0055 37.2689C45.1998 37.2655 45.3878 37.3376 45.53 37.4701L51.53 43.4701C51.6705 43.6107 51.7493 43.8013 51.7493 44.0001C51.7493 44.1988 51.6705 44.3895 51.53 44.5301L45.53 50.5301C45.4608 50.6002 45.3782 50.6558 45.2872 50.6936C45.1962 50.7313 45.0985 50.7506 45 50.7501Z" fill="currentColor"/><path d="M51 44.7501H37C36.8011 44.7501 36.6103 44.6711 36.4697 44.5304C36.329 44.3898 36.25 44.199 36.25 44.0001C36.25 43.8012 36.329 43.6104 36.4697 43.4698C36.6103 43.3291 36.8011 43.2501 37 43.2501H51C51.1989 43.2501 51.3893 43.3294 51.53 43.4701C51.6705 43.6107 51.7493 43.8013 51.7493 44.0001C51.7493 44.1988 51.6705 44.3895 51.53 44.5301C51.3893 44.6707 51.1989 44.7501 51 44.7501Z" fill="currentColor"/></svg>
+    </a>
+  </aside>
+
+
+  <main class="main">
+    <div class="mobile-nav">
+      <a href="home.html">Home</a>
+      <a class="active" href="index.html">Colors</a>
+      <a href="typography.html">Typography</a>
+      <a href="buttons.html">Buttons</a>
+      <a href="icons.html">Icons</a>
+
+    </div>
+
+
+    <div class="content">
+      <header class="page-banner"><h1 class="heading-m">Colors</h1></header>
+
+      <div class="intro">
+        <div class="eyebrow">Styleguide</div>
+        <h2>Цвет задает характер интерфейса</h2>
+        <p>Основные цвета формируют визуальный язык системы, помогают расставлять акценты и поддерживают целостность всех компонентов.</p>
+      </div>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">01 / Main color</div>
+            <h2>Primary</h2>
+            <p>Главный цвет системы — для ключевых действий, активных состояний и важных акцентов.</p>
+          </div>
+          <span class="section-kicker">CORE PALETTE</span>
+        </div>
+
+        <div class="primary-feature">
+          <div class="feature-copy">
+            <div class="eyebrow">The signature color</div>
+            <h2>Выразительный.<br>Узнаваемый.</h2>
+            <p>Primary ведет пользователя по интерфейсу и помогает выделить главное. Его насыщенность создает фирменный акцент, а светлые оттенки поддерживают композицию.</p>
+            <div class="feature-meta">
+              <span class="pill">Actions</span>
+              <span class="pill">Active states</span>
+              <span class="pill">Highlights</span>
+            </div>
+          </div>
+
+          <div class="color-art">
+            <div class="orb-ring"></div>
+            <div class="orb"></div>
+            <div class="orb-dot"></div>
+            <div class="orb-hint">Потяни меня</div>
+          </div>
+        </div>
+        <div>
+          <div class="main-colors-grid">
+            <div>
+            <h3>Основные цвета</h3>
+            <p>Ключевые цвета дизайн-системы</p>
+            </div>
+          </div>
+            <div>
+
+              <button class="main-color-card" data-color="--primary-90">
+                <span class="main-color-preview primary-preview"></span>
+                <span class="main-color-info">
+                  <span class="main-color-name">Primary 90</span>
+                  <span class="main-color-description">Основной цвет палитры</span>
+                  <span class="main-color-hex" style="color: var(--primary-90)">#8077E0</span>
+                </span>
+              </button>
+            </div>
+        </div>
+        <div class="palette-panel" style="margin-top:15px">
+          <div class="palette-grid palette-grid-4">
+            <div class="swatch-item"><button class="swatch swatch-primary-100" data-color="--primary-100" aria-label="Primary 100"></button><span class="swatch-num">100</span></div>
+            <div class="swatch-item"><button class="swatch swatch-primary-90" data-color="--primary-90" aria-label="Primary 90 — основной цвет"></button><span class="swatch-num">90</span></div>
+            <div class="swatch-item"><button class="swatch swatch-primary-70" data-color="--primary-70" aria-label="Primary 70"></button><span class="swatch-num">70</span></div>
+            <div class="swatch-item"><button class="swatch swatch-primary-60" data-color="--primary-60" aria-label="Primary 60"></button><span class="swatch-num">60</span></div>
+          </div>
+          <div class="palette-grid palette-grid-4">
+            <div class="swatch-item"><button class="swatch swatch-primary-50" data-color="--primary-50" aria-label="Primary 50"></button><span class="swatch-num">50</span></div>
+            <div class="swatch-item"><button class="swatch swatch-primary-40" data-color="--primary-40" aria-label="Primary 40"></button><span class="swatch-num">40</span></div>
+            <div class="swatch-item"><button class="swatch swatch-primary-30" data-color="--primary-30" aria-label="Primary 30"></button><span class="swatch-num">30</span></div>
+            <div class="swatch-item"><button class="swatch light swatch-primary-20" data-color="--primary-20" aria-label="Primary 20"></button><span class="swatch-num">20</span></div>
+          </div>
+          <div class="swatch-label swatch-label-grid">
+            <span class="swatch-label-hint">Нажми на оттенок, чтобы скопировать HEX</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">02 / Supporting color</div>
+            <h2>Secondary</h2>
+            <p>Дополнительный цвет добавляет глубину и разнообразие, не перетягивая внимание с основного действия.</p>
+          </div>
+          <span class="section-kicker">ACCENT PALETTE</span>
+        </div>
+        <button class="main-color-card" data-color="--secondary-90">
+          <span class="main-color-preview secondary-preview"></span>
+          <span class="main-color-info">
+            <span class="main-color-name">Secondary</span>
+            <span class="main-color-description">Дополнительный цвет</span>
+            <span class="main-color-hex" style="color: var(--secondary-90)">#D077F0</span>
+          </span>
+        </button>
+
+        <div class="palette-panel" style="margin-top:15px">
+          <div class="palette-grid palette-grid-4">
+            <div class="swatch-item"><button class="swatch swatch-secondary-100" data-color="--secondary-100" aria-label="Secondary 100"></button><span class="swatch-num">100</span></div>
+            <div class="swatch-item"><button class="swatch swatch-secondary-80" data-color="--secondary-80" aria-label="Secondary 80"></button><span class="swatch-num">80</span></div>
+            <div class="swatch-item"><button class="swatch swatch-secondary-70" data-color="--secondary-70" aria-label="Secondary 70"></button><span class="swatch-num">70</span></div>
+            <div class="swatch-item"><button class="swatch swatch-secondary-60" data-color="--secondary-60" aria-label="Secondary 60"></button><span class="swatch-num">60</span></div>
+          </div>
+          <div class="palette-grid palette-grid-4">
+            <div class="swatch-item"><button class="swatch swatch-secondary-50" data-color="--secondary-50" aria-label="Secondary 50"></button><span class="swatch-num">50</span></div>
+            <div class="swatch-item"><button class="swatch swatch-secondary-40" data-color="--secondary-40" aria-label="Secondary 40"></button><span class="swatch-num">40</span></div>
+            <div class="swatch-item"><button class="swatch light swatch-secondary-20" data-color="--secondary-20" aria-label="Secondary 20"></button><span class="swatch-num">20</span></div>
+          </div>
+          <div class="swatch-label swatch-label-grid">
+            <span class="swatch-label-hint">Нажми на оттенок, чтобы скопировать HEX</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">03 / In context</div>
+            <h2>Цвета в интерфейсе</h2>
+            <p>Не просто палитра, а сочетание ролей: основной цвет ведет к действию, дополнительный поддерживает акцент.</p>
+          </div>
+        </div>
+
+        <div class="context-card">
+          <div class="context-copy">
+            <h3>Один визуальный язык — разные роли</h3>
+            <p>Посмотри, как Primary и Secondary работают вместе в небольшом примере интерфейса. Это демонстрация принципа, а не отдельный продуктовый экран.</p>
+            <div class="note-line"><span class="note-dot"></span><span>Primary — главное действие и активное состояние.</span></div>
+            <div class="note-line"><span class="note-dot"></span><span>Secondary — поддерживающий акцент.</span></div>
+          </div>
+
+          <div class="mock-ui">
+            <div class="mock-top">
+              <span class="mock-logo">BN / Studio</span>
+              <span class="mock-status">New collection</span>
+            </div>
+            <h3>Make space<br>for good ideas.</h3>
+            <p>Пример сочетания фирменных цветов в интерфейсе.</p>
+            <div class="actions">
+              <button class="btn">Explore system</button>
+              <button class="btn secondary">Learn more</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">04 / Supporting tones</div>
+            <h2>Нейтральная палитра</h2>
+            <p>Спокойная основа для текста, фона и разделителей — она помогает основным цветам оставаться заметными.</p>
+          </div>
+        </div>
+
+        <div>
+          <button class="main-color-card" data-color="--neutral-90">
+            <span class="main-color-preview neutral-preview"></span>
+            <span class="main-color-info">
+              <span class="main-color-name">Neutral 90</span>
+              <span class="main-color-description">Основной цвет палитры</span>
+              <span class="main-color-hex" style="color: var(--neutral-90)">#383C5E</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="palette-panel" style="margin-top:15px">
+          <div class="palette-grid palette-grid-6">
+            <div class="swatch-item"><button class="swatch neutral-100" data-color="--neutral-100" aria-label="Neutral 100"></button><span class="swatch-num">100</span></div>
+            <div class="swatch-item"><button class="swatch neutral-80" data-color="--neutral-80" aria-label="Neutral 80"></button><span class="swatch-num">80</span></div>
+            <div class="swatch-item"><button class="swatch neutral-70" data-color="--neutral-70" aria-label="Neutral 70"></button><span class="swatch-num">70</span></div>
+            <div class="swatch-item"><button class="swatch neutral-60" data-color="--neutral-60" aria-label="Neutral 60"></button><span class="swatch-num">60</span></div>
+            <div class="swatch-item"><button class="swatch neutral-50" data-color="--neutral-50" aria-label="Neutral 50"></button><span class="swatch-num">50</span></div>
+            <div class="swatch-item"><button class="swatch neutral-40" data-color="--neutral-40" aria-label="Neutral 40"></button><span class="swatch-num">40</span></div>
+          </div>
+          <div class="palette-grid palette-grid-6">
+            <div class="swatch-item"><button class="swatch neutral-35" data-color="--neutral-35" aria-label="Neutral 35"></button><span class="swatch-num">35</span></div>
+            <div class="swatch-item"><button class="swatch neutral-30" data-color="--neutral-30" aria-label="Neutral 30"></button><span class="swatch-num">30</span></div>
+            <div class="swatch-item"><button class="swatch neutral-25" data-color="--neutral-25" aria-label="Neutral 25"></button><span class="swatch-num">25</span></div>
+            <div class="swatch-item"><button class="swatch light neutral-20" data-color="--neutral-20" aria-label="Neutral 20"></button><span class="swatch-num">20</span></div>
+            <div class="swatch-item"><button class="swatch light neutral-15" data-color="--neutral-15" aria-label="Neutral 15"></button><span class="swatch-num">15</span></div>
+            <div class="swatch-item"><button class="swatch light neutral-10" data-color="--neutral-10" aria-label="Neutral 10"></button><span class="swatch-num">10</span></div>
+          </div>
+          <div class="palette-grid palette-grid-6">
+            <div class="swatch-item"><button class="swatch light neutral-0" data-color="--neutral-0" aria-label="Neutral 0"></button><span class="swatch-num">0</span></div>
+          </div>
+          <div class="swatch-label swatch-label-grid">
+            <span class="swatch-label-hint">Нажми на оттенок, чтобы скопировать HEX</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">05 / Functional colors</div>
+            <h2>Функциональные цвета</h2>
+            <p>Статусные цвета интерфейса — работают вне фирменной палитры.</p>
+          </div>
+          <span class="section-kicker">SYSTEM FEEDBACK</span>
+        </div>
+
+        <p class="functional-intro">
+          Функциональные цвета сообщают пользователю о результате действия или состоянии системы.
+          <strong>Красный</strong> — ошибки, деструктивные действия и критические уведомления.
+          <strong>Желтый</strong> — предупреждения и состояния, требующие внимания.
+          <strong>Зеленый</strong> — успешные операции и подтверждения.
+          Используйте их только для статусов, чтобы они не конкурировали с фирменными Primary и Secondary.
+        </p>
+
+        <div class="functional-block">
+          <button class="main-color-card" data-color="--red-90">
+            <span class="main-color-preview red-preview"></span>
+            <span class="main-color-info">
+              <span class="main-color-name">Red 90</span>
+              <span class="main-color-description">Error: «Ошибки и деструктивные действия»</span>
+              <span class="main-color-hex" style="color: var(--red-90)">#EA4D50</span>
+            </span>
+          </button>
+          <div class="palette-panel">
+            <div class="palette-grid palette-grid-6">
+              <div class="swatch-item"><button class="swatch swatch-red-100" data-color="--red-100" aria-label="Red 100"></button><span class="swatch-num">100</span></div>
+              <div class="swatch-item"><button class="swatch swatch-red-80" data-color="--red-80" aria-label="Red 80"></button><span class="swatch-num">80</span></div>
+              <div class="swatch-item"><button class="swatch swatch-red-60" data-color="--red-60" aria-label="Red 60"></button><span class="swatch-num">60</span></div>
+              <div class="swatch-item"><button class="swatch swatch-red-40" data-color="--red-40" aria-label="Red 40"></button><span class="swatch-num">40</span></div>
+              <div class="swatch-item"><button class="swatch light swatch-red-20" data-color="--red-20" aria-label="Red 20"></button><span class="swatch-num">20</span></div>
+              <span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="functional-block">
+          <button class="main-color-card" data-color="--yellow-90">
+            <span class="main-color-preview yellow-preview"></span>
+            <span class="main-color-info">
+              <span class="main-color-name">Yellow 90</span>
+              <span class="main-color-description">Warning: «Предупреждения и внимание»</span>
+              <span class="main-color-hex" style="color: #b3a410">#F7E45A</span>
+            </span>
+          </button>
+          <div class="palette-panel">
+            <div class="palette-grid palette-grid-6">
+              <div class="swatch-item"><button class="swatch swatch-yellow-100" data-color="--yellow-100" aria-label="Yellow 100"></button><span class="swatch-num">100</span></div>
+              <div class="swatch-item"><button class="swatch swatch-yellow-80" data-color="--yellow-80" aria-label="Yellow 80"></button><span class="swatch-num">80</span></div>
+              <div class="swatch-item"><button class="swatch swatch-yellow-60" data-color="--yellow-60" aria-label="Yellow 60"></button><span class="swatch-num">60</span></div>
+              <div class="swatch-item"><button class="swatch light swatch-yellow-40" data-color="--yellow-40" aria-label="Yellow 40"></button><span class="swatch-num">40</span></div>
+              <div class="swatch-item"><button class="swatch light swatch-yellow-20" data-color="--yellow-20" aria-label="Yellow 20"></button><span class="swatch-num">20</span></div>
+              <span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="functional-block">
+          <button class="main-color-card" data-color="--green-90">
+            <span class="main-color-preview green-preview"></span>
+            <span class="main-color-info">
+              <span class="main-color-name">Green 90</span>
+              <span class="main-color-description">Success: «Успешные действия и подтверждения»</span>
+              <span class="main-color-hex" style="color: var(--green-90)">#7BD167</span>
+            </span>
+          </button>
+          <div class="palette-panel">
+            <div class="palette-grid palette-grid-6">
+              <div class="swatch-item"><button class="swatch swatch-green-100" data-color="--green-100" aria-label="Green 100"></button><span class="swatch-num">100</span></div>
+              <div class="swatch-item"><button class="swatch swatch-green-80" data-color="--green-80" aria-label="Green 80"></button><span class="swatch-num">80</span></div>
+              <div class="swatch-item"><button class="swatch swatch-green-60" data-color="--green-60" aria-label="Green 60"></button><span class="swatch-num">60</span></div>
+              <div class="swatch-item"><button class="swatch light swatch-green-40" data-color="--green-40" aria-label="Green 40"></button><span class="swatch-num">40</span></div>
+              <div class="swatch-item"><button class="swatch light swatch-green-20" data-color="--green-20" aria-label="Green 20"></button><span class="swatch-num">20</span></div>
+              <span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <div>
+        <img class="brand-mark" src="img/logo.svg" alt="BN">
+      </div>
+      <nav class="footer-nav">
+        <a href="home.html">Home</a>
+        <a href="index.html">Colors</a>
+        <a href="typography.html">Typography</a>
+        <a href="buttons.html">Buttons</a>
+        <a href="icons.html">Icons</a>
+      </nav>
+      <div class="footer-right">
+        <small>Olga Batusheva &amp; Inna Nagaeva<br>© 2026. All rights reserved</small>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<div class="toast" id="toast">HEX скопирован</div>
+</body>
+</html>

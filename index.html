@@ -1,16 +1,15 @@
-
 <!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BN Design System — Colors</title>
+<title>BN Design System — Home</title>
 <link rel="stylesheet" href="css/style.css">
 <script src="js/script.js" defer></script>
 </head>
 <body>
 <div class="app">
-  
+
 <aside class="sidebar">
     <div class="brand">
       <div>
@@ -20,7 +19,7 @@
 
     <nav>
       <div class="nav-group">
-        <a class="nav-heading nav-heading-link" href="home.html">Home</a>
+        <a class="nav-heading nav-heading-link active" href="index.html">Home</a>
       </div>
 
       <div class="nav-group">
@@ -28,7 +27,7 @@
           Styleguide <svg class="chevron" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
         <div class="nav-sub">
-          <a class="nav-link active" href="index.html">Colors</a>
+          <a class="nav-link" href="colors.html">Colors</a>
           <a class="nav-link" href="typography.html">Typography</a>
         </div>
       </div>
@@ -40,8 +39,6 @@
         <div class="nav-sub">
           <a class="nav-link" href="buttons.html">Buttons</a>
           <a class="nav-link" href="icons.html">Icons</a>
-
-
         </div>
       </div>
     </nav>
@@ -57,286 +54,147 @@
 
   <main class="main">
     <div class="mobile-nav">
-      <a href="home.html">Home</a>
-      <a class="active" href="index.html">Colors</a>
+      <a class="active" href="home.html">Home</a>
+      <a href="index.html">Colors</a>
       <a href="typography.html">Typography</a>
       <a href="buttons.html">Buttons</a>
       <a href="icons.html">Icons</a>
-
     </div>
 
 
     <div class="content">
-      <header class="page-banner"><h1 class="heading-m">Colors</h1></header>
-
-      <div class="intro">
-        <div class="eyebrow">Styleguide</div>
-        <h2>Цвет задает характер интерфейса</h2>
-        <p>Основные цвета формируют визуальный язык системы, помогают расставлять акценты и поддерживают целостность всех компонентов.</p>
-      </div>
-
-      <section class="section">
-        <div class="section-head">
-          <div>
-            <div class="eyebrow">01 / Main color</div>
-            <h2>Primary</h2>
-            <p>Главный цвет системы — для ключевых действий, активных состояний и важных акцентов.</p>
-          </div>
-          <span class="section-kicker">CORE PALETTE</span>
+      <header class="page-banner">
+        <div class="banner-authors">
+          <span class="banner-authors-label">Авторы</span>
+          <span class="banner-authors-names">Olga Batusheva &amp; Inna Nagaeva</span>
         </div>
+      </header>
 
-        <div class="primary-feature">
-          <div class="feature-copy">
-            <div class="eyebrow">The signature color</div>
-            <h2>Выразительный.<br>Узнаваемый.</h2>
-            <p>Primary ведет пользователя по интерфейсу и помогает выделить главное. Его насыщенность создает фирменный акцент, а светлые оттенки поддерживают композицию.</p>
-            <div class="feature-meta">
-              <span class="pill">Actions</span>
-              <span class="pill">Active states</span>
-              <span class="pill">Highlights</span>
-            </div>
-          </div>
-
-          <div class="color-art">
-            <div class="orb-ring"></div>
-            <div class="orb"></div>
-            <div class="orb-dot"></div>
-            <div class="orb-hint">Потяни меня</div>
-          </div>
-        </div>
+      <!-- Hero -->
+      <section class="home-hero">
         <div>
-          <div class="main-colors-grid">
+          <div class="eyebrow">A visual language for digital products</div>
+          <h2 class="home-hero-title">Дизайн <span>со смыслом.</span></h2>
+          <p class="home-hero-copy">
+            BN Design System — визуальная основа интерфейсов, в которой цвет,
+            типографика и компоненты работают как единое целое.
+          </p>
+          <div class="home-hero-actions">
+            <a class="btn" href="#explore">Изучить систему</a>
+            <a class="btn secondary" href="https://www.figma.com/design/VcT1dkcrr0aIZUdzHJV1pT/%D0%94%D0%A1.-%D0%9D%D0%B0%D0%B3%D0%B0%D0%B5%D0%B2%D0%B0.-%D0%91%D0%B0%D1%82%D1%83%D1%88%D0%B5%D0%B2%D0%B0?node-id=0-1&t=jiyOrPauaGtOYL0h-1" target="_blank" rel="noreferrer">Открыть в Figma</a>
+          </div>
+          <div class="home-hero-note">Foundations · Components · Interaction</div>
+        </div>
+
+        <div class="home-art">
+          <div class="orb-ring"></div>
+          <div class="orb"></div>
+          <div class="orb orb-pink"></div>
+          <div class="orb-hint">Потяни блобы — они тянутся</div>
+        </div>
+      </section>
+
+      <!-- 00 / About -->
+      <section class="section" id="explore">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">00 / About the system</div>
+            <h2>Одна система. Множество возможностей.</h2>
+            <p>Мы собрали основные визуальные принципы и элементы интерфейса в одном месте — чтобы сохранять целостность, узнаваемость и удобство цифровых продуктов.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 01 / Styleguide -->
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">01 / Styleguide</div>
+            <h2>Основы</h2>
+            <p>Базовые решения, которые формируют визуальный язык BN: выразительная палитра и типографика с понятной иерархией.</p>
+          </div>
+        </div>
+
+        <div class="home-cards">
+          <a class="home-card" href="index.html">
             <div>
-            <h3>Основные цвета</h3>
-            <p>Ключевые цвета дизайн-системы</p>
+              <div class="eyebrow">01 / Color system</div>
+              <h3>Colors</h3>
+              <p>Primary и Secondary, нейтральная палитра и функциональные цвета. Нажми на образец на странице, чтобы скопировать HEX.</p>
             </div>
-          </div>
+            <div class="home-swatches">
+              <i style="background: var(--primary-100)"></i>
+              <i style="background: var(--primary-90)"></i>
+              <i style="background: var(--primary-70)"></i>
+              <i style="background: var(--secondary-90)"></i>
+              <i style="background: var(--neutral-90)"></i>
+              <i style="background: var(--neutral-20); border: 1px solid var(--neutral-25)"></i>
+            </div>
+            <span class="home-card-arrow"><svg viewBox="63.9898 32.0102 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M72.46 38.3C72.261 38.3 72.0703 38.3791 71.9296 38.5197C71.789 38.6604 71.71 38.8511 71.71 39.05C71.71 39.249 71.789 39.4397 71.9296 39.5804C72.0703 39.721 72.261 39.8 72.46 39.8H79.14L70.52 48.42C70.4463 48.4887 70.3872 48.5715 70.3462 48.6635C70.3052 48.7555 70.2831 48.8548 70.2814 48.9555C70.2796 49.0562 70.2981 49.1563 70.3358 49.2496C70.3736 49.343 70.4297 49.4279 70.5009 49.4991C70.5721 49.5703 70.657 49.6265 70.7504 49.6642C70.8437 49.7019 70.9438 49.7204 71.0445 49.7186C71.1452 49.7169 71.2445 49.6948 71.3365 49.6538C71.4285 49.6128 71.5113 49.5537 71.58 49.48L80.2 40.86V47.54C80.2 47.739 80.279 47.9297 80.4196 48.0704C80.5603 48.211 80.751 48.29 80.95 48.29C81.1489 48.29 81.3396 48.211 81.4803 48.0704C81.6209 47.9297 81.7 47.739 81.7 47.54V39.05C81.6982 38.9505 81.6778 38.8521 81.64 38.76C81.5855 38.6322 81.4971 38.5217 81.3842 38.4406C81.2714 38.3595 81.1385 38.3109 81 38.3H72.46Z" fill="currentColor"/></svg></span>
+          </a>
+
+          <a class="home-card" href="typography.html">
             <div>
-
-              <button class="main-color-card" data-color="--primary-90">
-                <span class="main-color-preview primary-preview"></span>
-                <span class="main-color-info">
-                  <span class="main-color-name">Primary 90</span>
-                  <span class="main-color-description">Основной цвет палитры</span>
-                  <span class="main-color-hex" style="color: var(--primary-90)">#8077E0</span>
-                </span>
-              </button>
+              <div class="eyebrow">02 / Type system</div>
+              <h3>Typography</h3>
+              <p>Manrope и система текстовых стилей: заголовки, основной текст и вспомогательные подписи.</p>
             </div>
-        </div>
-        <div class="palette-panel" style="margin-top:15px">
-          <div class="palette-grid palette-grid-4">
-            <div class="swatch-item"><button class="swatch swatch-primary-100" data-color="--primary-100" aria-label="Primary 100"></button><span class="swatch-num">100</span></div>
-            <div class="swatch-item"><button class="swatch swatch-primary-90" data-color="--primary-90" aria-label="Primary 90 — основной цвет"></button><span class="swatch-num">90</span></div>
-            <div class="swatch-item"><button class="swatch swatch-primary-70" data-color="--primary-70" aria-label="Primary 70"></button><span class="swatch-num">70</span></div>
-            <div class="swatch-item"><button class="swatch swatch-primary-60" data-color="--primary-60" aria-label="Primary 60"></button><span class="swatch-num">60</span></div>
-          </div>
-          <div class="palette-grid palette-grid-4">
-            <div class="swatch-item"><button class="swatch swatch-primary-50" data-color="--primary-50" aria-label="Primary 50"></button><span class="swatch-num">50</span></div>
-            <div class="swatch-item"><button class="swatch swatch-primary-40" data-color="--primary-40" aria-label="Primary 40"></button><span class="swatch-num">40</span></div>
-            <div class="swatch-item"><button class="swatch swatch-primary-30" data-color="--primary-30" aria-label="Primary 30"></button><span class="swatch-num">30</span></div>
-            <div class="swatch-item"><button class="swatch light swatch-primary-20" data-color="--primary-20" aria-label="Primary 20"></button><span class="swatch-num">20</span></div>
-          </div>
-          <div class="swatch-label swatch-label-grid">
-            <span class="swatch-label-hint">Нажми на оттенок, чтобы скопировать HEX</span>
-          </div>
+            <div class="home-type-sample">Aa Бб</div>
+            <span class="home-card-arrow"><svg viewBox="63.9898 32.0102 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M72.46 38.3C72.261 38.3 72.0703 38.3791 71.9296 38.5197C71.789 38.6604 71.71 38.8511 71.71 39.05C71.71 39.249 71.789 39.4397 71.9296 39.5804C72.0703 39.721 72.261 39.8 72.46 39.8H79.14L70.52 48.42C70.4463 48.4887 70.3872 48.5715 70.3462 48.6635C70.3052 48.7555 70.2831 48.8548 70.2814 48.9555C70.2796 49.0562 70.2981 49.1563 70.3358 49.2496C70.3736 49.343 70.4297 49.4279 70.5009 49.4991C70.5721 49.5703 70.657 49.6265 70.7504 49.6642C70.8437 49.7019 70.9438 49.7204 71.0445 49.7186C71.1452 49.7169 71.2445 49.6948 71.3365 49.6538C71.4285 49.6128 71.5113 49.5537 71.58 49.48L80.2 40.86V47.54C80.2 47.739 80.279 47.9297 80.4196 48.0704C80.5603 48.211 80.751 48.29 80.95 48.29C81.1489 48.29 81.3396 48.211 81.4803 48.0704C81.6209 47.9297 81.7 47.739 81.7 47.54V39.05C81.6982 38.9505 81.6778 38.8521 81.64 38.76C81.5855 38.6322 81.4971 38.5217 81.3842 38.4406C81.2714 38.3595 81.1385 38.3109 81 38.3H72.46Z" fill="currentColor"/></svg></span>
+          </a>
         </div>
       </section>
 
+      <!-- 02 / Components -->
       <section class="section">
         <div class="section-head">
           <div>
-            <div class="eyebrow">02 / Supporting color</div>
-            <h2>Secondary</h2>
-            <p>Дополнительный цвет добавляет глубину и разнообразие, не перетягивая внимание с основного действия.</p>
+            <div class="eyebrow">02 / Components</div>
+            <h2>Создано, чтобы работать безупречно.</h2>
+            <p>Компоненты помогают превращать принципы системы в последовательный пользовательский опыт — от понятных действий до узнаваемых символов.</p>
           </div>
-          <span class="section-kicker">ACCENT PALETTE</span>
         </div>
-        <button class="main-color-card" data-color="--secondary-90">
-          <span class="main-color-preview secondary-preview"></span>
-          <span class="main-color-info">
-            <span class="main-color-name">Secondary</span>
-            <span class="main-color-description">Дополнительный цвет</span>
-            <span class="main-color-hex" style="color: var(--secondary-90)">#D077F0</span>
-          </span>
-        </button>
 
-        <div class="palette-panel" style="margin-top:15px">
-          <div class="palette-grid palette-grid-4">
-            <div class="swatch-item"><button class="swatch swatch-secondary-100" data-color="--secondary-100" aria-label="Secondary 100"></button><span class="swatch-num">100</span></div>
-            <div class="swatch-item"><button class="swatch swatch-secondary-80" data-color="--secondary-80" aria-label="Secondary 80"></button><span class="swatch-num">80</span></div>
-            <div class="swatch-item"><button class="swatch swatch-secondary-70" data-color="--secondary-70" aria-label="Secondary 70"></button><span class="swatch-num">70</span></div>
-            <div class="swatch-item"><button class="swatch swatch-secondary-60" data-color="--secondary-60" aria-label="Secondary 60"></button><span class="swatch-num">60</span></div>
-          </div>
-          <div class="palette-grid palette-grid-4">
-            <div class="swatch-item"><button class="swatch swatch-secondary-50" data-color="--secondary-50" aria-label="Secondary 50"></button><span class="swatch-num">50</span></div>
-            <div class="swatch-item"><button class="swatch swatch-secondary-40" data-color="--secondary-40" aria-label="Secondary 40"></button><span class="swatch-num">40</span></div>
-            <div class="swatch-item"><button class="swatch light swatch-secondary-20" data-color="--secondary-20" aria-label="Secondary 20"></button><span class="swatch-num">20</span></div>
-          </div>
-          <div class="swatch-label swatch-label-grid">
-            <span class="swatch-label-hint">Нажми на оттенок, чтобы скопировать HEX</span>
-          </div>
+        <div class="home-cards">
+          <a class="home-card" href="buttons.html">
+            <div>
+              <div class="eyebrow">01 / Buttons</div>
+              <h3>Buttons</h3>
+              <p>Иерархия действий, размеры, стили и состояния. Измени параметры в playground и посмотри, как реагирует компонент.</p>
+            </div>
+            <div class="home-demo">
+              <button class="btn" tabindex="-1">Primary action</button>
+              <button class="btn secondary" tabindex="-1">Secondary</button>
+            </div>
+            <span class="home-card-arrow"><svg viewBox="63.9898 32.0102 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M72.46 38.3C72.261 38.3 72.0703 38.3791 71.9296 38.5197C71.789 38.6604 71.71 38.8511 71.71 39.05C71.71 39.249 71.789 39.4397 71.9296 39.5804C72.0703 39.721 72.261 39.8 72.46 39.8H79.14L70.52 48.42C70.4463 48.4887 70.3872 48.5715 70.3462 48.6635C70.3052 48.7555 70.2831 48.8548 70.2814 48.9555C70.2796 49.0562 70.2981 49.1563 70.3358 49.2496C70.3736 49.343 70.4297 49.4279 70.5009 49.4991C70.5721 49.5703 70.657 49.6265 70.7504 49.6642C70.8437 49.7019 70.9438 49.7204 71.0445 49.7186C71.1452 49.7169 71.2445 49.6948 71.3365 49.6538C71.4285 49.6128 71.5113 49.5537 71.58 49.48L80.2 40.86V47.54C80.2 47.739 80.279 47.9297 80.4196 48.0704C80.5603 48.211 80.751 48.29 80.95 48.29C81.1489 48.29 81.3396 48.211 81.4803 48.0704C81.6209 47.9297 81.7 47.739 81.7 47.54V39.05C81.6982 38.9505 81.6778 38.8521 81.64 38.76C81.5855 38.6322 81.4971 38.5217 81.3842 38.4406C81.2714 38.3595 81.1385 38.3109 81 38.3H72.46Z" fill="currentColor"/></svg></span>
+          </a>
+
+          <a class="home-card" href="icons.html">
+            <div>
+              <div class="eyebrow">02 / Visual language</div>
+              <h3>Icons</h3>
+              <p>Иконки сгруппированы по смыслу: навигация, действия, уведомления, аккаунт, настройки, коммуникация и другие категории.</p>
+            </div>
+            <div class="home-icons-row">
+              <span><svg viewBox="0 496 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 506.75H4C3.80109 506.75 3.61032 506.671 3.46967 506.53C3.32902 506.39 3.25 506.199 3.25 506C3.25 505.801 3.32902 505.61 3.46967 505.47C3.61032 505.329 3.80109 505.25 4 505.25H20C20.1989 505.25 20.3897 505.329 20.5303 505.47C20.671 505.61 20.75 505.801 20.75 506C20.75 506.199 20.671 506.39 20.5303 506.53C20.3897 506.671 20.1989 506.75 20 506.75ZM20 502.75H4C3.80109 502.75 3.61032 502.671 3.46967 502.53C3.32902 502.39 3.25 502.199 3.25 502C3.25 501.801 3.32902 501.61 3.46967 501.47C3.61032 501.329 3.80109 501.25 4 501.25H20C20.1989 501.25 20.3897 501.329 20.5303 501.47C20.671 501.61 20.75 501.801 20.75 502C20.75 502.199 20.671 502.39 20.5303 502.53C20.3897 502.671 20.1989 502.75 20 502.75ZM20 510.75H4C3.80109 510.75 3.61032 510.671 3.46967 510.53C3.32902 510.39 3.25 510.199 3.25 510C3.25 509.801 3.32902 509.61 3.46967 509.47C3.61032 509.329 3.80109 509.25 4 509.25H20C20.1989 509.25 20.3897 509.329 20.5303 509.47C20.671 509.61 20.75 509.801 20.75 510C20.75 510.199 20.671 510.39 20.5303 510.53C20.3897 510.671 20.1989 510.75 20 510.75ZM20 514.75H4C3.80109 514.75 3.61032 514.671 3.46967 514.53C3.32902 514.39 3.25 514.199 3.25 514C3.25 513.801 3.32902 513.61 3.46967 513.47C3.61032 513.329 3.80109 513.25 4 513.25H20C20.1989 513.25 20.3897 513.329 20.5303 513.47C20.671 513.61 20.75 513.801 20.75 514C20.75 514.199 20.671 514.39 20.5303 514.53C20.3897 514.671 20.1989 514.75 20 514.75Z" fill="currentColor"/></svg></span>
+              <span><svg viewBox="680 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M697 10.25H688.75V8C688.75 7.13805 689.092 6.3114 689.702 5.7019C690.311 5.09241 691.138 4.75 692 4.75C692.862 4.75 693.689 5.09241 694.298 5.7019C694.908 6.3114 695.25 7.13805 695.25 8C695.25 8.19891 695.329 8.38968 695.47 8.53033C695.61 8.67098 695.801 8.75 696 8.75C696.199 8.75 696.39 8.67098 696.53 8.53033C696.671 8.38968 696.75 8.19891 696.75 8C696.75 6.74022 696.25 5.53204 695.359 4.64124C694.468 3.75045 693.26 3.25 692 3.25C690.74 3.25 689.532 3.75045 688.641 4.64124C687.75 5.53204 687.25 6.74022 687.25 8V10.25H687C686.271 10.25 685.571 10.5397 685.055 11.0555C684.54 11.5712 684.25 12.2707 684.25 13V18C684.25 18.7293 684.54 19.4288 685.055 19.9445C685.571 20.4603 686.271 20.75 687 20.75H697C697.729 20.75 698.429 20.4603 698.945 19.9445C699.46 19.4288 699.75 18.7293 699.75 18V13C699.75 12.2707 699.46 11.5712 698.945 11.0555C698.429 10.5397 697.729 10.25 697 10.25ZM698.25 18C698.25 18.3315 698.118 18.6495 697.884 18.8839C697.649 19.1183 697.332 19.25 697 19.25H687C686.668 19.25 686.351 19.1183 686.116 18.8839C685.882 18.6495 685.75 18.3315 685.75 18V13C685.75 12.6685 685.882 12.3505 686.116 12.1161C686.351 11.8817 686.668 11.75 687 11.75H697C697.332 11.75 697.649 11.8817 697.884 12.1161C698.118 12.3505 698.25 12.6685 698.25 13V18Z" fill="currentColor"/></svg></span>
+              <span><svg viewBox="680 279.9635 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M692 292.25C691.258 292.25 690.533 292.03 689.917 291.618C689.3 291.206 688.819 290.62 688.535 289.935C688.252 289.25 688.177 288.496 688.322 287.768C688.467 287.041 688.824 286.373 689.348 285.848C689.873 285.324 690.541 284.967 691.268 284.822C691.996 284.677 692.75 284.752 693.435 285.035C694.12 285.319 694.706 285.8 695.118 286.417C695.53 287.033 695.75 287.758 695.75 288.5C695.75 289.495 695.355 290.448 694.652 291.152C693.948 291.855 692.995 292.25 692 292.25ZM692 286.25C691.555 286.25 691.12 286.382 690.75 286.629C690.38 286.876 690.092 287.228 689.921 287.639C689.751 288.05 689.706 288.502 689.793 288.939C689.88 289.375 690.094 289.776 690.409 290.091C690.724 290.406 691.125 290.62 691.561 290.707C691.998 290.794 692.45 290.749 692.861 290.579C693.272 290.408 693.624 290.12 693.871 289.75C694.118 289.38 694.25 288.945 694.25 288.5C694.25 287.903 694.013 287.331 693.591 286.909C693.169 286.487 692.597 286.25 692 286.25ZM699 299.25C698.802 299.247 698.613 299.168 698.473 299.027C698.332 298.887 698.253 298.698 698.25 298.5C698.25 296.55 697.19 295.25 692 295.25C686.81 295.25 685.75 296.55 685.75 298.5C685.75 298.699 685.671 298.89 685.53 299.03C685.39 299.171 685.199 299.25 685 299.25C684.801 299.25 684.61 299.171 684.47 299.03C684.329 298.89 684.25 298.699 684.25 298.5C684.25 293.75 689.68 293.75 692 293.75C694.32 293.75 699.75 293.75 699.75 298.5C699.747 298.698 699.668 298.887 699.527 299.027C699.387 299.168 699.198 299.247 699 299.25Z" fill="currentColor"/></svg></span>
+              <span><svg viewBox="128 744.0035 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M140 763.75C139.801 763.75 139.61 763.671 139.47 763.53L132.7 756.74C131.784 755.805 131.271 754.549 131.271 753.24C131.271 751.931 131.784 750.674 132.7 749.74C133.628 748.812 134.887 748.29 136.2 748.29C137.513 748.29 138.772 748.812 139.7 749.74L140 750L140.28 749.72C140.739 749.256 141.285 748.888 141.888 748.637C142.491 748.386 143.137 748.258 143.79 748.26C144.442 748.257 145.088 748.384 145.69 748.632C146.293 748.881 146.84 749.248 147.3 749.71C148.216 750.644 148.729 751.901 148.729 753.21C148.729 754.519 148.216 755.775 147.3 756.71L140.53 763.5C140.463 763.575 140.381 763.636 140.29 763.679C140.199 763.722 140.1 763.746 140 763.75ZM136.21 749.75C135.756 749.747 135.305 749.833 134.885 750.005C134.464 750.176 134.082 750.43 133.76 750.75C133.111 751.402 132.746 752.285 132.746 753.205C132.746 754.125 133.111 755.008 133.76 755.66L140 761.94L146.23 755.68C146.552 755.358 146.808 754.975 146.983 754.554C147.158 754.132 147.247 753.681 147.247 753.225C147.247 752.769 147.158 752.317 146.983 751.896C146.808 751.475 146.552 751.092 146.23 750.77C145.91 750.449 145.53 750.195 145.111 750.024C144.692 749.852 144.243 749.766 143.79 749.77C143.336 749.767 142.885 749.853 142.465 750.025C142.044 750.196 141.662 750.45 141.34 750.77L140.53 751.58C140.387 751.716 140.197 751.791 140 751.791C139.803 751.791 139.613 751.716 139.47 751.58L138.66 750.77C138.339 750.446 137.958 750.189 137.537 750.014C137.117 749.839 136.665 749.749 136.21 749.75Z" fill="currentColor"/></svg></span>
+              <span><svg viewBox="679.9685 560.9685 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M692 576.25C691.357 576.25 690.729 576.059 690.194 575.702C689.66 575.345 689.243 574.837 688.997 574.244C688.751 573.65 688.687 572.996 688.812 572.366C688.938 571.735 689.247 571.156 689.702 570.702C690.156 570.247 690.736 569.938 691.366 569.812C691.996 569.687 692.65 569.751 693.244 569.997C693.838 570.243 694.345 570.66 694.702 571.194C695.059 571.729 695.25 572.357 695.25 573C695.247 573.861 694.904 574.686 694.295 575.295C693.686 575.904 692.861 576.247 692 576.25ZM692 571.25C691.654 571.25 691.316 571.352 691.028 571.545C690.74 571.737 690.516 572.01 690.383 572.33C690.251 572.65 690.216 573.002 690.284 573.341C690.351 573.681 690.518 573.992 690.763 574.237C691.007 574.482 691.319 574.649 691.659 574.716C691.998 574.784 692.35 574.749 692.67 574.617C692.989 574.484 693.263 574.26 693.455 573.972C693.647 573.684 693.75 573.346 693.75 573C693.747 572.536 693.562 572.093 693.235 571.765C692.907 571.438 692.463 571.252 692 571.25Z" fill="currentColor"/><path d="M698 579.25H686C685.271 579.25 684.571 578.96 684.055 578.444C683.54 577.929 683.25 577.229 683.25 576.5V570.5C683.25 569.77 683.54 569.071 684.055 568.555C684.571 568.04 685.271 567.75 686 567.75H686.6L687.78 566C688.032 565.624 688.373 565.317 688.773 565.104C689.172 564.891 689.618 564.78 690.07 564.78H693.93C694.382 564.78 694.828 564.891 695.227 565.104C695.627 565.317 695.968 565.624 696.22 566L697.4 567.75H698C698.729 567.75 699.429 568.04 699.945 568.555C700.46 569.071 700.75 569.77 700.75 570.5V576.5C700.75 577.229 700.46 577.929 699.945 578.444C699.429 578.96 698.729 579.25 698 579.25ZM686 569.25C685.668 569.25 685.351 569.381 685.116 569.616C684.882 569.85 684.75 570.168 684.75 570.5V576.5C684.75 576.831 684.882 577.149 685.116 577.384C685.351 577.618 685.668 577.75 686 577.75H698C698.332 577.75 698.649 577.618 698.884 577.384C699.118 577.149 699.25 576.831 699.25 576.5V570.5C699.25 570.168 699.118 569.85 698.884 569.616C698.649 569.381 698.332 569.25 698 569.25H697C696.878 569.25 696.757 569.219 696.649 569.162C696.541 569.104 696.449 569.021 696.38 568.92L695 566.81C694.891 566.643 694.743 566.505 694.569 566.407C694.394 566.31 694.199 566.256 694 566.25H690.07C689.871 566.256 689.676 566.31 689.501 566.407C689.327 566.505 689.179 566.643 689.07 566.81L687.62 568.92C687.551 569.021 687.459 569.104 687.351 569.162C687.243 569.219 687.122 569.25 687 569.25H686Z" fill="currentColor"/></svg></span>
+            </div>
+            <span class="home-card-arrow"><svg viewBox="63.9898 32.0102 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M72.46 38.3C72.261 38.3 72.0703 38.3791 71.9296 38.5197C71.789 38.6604 71.71 38.8511 71.71 39.05C71.71 39.249 71.789 39.4397 71.9296 39.5804C72.0703 39.721 72.261 39.8 72.46 39.8H79.14L70.52 48.42C70.4463 48.4887 70.3872 48.5715 70.3462 48.6635C70.3052 48.7555 70.2831 48.8548 70.2814 48.9555C70.2796 49.0562 70.2981 49.1563 70.3358 49.2496C70.3736 49.343 70.4297 49.4279 70.5009 49.4991C70.5721 49.5703 70.657 49.6265 70.7504 49.6642C70.8437 49.7019 70.9438 49.7204 71.0445 49.7186C71.1452 49.7169 71.2445 49.6948 71.3365 49.6538C71.4285 49.6128 71.5113 49.5537 71.58 49.48L80.2 40.86V47.54C80.2 47.739 80.279 47.9297 80.4196 48.0704C80.5603 48.211 80.751 48.29 80.95 48.29C81.1489 48.29 81.3396 48.211 81.4803 48.0704C81.6209 47.9297 81.7 47.739 81.7 47.54V39.05C81.6982 38.9505 81.6778 38.8521 81.64 38.76C81.5855 38.6322 81.4971 38.5217 81.3842 38.4406C81.2714 38.3595 81.1385 38.3109 81 38.3H72.46Z" fill="currentColor"/></svg></span>
+          </a>
         </div>
       </section>
 
-      <section class="section">
-        <div class="section-head">
-          <div>
-            <div class="eyebrow">03 / In context</div>
-            <h2>Цвета в интерфейсе</h2>
-            <p>Не просто палитра, а сочетание ролей: основной цвет ведет к действию, дополнительный поддерживает акцент.</p>
-          </div>
-        </div>
-
-        <div class="context-card">
-          <div class="context-copy">
-            <h3>Один визуальный язык — разные роли</h3>
-            <p>Посмотри, как Primary и Secondary работают вместе в небольшом примере интерфейса. Это демонстрация принципа, а не отдельный продуктовый экран.</p>
-            <div class="note-line"><span class="note-dot"></span><span>Primary — главное действие и активное состояние.</span></div>
-            <div class="note-line"><span class="note-dot"></span><span>Secondary — поддерживающий акцент.</span></div>
-          </div>
-
-          <div class="mock-ui">
-            <div class="mock-top">
-              <span class="mock-logo">BN / Studio</span>
-              <span class="mock-status">New collection</span>
-            </div>
-            <h3>Make space<br>for good ideas.</h3>
-            <p>Пример сочетания фирменных цветов в интерфейсе.</p>
-            <div class="actions">
-              <button class="btn">Explore system</button>
-              <button class="btn secondary">Learn more</button>
-            </div>
-          </div>
-        </div>
+      <!-- CTA -->
+      <section class="home-cta">
+        <div class="eyebrow">Explore beyond the overview</div>
+        <h2>Все детали — в Figma.</h2>
+        <p>Откройте исходную дизайн-систему, чтобы изучить полные спецификации, структуру компонентов и все состояния.</p>
+        <a class="btn" href="https://www.figma.com/design/VcT1dkcrr0aIZUdzHJV1pT/%D0%94%D0%A1.-%D0%9D%D0%B0%D0%B3%D0%B0%D0%B5%D0%B2%D0%B0.-%D0%91%D0%B0%D1%82%D1%83%D1%88%D0%B5%D0%B2%D0%B0?node-id=0-1&t=jiyOrPauaGtOYL0h-1" target="_blank" rel="noreferrer">Go to Figma</a>
       </section>
 
-      <section class="section">
-        <div class="section-head">
-          <div>
-            <div class="eyebrow">04 / Supporting tones</div>
-            <h2>Нейтральная палитра</h2>
-            <p>Спокойная основа для текста, фона и разделителей — она помогает основным цветам оставаться заметными.</p>
-          </div>
-        </div>
-
-        <div>
-          <button class="main-color-card" data-color="--neutral-90">
-            <span class="main-color-preview neutral-preview"></span>
-            <span class="main-color-info">
-              <span class="main-color-name">Neutral 90</span>
-              <span class="main-color-description">Основной цвет палитры</span>
-              <span class="main-color-hex" style="color: var(--neutral-90)">#383C5E</span>
-            </span>
-          </button>
-        </div>
-
-        <div class="palette-panel" style="margin-top:15px">
-          <div class="palette-grid palette-grid-6">
-            <div class="swatch-item"><button class="swatch neutral-100" data-color="--neutral-100" aria-label="Neutral 100"></button><span class="swatch-num">100</span></div>
-            <div class="swatch-item"><button class="swatch neutral-80" data-color="--neutral-80" aria-label="Neutral 80"></button><span class="swatch-num">80</span></div>
-            <div class="swatch-item"><button class="swatch neutral-70" data-color="--neutral-70" aria-label="Neutral 70"></button><span class="swatch-num">70</span></div>
-            <div class="swatch-item"><button class="swatch neutral-60" data-color="--neutral-60" aria-label="Neutral 60"></button><span class="swatch-num">60</span></div>
-            <div class="swatch-item"><button class="swatch neutral-50" data-color="--neutral-50" aria-label="Neutral 50"></button><span class="swatch-num">50</span></div>
-            <div class="swatch-item"><button class="swatch neutral-40" data-color="--neutral-40" aria-label="Neutral 40"></button><span class="swatch-num">40</span></div>
-          </div>
-          <div class="palette-grid palette-grid-6">
-            <div class="swatch-item"><button class="swatch neutral-35" data-color="--neutral-35" aria-label="Neutral 35"></button><span class="swatch-num">35</span></div>
-            <div class="swatch-item"><button class="swatch neutral-30" data-color="--neutral-30" aria-label="Neutral 30"></button><span class="swatch-num">30</span></div>
-            <div class="swatch-item"><button class="swatch neutral-25" data-color="--neutral-25" aria-label="Neutral 25"></button><span class="swatch-num">25</span></div>
-            <div class="swatch-item"><button class="swatch light neutral-20" data-color="--neutral-20" aria-label="Neutral 20"></button><span class="swatch-num">20</span></div>
-            <div class="swatch-item"><button class="swatch light neutral-15" data-color="--neutral-15" aria-label="Neutral 15"></button><span class="swatch-num">15</span></div>
-            <div class="swatch-item"><button class="swatch light neutral-10" data-color="--neutral-10" aria-label="Neutral 10"></button><span class="swatch-num">10</span></div>
-          </div>
-          <div class="palette-grid palette-grid-6">
-            <div class="swatch-item"><button class="swatch light neutral-0" data-color="--neutral-0" aria-label="Neutral 0"></button><span class="swatch-num">0</span></div>
-          </div>
-          <div class="swatch-label swatch-label-grid">
-            <span class="swatch-label-hint">Нажми на оттенок, чтобы скопировать HEX</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="section-head">
-          <div>
-            <div class="eyebrow">05 / Functional colors</div>
-            <h2>Функциональные цвета</h2>
-            <p>Статусные цвета интерфейса — работают вне фирменной палитры.</p>
-          </div>
-          <span class="section-kicker">SYSTEM FEEDBACK</span>
-        </div>
-
-        <p class="functional-intro">
-          Функциональные цвета сообщают пользователю о результате действия или состоянии системы.
-          <strong>Красный</strong> — ошибки, деструктивные действия и критические уведомления.
-          <strong>Желтый</strong> — предупреждения и состояния, требующие внимания.
-          <strong>Зеленый</strong> — успешные операции и подтверждения.
-          Используйте их только для статусов, чтобы они не конкурировали с фирменными Primary и Secondary.
-        </p>
-
-        <div class="functional-block">
-          <button class="main-color-card" data-color="--red-90">
-            <span class="main-color-preview red-preview"></span>
-            <span class="main-color-info">
-              <span class="main-color-name">Red 90</span>
-              <span class="main-color-description">Error: «Ошибки и деструктивные действия»</span>
-              <span class="main-color-hex" style="color: var(--red-90)">#EA4D50</span>
-            </span>
-          </button>
-          <div class="palette-panel">
-            <div class="palette-grid palette-grid-6">
-              <div class="swatch-item"><button class="swatch swatch-red-100" data-color="--red-100" aria-label="Red 100"></button><span class="swatch-num">100</span></div>
-              <div class="swatch-item"><button class="swatch swatch-red-80" data-color="--red-80" aria-label="Red 80"></button><span class="swatch-num">80</span></div>
-              <div class="swatch-item"><button class="swatch swatch-red-60" data-color="--red-60" aria-label="Red 60"></button><span class="swatch-num">60</span></div>
-              <div class="swatch-item"><button class="swatch swatch-red-40" data-color="--red-40" aria-label="Red 40"></button><span class="swatch-num">40</span></div>
-              <div class="swatch-item"><button class="swatch light swatch-red-20" data-color="--red-20" aria-label="Red 20"></button><span class="swatch-num">20</span></div>
-              <span></span>
-            </div>
-          </div>
-        </div>
-
-        <div class="functional-block">
-          <button class="main-color-card" data-color="--yellow-90">
-            <span class="main-color-preview yellow-preview"></span>
-            <span class="main-color-info">
-              <span class="main-color-name">Yellow 90</span>
-              <span class="main-color-description">Warning: «Предупреждения и внимание»</span>
-              <span class="main-color-hex" style="color: #b3a410">#F7E45A</span>
-            </span>
-          </button>
-          <div class="palette-panel">
-            <div class="palette-grid palette-grid-6">
-              <div class="swatch-item"><button class="swatch swatch-yellow-100" data-color="--yellow-100" aria-label="Yellow 100"></button><span class="swatch-num">100</span></div>
-              <div class="swatch-item"><button class="swatch swatch-yellow-80" data-color="--yellow-80" aria-label="Yellow 80"></button><span class="swatch-num">80</span></div>
-              <div class="swatch-item"><button class="swatch swatch-yellow-60" data-color="--yellow-60" aria-label="Yellow 60"></button><span class="swatch-num">60</span></div>
-              <div class="swatch-item"><button class="swatch light swatch-yellow-40" data-color="--yellow-40" aria-label="Yellow 40"></button><span class="swatch-num">40</span></div>
-              <div class="swatch-item"><button class="swatch light swatch-yellow-20" data-color="--yellow-20" aria-label="Yellow 20"></button><span class="swatch-num">20</span></div>
-              <span></span>
-            </div>
-          </div>
-        </div>
-
-        <div class="functional-block">
-          <button class="main-color-card" data-color="--green-90">
-            <span class="main-color-preview green-preview"></span>
-            <span class="main-color-info">
-              <span class="main-color-name">Green 90</span>
-              <span class="main-color-description">Success: «Успешные действия и подтверждения»</span>
-              <span class="main-color-hex" style="color: var(--green-90)">#7BD167</span>
-            </span>
-          </button>
-          <div class="palette-panel">
-            <div class="palette-grid palette-grid-6">
-              <div class="swatch-item"><button class="swatch swatch-green-100" data-color="--green-100" aria-label="Green 100"></button><span class="swatch-num">100</span></div>
-              <div class="swatch-item"><button class="swatch swatch-green-80" data-color="--green-80" aria-label="Green 80"></button><span class="swatch-num">80</span></div>
-              <div class="swatch-item"><button class="swatch swatch-green-60" data-color="--green-60" aria-label="Green 60"></button><span class="swatch-num">60</span></div>
-              <div class="swatch-item"><button class="swatch light swatch-green-40" data-color="--green-40" aria-label="Green 40"></button><span class="swatch-num">40</span></div>
-              <div class="swatch-item"><button class="swatch light swatch-green-20" data-color="--green-20" aria-label="Green 20"></button><span class="swatch-num">20</span></div>
-              <span></span>
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
 
     <footer class="footer">
@@ -357,6 +215,5 @@
   </main>
 </div>
 
-<div class="toast" id="toast">HEX скопирован</div>
 </body>
 </html>
