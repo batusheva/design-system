@@ -88,7 +88,7 @@ if (demoButton) {
 // ==========================================
 
 
-document.querySelectorAll('.swatch').forEach(s => {
+document.querySelectorAll('.swatch, .main-color-card').forEach(s => {
     s.addEventListener('click', async () => {
         const colorVariable = s.dataset.color;
 

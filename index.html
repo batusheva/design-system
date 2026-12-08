@@ -5,9 +5,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BN Design System — Colors</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <script src="js/script.js" defer></script>
 </head>
@@ -20,9 +17,11 @@
       </div>
     </div>
 
+    <div class="search"><input type="text" placeholder="Введите текст" aria-label="Поиск"><span>⌕</span></div>
+
     <nav>
       <div class="nav-group">
-        <div class="nav-heading">Styleguide <svg class="chevron" viewBox="160 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M177 15.2501C176.902 15.2506 176.804 15.2313 176.713 15.1936C176.622 15.1558 176.539 15.1002 176.47 15.0301L172 10.5601L167.53 15.0001C167.389 15.0915 167.222 15.1329 167.054 15.1177C166.887 15.1025 166.73 15.0316 166.607 14.9163C166.485 14.8011 166.405 14.6481 166.38 14.482C166.355 14.3158 166.387 14.1461 166.47 14.0001L171.47 9.0001C171.611 8.85965 171.801 8.78076 172 8.78076C172.199 8.78076 172.389 8.85965 172.53 9.0001L177.53 14.0001C177.671 14.1407 177.749 14.3314 177.749 14.5301C177.749 14.7289 177.671 14.9195 177.53 15.0601C177.385 15.1908 177.195 15.2591 177 15.2501Z" fill="currentColor"/></svg></div>
+        <div class="nav-heading">Styleguide <span class="chevron">⌃</span></div>
         <div class="nav-sub">
           <a class="nav-link active" href="index.html">Colors</a>
           <a class="nav-link" href="typography.html">Typography</a>
@@ -30,34 +29,49 @@
       </div>
 
       <div class="nav-group">
-        <div class="nav-heading">Components <svg class="chevron" viewBox="160 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M177 15.2501C176.902 15.2506 176.804 15.2313 176.713 15.1936C176.622 15.1558 176.539 15.1002 176.47 15.0301L172 10.5601L167.53 15.0001C167.389 15.0915 167.222 15.1329 167.054 15.1177C166.887 15.1025 166.73 15.0316 166.607 14.9163C166.485 14.8011 166.405 14.6481 166.38 14.482C166.355 14.3158 166.387 14.1461 166.47 14.0001L171.47 9.0001C171.611 8.85965 171.801 8.78076 172 8.78076C172.199 8.78076 172.389 8.85965 172.53 9.0001L177.53 14.0001C177.671 14.1407 177.749 14.3314 177.749 14.5301C177.749 14.7289 177.671 14.9195 177.53 15.0601C177.385 15.1908 177.195 15.2591 177 15.2501Z" fill="currentColor"/></svg></div>
+        <div class="nav-heading">Components <span class="chevron">⌃</span></div>
         <div class="nav-sub">
-          <a class="nav-link" href="icons.html">Icons</a>
+          <div class="nav-heading" style="font-size:17px;margin:13px 0 5px">Atom <span class="chevron">⌃</span></div>
+          <a class="nav-link" href="#icons">Icons</a>
+          <a class="nav-link" href="#radiobutton">Radiobutton</a>
+          <a class="nav-link" href="#checkbox">Checkbox</a>
+          <a class="nav-link" href="#toggle">Toggle</a>
 
+          <div class="nav-heading" style="font-size:17px;margin:13px 0 5px">Molecule <span class="chevron">⌃</span></div>
+          <a class="nav-link" href="#badges">Badges</a>
           <a class="nav-link" href="buttons.html">Buttons</a>
+          <a class="nav-link" href="#chips">Chips</a>
+          <a class="nav-link" href="#input">Input</a>
+          <a class="nav-link" href="#select">Select</a>
+          <a class="nav-link" href="#textarea">Text area</a>
 
+          <div class="nav-heading" style="font-size:17px;margin:13px 0 5px">Organism <span class="chevron">⌃</span></div>
+          <a class="nav-link" href="#table">Table</a>
+          <a class="nav-link" href="#modals">Modals</a>
+          <a class="nav-link" href="#datepicker">Date picker</a>
+          <a class="nav-link" href="#uploader">File uploader</a>
         </div>
       </div>
     </nav>
 
-    <a class="figma-link" href="https://www.figma.com/design/VcT1dkcrr0aIZUdzHJV1pT/%D0%94%D0%A1.-%D0%9D%D0%B0%D0%B3%D0%B0%D0%B5%D0%B2%D0%B0.-%D0%91%D0%B0%D1%82%D1%83%D1%88%D0%B5%D0%B2%D0%B0?node-id=0-1&t=jiyOrPauaGtOYL0h-1" target="_blank" rel="noreferrer">Go to Figma&nbsp; <svg class="link-arrow" viewBox="32 32 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M45 50.7501C44.9015 50.7506 44.8038 50.7313 44.7128 50.6936C44.6218 50.6558 44.5392 50.6002 44.47 50.5301C44.3295 50.3895 44.2507 50.1988 44.2507 50.0001C44.2507 49.8013 44.3295 49.6107 44.47 49.4701L49.94 44.0001L44.47 38.5301C44.3375 38.3879 44.2654 38.1999 44.2688 38.0056C44.2723 37.8113 44.351 37.6259 44.4884 37.4885C44.6258 37.3511 44.8112 37.2723 45.0055 37.2689C45.1998 37.2655 45.3878 37.3376 45.53 37.4701L51.53 43.4701C51.6705 43.6107 51.7493 43.8013 51.7493 44.0001C51.7493 44.1988 51.6705 44.3895 51.53 44.5301L45.53 50.5301C45.4608 50.6002 45.3782 50.6558 45.2872 50.6936C45.1962 50.7313 45.0985 50.7506 45 50.7501Z" fill="currentColor"/><path d="M51 44.7501H37C36.8011 44.7501 36.6103 44.6711 36.4697 44.5304C36.329 44.3898 36.25 44.199 36.25 44.0001C36.25 43.8012 36.329 43.6104 36.4697 43.4698C36.6103 43.3291 36.8011 43.2501 37 43.2501H51C51.1989 43.2501 51.3893 43.3294 51.53 43.4701C51.6705 43.6107 51.7493 43.8013 51.7493 44.0001C51.7493 44.1988 51.6705 44.3895 51.53 44.5301C51.3893 44.6707 51.1989 44.7501 51 44.7501Z" fill="currentColor"/></svg></a>
+    <a class="figma-link" href="https://www.figma.com/design/VcT1dkcrr0aIZUdzHJV1pT/%D0%94%D0%A1.-%D0%9D%D0%B0%D0%B3%D0%B0%D0%B5%D0%B2%D0%B0.-%D0%91%D0%B0%D1%82%D1%83%D1%88%D0%B5%D0%B2%D0%B0?node-id=0-1&t=jiyOrPauaGtOYL0h-1" target="_blank" rel="noreferrer">Go to Figma&nbsp; →</a>
   </aside>
+
 
   <!-- Кнопки сверху, потом УДАЛИТЬ!!!!!!-->
   <main class="main">
     <div class="mobile-nav">
       <a class="active" href="index.html">Colors</a>
-      <a href="typography.html">Typography</a>
-      <a href="icons.html">Icons</a>
       <a href="buttons.html">Buttons</a>
     </div>
+
 
     <div class="content">
       <header class="page-banner"><h1 class="heading-m">Colors</h1></header>
 
       <div class="intro">
         <div class="eyebrow">Styleguide / Foundations</div>
-        <h2>Цвет задает характер интерфейса</h2>
+        <h2>Цвет задаёт характер интерфейса</h2>
         <p>Основные цвета формируют визуальный язык системы, помогают расставлять акценты и поддерживают целостность всех компонентов.</p>
       </div>
 
@@ -75,7 +89,7 @@
           <div class="feature-copy">
             <div class="eyebrow">The signature color</div>
             <h2>Выразительный.<br>Узнаваемый.</h2>
-            <p>Primary ведет пользователя по интерфейсу и помогает выделить главное. Его насыщенность создает фирменный акцент, а светлые оттенки поддерживают композицию.</p>
+            <p>Primary ведёт пользователя по интерфейсу и помогает выделить главное. Его насыщенность создаёт фирменный акцент, а светлые оттенки поддерживают композицию.</p>
             <div class="feature-meta">
               <span class="pill">Actions</span>
               <span class="pill">Active states</span>
@@ -90,10 +104,27 @@
             <div class="orb-hint">Потяни меня</div>
           </div>
         </div>
+        <div>
+          <div class="main-colors-grid">
+            <div>
+            <h3>Основные цвета</h3>
+            <p>Ключевые цвета дизайн-системы</p>
+            </div>
+          </div>
+            <div>
 
+              <button class="main-color-card" data-color="--primary-850">
+                <span class="main-color-preview primary-preview"></span>
+                <span class="main-color-info">
+                  <span class="main-color-name">Primary</span>
+                  <span class="main-color-description">Основной цвет</span>
+                  <span class="main-color-hex" style="color: var(--primary-900)">#8077E0</span>
+                </span>
+              </button>
+            </div>
+        </div>
         <div class="palette-panel" style="margin-top:15px">
           <div class="palette-row">
-            <button class="swatch main-swatch swatch-primary-850" data-color="--primary-850" aria-label="Primary 850"></button>
             <button class="swatch swatch-primary-1000" data-color="--primary-1000" aria-label="Primary 1000"></button>
             <button class="swatch swatch-primary-700" data-color="--primary-700" aria-label="Primary 700"></button>
             <button class="swatch swatch-primary-600" data-color="--primary-600" aria-label="Primary 600"></button>
@@ -101,8 +132,8 @@
             <button class="swatch light swatch-primary-200" data-color="--primary-200" aria-label="Primary 200"></button>
           </div>
           <div class="swatch-label swatch-label-grid">
-            <span class="swatch-label-first">Основной цвет палитры</span>
-            <span></span><span></span><span></span><span></span><span></span>
+            <!-- <span class="swatch-label-first">Dark</span>
+            <span></span><span></span><span></span><span></span><span></span> -->
             <span class="swatch-label-hint">Нажми на оттенок, чтобы скопировать HEX</span>
           </div>
         </div>
@@ -117,6 +148,14 @@
           </div>
           <span class="section-kicker">ACCENT PALETTE</span>
         </div>
+        <button class="main-color-card" data-color="--secondary-900">
+          <span class="main-color-preview secondary-preview"></span>
+          <span class="main-color-info">
+            <span class="main-color-name">Secondary</span>
+            <span class="main-color-description">Дополнительный цвет</span>
+            <span class="main-color-hex" style="color: var(--secondary-900)">#D077F0</span>
+          </span>
+        </button>
 
         <div class="secondary-layout">
           <div class="secondary-note">
@@ -124,20 +163,22 @@
             <h3>Второй голос палитры</h3>
             <p>Используется дозированно: для альтернативных акцентов, небольших выделений и декоративных деталей.</p>
           </div>
+          
 
           <div class="secondary-swatches">
             <div style="width:100%"> 
               <div class="palette-row">
-                <button class="swatch main-swatch swatch-secondary-900" data-color="--secondary-900" aria-label="Secondary 900"></button>
                 <button class="swatch swatch-secondary-1000" data-color="--secondary-1000" aria-label="Secondary 1000"></button>
+                <button class="swatch swatch-secondary-700" data-color="--secondary-700" aria-label="Secondary 700"></button>
                 <button class="swatch swatch-secondary-600" data-color="--secondary-600" aria-label="Secondary 600"></button>
                 <button class="swatch swatch-secondary-400" data-color="--secondary-400" aria-label="Secondary 400"></button>
                 <button class="swatch light swatch-secondary-200" data-color="--secondary-200" aria-label="Secondary 200"></button>
               </div>
               <div class="swatch-label swatch-label-grid">
-                <span class="swatch-label-first">Основной цвет палитры</span>
+                <!-- <span class="swatch-label-first">Dark</span>
                 <span></span><span></span><span></span><span></span>
-                <span class="swatch-label-hint">Accent</span>
+                <span class="swatch-label-hint">Light</span> -->
+                <span class="swatch-label-hint">Нажми на оттенок, чтобы скопировать HEX</span>
               </div>
             </div>
           </div>
@@ -149,7 +190,7 @@
           <div>
             <div class="eyebrow">03 / In context</div>
             <h2>Цвета в интерфейсе</h2>
-            <p>Не просто палитра, а сочетание ролей: основной цвет ведет к действию, дополнительный поддерживает акцент.</p>
+            <p>Не просто палитра, а сочетание ролей: основной цвет ведёт к действию, дополнительный поддерживает акцент.</p>
           </div>
         </div>
 
