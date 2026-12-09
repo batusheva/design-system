@@ -2463,7 +2463,7 @@ select {
   justify-content: space-between;
   align-items: end;
   gap: 20px;
-  margin: 12px 12px 17px;
+  margin: 48px 12px 17px;
 }
 
 .main-color-card {
@@ -2648,17 +2648,16 @@ select {
   grid-template-columns: 1.05fr 0.95fr;
   gap: 32px;
   align-items: center;
-  min-height: calc(100vh - 76px);
-  padding: 0 0 20px;
+  padding: 0 0 30px;
 }
 
 .home-hero-title {
-  font-size: clamp(56px, 7vw, 96px);
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  font-weight: 600;
+  font-size: var(--heading-xl-size);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: var(--heading-xl-weight);
   color: var(--neutral-90);
-  margin: 18px 0 22px;
+  margin: 16px 0 20px;
 }
 
 .home-hero-title span {
@@ -2688,28 +2687,8 @@ select {
   color: var(--neutral-35);
 }
 
-.home-hero-authors {
-  margin-top: 42px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.home-hero-authors-label {
-  font-size: 10px;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: var(--neutral-35);
-}
-
-.home-hero-authors-names {
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--neutral-90);
-}
-
 .home-art {
-  height: min(70vh, 520px);
+  height: 330px;
   position: relative;
   display: grid;
   place-items: center;
@@ -2718,35 +2697,23 @@ select {
 .home-art::before {
   content: "";
   position: absolute;
-  width: 400px;
-  height: 400px;
+  width: 340px;
+  height: 340px;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(184, 170, 248, .55), rgba(214, 180, 239, .35) 48%, transparent 72%);
   filter: blur(34px);
   pointer-events: none;
 }
 
-.home-art .orb {
-  width: 240px;
-  height: 240px;
-}
-
-.home-art .orb.orb-pink {
-  width: 96px;
-  height: 96px;
-  right: 20%;
-  top: 18%;
-}
-
 .home-art .orb-ring {
-  width: 380px;
-  height: 190px;
+  width: 330px;
+  height: 165px;
 }
 
 /* Розовый блоб — тот же стиль, что и основной, растягивается так же */
 .orb-pink {
-  width: 84px;
-  height: 84px;
+  width: 95px;
+  height: 95px;
   background: linear-gradient(
     135deg,
     #e3a4f1 5%,
@@ -2905,10 +2872,8 @@ select {
 }
 
 @media (max-width: 950px) {
-  .home-hero { grid-template-columns: 1fr; min-height: 0; }
+  .home-hero { grid-template-columns: 1fr; }
   .home-art { height: 280px; order: -1; }
-  .home-art .orb { width: 190px; height: 190px; }
-  .home-art .orb-ring { width: 300px; height: 150px; }
 }
 
 @media (max-width: 650px) {
@@ -2924,6 +2889,30 @@ select {
 .nav-heading-link:hover,
 .nav-heading-link.active {
   color: var(--primary-90);
+}
+
+/* Авторы в главном баннере home */
+.banner-authors {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.banner-authors-label {
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--neutral-0);
+  opacity: .75;
+}
+
+.banner-authors-names {
+  font-size: var(--heading-m-size);
+  line-height: var(--heading-m-line);
+  font-weight: 500;
+  color: var(--neutral-0);
 }
 
 .home-card-arrow svg {
@@ -3238,3 +3227,203 @@ select {
   top: 0;
   margin-top: 1px;
 }
+/* ==========================================
+   LIQUID GRADIENT (страница Colors)
+   Градиент из primary/secondary, реагирует на курсор
+   ========================================== */
+
+.liquid-gradient {
+  position: relative;
+  height: 230px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: linear-gradient(
+    115deg,
+    var(--primary-100) 0%,
+    var(--primary-90) 40%,
+    var(--primary-80) 65%,
+    var(--secondary-90) 100%
+  );
+}
+
+.liquid-gradient::before {
+  content: "";
+  position: absolute;
+  inset: -45%;
+  background:
+    radial-gradient(circle at var(--mx, 35%) var(--my, 35%), rgba(175, 169, 235, .55), transparent 28%),
+    radial-gradient(circle at var(--mx2, 70%) var(--my2, 75%), var(--secondary-80), transparent 40%),
+    radial-gradient(circle at 62% 38%, var(--primary-80), transparent 38%);
+  filter: blur(42px);
+  animation: liquid-drift 14s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.liquid-gradient::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at var(--mx, 35%) var(--my, 35%),
+      rgba(255, 255, 255, .14),
+      transparent 26%
+    ),
+    linear-gradient(90deg, rgba(56, 60, 94, .38), transparent 55%);
+  pointer-events: none;
+  transition: opacity .3s ease;
+}
+
+@keyframes liquid-drift {
+  0% {
+    transform: translate(-4%, -3%) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate(4%, 4%) rotate(5deg) scale(1.1);
+  }
+  100% {
+    transform: translate(-3%, 3%) rotate(-4deg) scale(1.06);
+  }
+}
+
+@keyframes liquid-drift-rev {
+  0% {
+    transform: translate(3%, 2%) rotate(0deg) scale(1.05);
+  }
+  50% {
+    transform: translate(-4%, -3%) rotate(-5deg) scale(1);
+  }
+  100% {
+    transform: translate(2%, -4%) rotate(4deg) scale(1.08);
+  }
+}
+
+/* Liquid gradient — фоном всего блока primary-feature */
+.primary-feature {
+  position: relative;
+  overflow: hidden;
+}
+
+.primary-feature .liquid-gradient {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  border-radius: 0;
+}
+
+.primary-feature .feature-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.primary-feature .feature-copy h2 {
+  color: var(--neutral-0);
+}
+
+.primary-feature .feature-copy p {
+  color: rgba(255, 255, 255, .85);
+}
+
+.primary-feature .pill {
+  background: rgba(255, 255, 255, .16);
+  color: var(--neutral-0);
+  border-color: rgba(255, 255, 255, .35);
+}
+
+/* ==========================================
+   LIQUID FREE — свободный водяной градиент без границ
+   ========================================== */
+
+.liquid-stage {
+  display: grid;
+  place-items: center;
+  margin: 6px 0 4px;
+}
+
+.liquid-gradient.liquid-free {
+  position: relative;
+  inset: auto;
+  width: min(520px, 92%);
+  height: 400px;
+  border-radius: 0;
+  overflow: visible;
+  background:
+    radial-gradient(closest-side at 30% 34%, var(--primary-100), transparent 70%),
+    radial-gradient(closest-side at 68% 30%, var(--primary-80), transparent 68%),
+    radial-gradient(closest-side at 70% 68%, var(--secondary-90) 0%, rgba(208, 119, 240, .75) 30%, transparent 74%),
+    radial-gradient(closest-side at 30% 70%, var(--primary-60), transparent 70%),
+    radial-gradient(circle at 50% 50%, var(--primary-90) 0%, var(--primary-90) 26%, rgba(112, 102, 220, .7) 44%, transparent 64%);
+  filter: blur(13px) saturate(1.22);
+  -webkit-mask-image: radial-gradient(closest-side at 50% 50%, #000 55%, transparent 98%);
+  mask-image: radial-gradient(closest-side at 50% 50%, #000 55%, transparent 98%);
+}
+
+.liquid-gradient.liquid-free::before {
+  inset: 0;
+  background:
+    radial-gradient(circle at var(--mx, 35%) var(--my, 35%), var(--primary-60), transparent 26%),
+    radial-gradient(circle at var(--mx2, 70%) var(--my2, 75%), var(--secondary-70), transparent 28%),
+    radial-gradient(circle at 42% 24%, var(--secondary-90) 0%, rgba(208, 119, 240, .95) 6%, transparent 12%),
+    radial-gradient(circle at 18% 52%, var(--secondary-80) 0%, rgba(217, 146, 243, .95) 5%, transparent 11%),
+    radial-gradient(circle at 84% 44%, var(--secondary-90) 0%, rgba(208, 119, 240, .95) 5%, transparent 11%),
+    radial-gradient(circle at 66% 62%, var(--primary-100), transparent 22%),
+    radial-gradient(circle at 30% 66%, var(--primary-80), transparent 20%),
+    radial-gradient(circle at 55% 38%, #F8F7FF 0%, rgba(240, 238, 252, .95) 4%, transparent 8%);
+  filter: blur(11px);
+  opacity: 1;
+  animation: liquid-drift 10s ease-in-out infinite alternate,
+    liquid-shimmer 6s ease-in-out infinite alternate;
+}
+
+@keyframes liquid-shimmer {
+  from {
+    opacity: .65;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.liquid-gradient.liquid-free::after {
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 62%, var(--primary-100), transparent 26%),
+    radial-gradient(circle at 72% 40%, var(--secondary-90), transparent 24%),
+    radial-gradient(circle at 50% 24%, var(--primary-60), transparent 22%),
+    radial-gradient(
+      circle at var(--mx, 35%) var(--my, 35%),
+      rgba(255, 255, 255, .22),
+      transparent 30%
+    );
+  filter: blur(16px);
+  animation: liquid-drift-rev 12s ease-in-out infinite alternate,
+    liquid-shimmer 7s ease-in-out infinite alternate-reverse;
+}
+
+/* Liquid free — в правой колонке блока primary-feature */
+.primary-feature {
+  overflow: visible;
+}
+
+.primary-feature .feature-copy h2 {
+  color: var(--neutral-90);
+}
+
+.primary-feature .feature-copy p {
+  color: var(--neutral-40);
+}
+
+.primary-feature .pill {
+  background: rgba(255, 255, 255, .65);
+  color: #666681;
+  border-color: #e4e0f4;
+}
+
+.primary-feature .liquid-gradient.liquid-free {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: 380px;
+  margin: -24px 0;
+}
+
