@@ -3016,3 +3016,49 @@ select {
   color: var(--neutral-0);
   border-color: rgba(255, 255, 255, .35);
 }
+
+/* ==========================================
+   LIQUID FREE — свободный водяной градиент без границ
+   ========================================== */
+
+.liquid-stage {
+  display: grid;
+  place-items: center;
+  margin: 6px 0 4px;
+}
+
+.liquid-gradient.liquid-free {
+  position: relative;
+  inset: auto;
+  width: min(600px, 92%);
+  height: 340px;
+  border-radius: 0;
+  overflow: visible;
+  background:
+    radial-gradient(closest-side at 34% 40%, var(--primary-100), transparent 72%),
+    radial-gradient(closest-side at 64% 36%, var(--primary-90), transparent 70%),
+    radial-gradient(closest-side at 58% 68%, var(--secondary-90), transparent 70%),
+    radial-gradient(closest-side at 38% 72%, var(--primary-80), transparent 72%);
+  filter: blur(24px) saturate(1.25);
+  -webkit-mask-image: radial-gradient(62% 62% at 50% 50%, #000 42%, transparent 100%);
+  mask-image: radial-gradient(62% 62% at 50% 50%, #000 42%, transparent 100%);
+}
+
+.liquid-gradient.liquid-free::before {
+  inset: 0;
+  background:
+    radial-gradient(circle at var(--mx, 35%) var(--my, 35%), var(--primary-60), transparent 34%),
+    radial-gradient(circle at var(--mx2, 70%) var(--my2, 75%), var(--secondary-70), transparent 36%),
+    radial-gradient(circle at 50% 50%, var(--primary-90), transparent 42%);
+  filter: blur(28px);
+  mix-blend-mode: screen;
+  opacity: .9;
+}
+
+.liquid-gradient.liquid-free::after {
+  background: radial-gradient(
+    circle at var(--mx, 35%) var(--my, 35%),
+    rgba(255, 255, 255, .22),
+    transparent 30%
+  );
+}
