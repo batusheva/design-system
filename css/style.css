@@ -3062,13 +3062,12 @@ select {
   background:
     radial-gradient(circle at var(--mx, 35%) var(--my, 35%), var(--primary-60), transparent 26%),
     radial-gradient(circle at var(--mx2, 70%) var(--my2, 75%), var(--secondary-70), transparent 28%),
-    radial-gradient(circle at 42% 26%, var(--secondary-90) 0%, rgba(208, 119, 240, .85) 9%, transparent 16%),
-    radial-gradient(circle at 20% 50%, var(--secondary-80) 0%, rgba(217, 146, 243, .85) 8%, transparent 15%),
-    radial-gradient(circle at 82% 46%, var(--secondary-90) 0%, rgba(208, 119, 240, .8) 8%, transparent 15%),
+    radial-gradient(circle at 42% 24%, var(--secondary-90) 0%, rgba(208, 119, 240, .95) 6%, transparent 12%),
+    radial-gradient(circle at 18% 52%, var(--secondary-80) 0%, rgba(217, 146, 243, .95) 5%, transparent 11%),
+    radial-gradient(circle at 84% 44%, var(--secondary-90) 0%, rgba(208, 119, 240, .95) 5%, transparent 11%),
     radial-gradient(circle at 66% 62%, var(--primary-100), transparent 22%),
     radial-gradient(circle at 30% 66%, var(--primary-80), transparent 20%),
-    radial-gradient(circle at 56% 36%, rgba(255, 255, 255, .8) 0%, rgba(255, 255, 255, .5) 5%, transparent 10%),
-    radial-gradient(circle at 24% 34%, rgba(240, 238, 252, .9) 0%, rgba(240, 238, 252, .6) 5%, transparent 10%);
+    radial-gradient(circle at 55% 38%, #F8F7FF 0%, rgba(240, 238, 252, .95) 4%, transparent 8%);
   filter: blur(11px);
   opacity: 1;
   animation: liquid-drift 10s ease-in-out infinite alternate,
