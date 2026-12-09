@@ -435,23 +435,22 @@ window.addEventListener('pageshow', () => {
 
 (function () {
     const drop = document.getElementById('liquidDrop');
-    const gradient = document.getElementById('liquidGradient');
-    if (!drop || !gradient) return;
+    if (!drop) return;
 
     const area = drop.parentElement;
     let last = null;
 
-    gradient.addEventListener('pointerenter', () => {
+    area.addEventListener('pointerenter', () => {
         drop.classList.add('visible');
         last = null;
     });
 
-    gradient.addEventListener('pointerleave', () => {
+    area.addEventListener('pointerleave', () => {
         drop.classList.remove('visible');
         drop.style.transform = '';
     });
 
-    gradient.addEventListener('pointermove', event => {
+    area.addEventListener('pointermove', event => {
         const areaRect = area.getBoundingClientRect();
         const rect = drop.getBoundingClientRect();
 
