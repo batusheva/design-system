@@ -3103,3 +3103,41 @@ select {
   height: 380px;
   margin: -24px 0;
 }
+
+/* ==========================================
+   LIQUID DROP — вытягиваемая частица в блоке градиента
+   ========================================== */
+
+.liquid-drop {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  left: 68%;
+  top: 26%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 28%,
+    var(--secondary-70) 0%,
+    var(--secondary-90) 45%,
+    var(--primary-90) 100%
+  );
+  box-shadow:
+    0 0 22px rgba(208, 119, 240, .55),
+    0 0 46px rgba(128, 119, 224, .35),
+    inset -6px -8px 14px rgba(94, 86, 186, .35);
+  filter: blur(.6px);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  z-index: 2;
+  transition: transform .25s ease-out, box-shadow .25s ease;
+}
+
+.liquid-drop.dragging {
+  cursor: grabbing;
+  box-shadow:
+    0 0 30px rgba(208, 119, 240, .75),
+    0 0 60px rgba(128, 119, 224, .45),
+    inset -6px -8px 14px rgba(94, 86, 186, .35);
+  transition: box-shadow .2s ease;
+}
