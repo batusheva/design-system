@@ -2981,3 +2981,35 @@ select {
     transform: rotate(-3deg) scale(1.05);
   }
 }
+
+/* Liquid gradient — фоном всего блока primary-feature */
+.primary-feature {
+  position: relative;
+  overflow: hidden;
+}
+
+.primary-feature .liquid-gradient {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  border-radius: 0;
+}
+
+.primary-feature .feature-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.primary-feature .feature-copy h2 {
+  color: var(--neutral-0);
+}
+
+.primary-feature .feature-copy p {
+  color: rgba(255, 255, 255, .85);
+}
+
+.primary-feature .pill {
+  background: rgba(255, 255, 255, .16);
+  color: var(--neutral-0);
+  border-color: rgba(255, 255, 255, .35);
+}
