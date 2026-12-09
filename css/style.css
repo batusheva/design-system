@@ -2925,3 +2925,59 @@ select {
   width: 20px;
   height: 20px;
 }
+
+/* ==========================================
+   LIQUID GRADIENT (страница Colors)
+   Градиент из primary/secondary, реагирует на курсор
+   ========================================== */
+
+.liquid-gradient {
+  position: relative;
+  height: 230px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: linear-gradient(
+    115deg,
+    var(--primary-100) 0%,
+    var(--primary-90) 45%,
+    var(--secondary-90) 100%
+  );
+}
+
+.liquid-gradient::before {
+  content: "";
+  position: absolute;
+  inset: -45%;
+  background:
+    radial-gradient(circle at var(--mx, 35%) var(--my, 35%), rgba(223, 221, 247, .85), transparent 42%),
+    radial-gradient(circle at var(--mx2, 70%) var(--my2, 75%), var(--secondary-70), transparent 48%),
+    radial-gradient(circle at 62% 38%, var(--primary-70), transparent 45%);
+  filter: blur(42px);
+  animation: liquid-drift 14s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.liquid-gradient::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--mx, 35%) var(--my, 35%),
+    rgba(255, 255, 255, .28),
+    transparent 38%
+  );
+  pointer-events: none;
+  transition: opacity .3s ease;
+}
+
+@keyframes liquid-drift {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(4deg) scale(1.08);
+  }
+  100% {
+    transform: rotate(-3deg) scale(1.05);
+  }
+}

@@ -330,3 +330,39 @@ document.addEventListener('click', event => {
 window.addEventListener('pageshow', () => {
     document.body.classList.remove('page-leave');
 });
+
+
+// ==========================================
+// LIQUID GRADIENT
+// Градиент на странице Colors следует за курсором
+// ==========================================
+
+(function () {
+    const el = document.getElementById('liquidGradient');
+    if (!el) return;
+
+    let target = { x: 35, y: 35 };
+    let current = { x: 35, y: 35 };
+
+    el.addEventListener('pointermove', event => {
+        const rect = el.getBoundingClientRect();
+        target.x = ((event.clientX - rect.left) / rect.width) * 100;
+        target.y = ((event.clientY - rect.top) / rect.height) * 100;
+    });
+
+    el.addEventListener('pointerleave', () => {
+        target = { x: 35, y: 35 };
+    });
+
+    function tick() {
+        current.x += (target.x - current.x) * 0.08;
+        current.y += (target.y - current.y) * 0.08;
+        el.style.setProperty('--mx', current.x + '%');
+        el.style.setProperty('--my', current.y + '%');
+        el.style.setProperty('--mx2', (100 - current.x) + '%');
+        el.style.setProperty('--my2', (100 - current.y) + '%');
+        requestAnimationFrame(tick);
+    }
+
+    tick();
+})();
