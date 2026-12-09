@@ -2975,13 +2975,25 @@ select {
 
 @keyframes liquid-drift {
   0% {
-    transform: rotate(0deg) scale(1);
+    transform: translate(-4%, -3%) rotate(0deg) scale(1);
   }
   50% {
-    transform: rotate(4deg) scale(1.08);
+    transform: translate(4%, 4%) rotate(5deg) scale(1.1);
   }
   100% {
-    transform: rotate(-3deg) scale(1.05);
+    transform: translate(-3%, 3%) rotate(-4deg) scale(1.06);
+  }
+}
+
+@keyframes liquid-drift-rev {
+  0% {
+    transform: translate(3%, 2%) rotate(0deg) scale(1.05);
+  }
+  50% {
+    transform: translate(-4%, -3%) rotate(-5deg) scale(1);
+  }
+  100% {
+    transform: translate(2%, -4%) rotate(4deg) scale(1.08);
   }
 }
 
@@ -3040,7 +3052,7 @@ select {
     radial-gradient(closest-side at 70% 68%, var(--secondary-90), transparent 68%),
     radial-gradient(closest-side at 30% 70%, var(--primary-60), transparent 70%),
     radial-gradient(circle at 50% 50%, var(--primary-90) 0%, rgba(112, 102, 220, .6) 40%, transparent 62%);
-  filter: blur(15px) saturate(1.4);
+  filter: blur(15px) saturate(1.55) contrast(1.06);
   -webkit-mask-image: radial-gradient(closest-side at 50% 50%, #000 55%, transparent 98%);
   mask-image: radial-gradient(closest-side at 50% 50%, #000 55%, transparent 98%);
 }
@@ -3070,11 +3082,19 @@ select {
 }
 
 .liquid-gradient.liquid-free::after {
-  background: radial-gradient(
-    circle at var(--mx, 35%) var(--my, 35%),
-    rgba(255, 255, 255, .22),
-    transparent 30%
-  );
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 62%, var(--primary-100), transparent 26%),
+    radial-gradient(circle at 72% 40%, var(--secondary-90), transparent 24%),
+    radial-gradient(circle at 50% 24%, var(--primary-60), transparent 22%),
+    radial-gradient(
+      circle at var(--mx, 35%) var(--my, 35%),
+      rgba(255, 255, 255, .22),
+      transparent 30%
+    );
+  filter: blur(16px);
+  animation: liquid-drift-rev 18s ease-in-out infinite alternate,
+    liquid-shimmer 7s ease-in-out infinite alternate-reverse;
 }
 
 /* Liquid free — в правой колонке блока primary-feature */
