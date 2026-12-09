@@ -3049,10 +3049,10 @@ select {
   background:
     radial-gradient(closest-side at 30% 34%, var(--primary-100), transparent 70%),
     radial-gradient(closest-side at 68% 30%, var(--primary-80), transparent 68%),
-    radial-gradient(closest-side at 70% 68%, var(--secondary-90), transparent 68%),
+    radial-gradient(closest-side at 70% 68%, var(--secondary-90) 0%, rgba(208, 119, 240, .75) 30%, transparent 74%),
     radial-gradient(closest-side at 30% 70%, var(--primary-60), transparent 70%),
-    radial-gradient(circle at 50% 50%, var(--primary-90) 0%, rgba(112, 102, 220, .6) 40%, transparent 62%);
-  filter: blur(15px);
+    radial-gradient(circle at 50% 50%, var(--primary-90) 0%, var(--primary-90) 26%, rgba(112, 102, 220, .7) 44%, transparent 64%);
+  filter: blur(13px) saturate(1.22);
   -webkit-mask-image: radial-gradient(closest-side at 50% 50%, #000 55%, transparent 98%);
   mask-image: radial-gradient(closest-side at 50% 50%, #000 55%, transparent 98%);
 }
