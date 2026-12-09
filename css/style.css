@@ -3161,3 +3161,28 @@ select {
     inset -6px -8px 14px rgba(94, 86, 186, .35);
   transition: box-shadow .2s ease;
 }
+
+/* Liquid drop — частица-уменьшенная копия сферы, проявляется при вытягивании */
+.liquid-drop {
+  width: 64px;
+  height: 64px;
+  left: 58%;
+  top: 36%;
+  background:
+    radial-gradient(circle at 30% 30%, var(--secondary-90), transparent 62%),
+    radial-gradient(circle at 66% 62%, var(--primary-100), transparent 66%),
+    radial-gradient(circle at 42% 66%, var(--primary-60), transparent 60%),
+    radial-gradient(circle at 50% 50%, var(--primary-90) 0%, rgba(112, 102, 220, .6) 45%, transparent 72%);
+  filter: blur(7px) saturate(1.5);
+  box-shadow: none;
+  opacity: .92;
+  transition: transform .25s ease-out, filter .3s ease, box-shadow .3s ease, opacity .3s ease;
+}
+
+.liquid-drop.dragging {
+  filter: blur(1.5px) saturate(1.5);
+  opacity: 1;
+  box-shadow:
+    0 0 22px rgba(208, 119, 240, .5),
+    0 0 46px rgba(128, 119, 224, .3);
+}
