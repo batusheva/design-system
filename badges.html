@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<title>BN Design System — Badges</title>
+</head>
+
+<body>
+<div class="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div>
+        <img class="brand-mark" src="img/logo.svg" alt="BN">
+      </div>
+    </div>
+
+    <nav>
+      <div class="nav-group">
+        <a class="nav-heading nav-heading-link" href="index.html">Home</a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-heading">Styleguide <svg class="chevron" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="nav-sub">
+          <a class="nav-link" href="colors.html">Colors</a>
+          <a class="nav-link" href="typography.html">Typography</a>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-heading">Components <svg class="chevron" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="nav-sub">
+          <a class="nav-link" href="buttons.html">Buttons</a>
+          <a class="nav-link" href="icons.html">Icons</a>
+          <a class="nav-link" href="switches.html">Switches</a>
+          <a class="nav-link" href="chips.html">Chips</a>
+          <a class="nav-link active" href="badges.html">Badges</a>
+        </div>
+      </div>
+    </nav>
+
+    <a class="figma-link"
+       href="https://www.figma.com/design/VcT1dkcrr0aIZUdzHJV1pT/%D0%94%D0%A1.-%D0%9D%D0%B0%D0%B3%D0%B0%D0%B5%D0%B2%D0%B0.-%D0%91%D0%B0%D1%82%D1%83%D1%88%D0%B5%D0%B2%D0%B0?node-id=0-1&t=jiyOrPauaGtOYL0h-1"
+       target="_blank"
+       rel="noreferrer">
+      Go to Figma&nbsp; <svg class="link-arrow" viewBox="32 32 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M45 50.7501C44.9015 50.7506 44.8038 50.7313 44.7128 50.6936C44.6218 50.6558 44.5392 50.6002 44.47 50.5301C44.3295 50.3895 44.2507 50.1988 44.2507 50.0001C44.2507 49.8013 44.3295 49.6107 44.47 49.4701L49.94 44.0001L44.47 38.5301C44.3375 38.3879 44.2654 38.1999 44.2688 38.0056C44.2723 37.8113 44.351 37.6259 44.4884 37.4885C44.6258 37.3511 44.8112 37.2723 45.0055 37.2689C45.1998 37.2655 45.3878 37.3376 45.53 37.4701L51.53 43.4701C51.6705 43.6107 51.7493 43.8013 51.7493 44.0001C51.7493 44.1988 51.6705 44.3895 51.53 44.5301L45.53 50.5301C45.4608 50.6002 45.3782 50.6558 45.2872 50.6936C45.1962 50.7313 45.0985 50.7506 45 50.7501Z" fill="currentColor"/><path d="M51 44.7501H37C36.8011 44.7501 36.6103 44.6711 36.4697 44.5304C36.329 44.3898 36.25 44.199 36.25 44.0001C36.25 43.8012 36.329 43.6104 36.4697 43.4698C36.6103 43.3291 36.8011 43.2501 37 43.2501H51C51.1989 43.2501 51.3893 43.3294 51.53 43.4701C51.6705 43.6107 51.7493 43.8013 51.7493 44.0001C51.7493 44.1988 51.6705 44.3895 51.53 44.5301C51.3893 44.6707 51.1989 44.7501 51 44.7501Z" fill="currentColor"/></svg>
+    </a>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+
+    <!-- Mobile navigation -->
+    <div class="mobile-nav">
+      <a href="index.html">Home</a>
+      <a href="colors.html">Colors</a>
+      <a href="typography.html">Typography</a>
+      <a href="buttons.html">Buttons</a>
+      <a href="icons.html">Icons</a>
+      <a href="switches.html">Switches</a>
+      <a href="chips.html">Chips</a>
+      <a class=active href="badges.html">Badges</a>
+    </div>
+
+<div class="content">
+
+  <header class="page-banner">
+    <h1>Badges</h1>
+  </header>
+
+  <div class="intro">
+    <h2>Статусы и акценты</h2>
+    <p>Компактные элементы с текстом, счётчиком или иконкой, которые показывают статус или привлекают внимание.</p>
+  </div>
+
+  <!-- 01 / Component playground -->
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <h2>Настрой свой Badges</h2>
+        <p>Измени параметры, чтобы посмотреть, как выглядит компонент.</p>
+      </div>
+      <span class="section-kicker">LIVE PREVIEW</span>
+    </div>
+
+    <div class="playground">
+      <div class="preview">
+        <div class="preview-top">Live component preview</div>
+        <div class="preview-stage" id="badgePreview">
+          <!-- Компонент создаётся через JavaScript -->
+        </div>
+        <div class="preview-caption">Предпросмотр выбранного варианта</div>
+      </div>
+
+      <div class="controls">
+        <div class="control">
+          <label for="badgeStyle">Style</label>
+          <select id="badgeStyle">
+            <option value="default">Default</option>
+            <option value="primary">Primary</option>
+            <option value="secondary">Secondary</option>
+            <option value="yellow">Yellow</option>
+            <option value="red">Red</option>
+            <option value="green">Green</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="badgeTheme">Theme</label>
+          <select id="badgeTheme">
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="badgeContent">Content</label>
+          <select id="badgeContent">
+            <option value="text">Text</option>
+            <option value="icon">Icon</option>
+          </select>
+        </div>
+        <div class="control">
+          <label for="badgeSize">Size</label>
+          <select id="badgeSize">
+            <option value="l">Large</option>
+            <option value="s">Small</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 / Overview -->
+  <!-- <section class="section">
+    <div class="section-head">
+      <div>
+        <h2>Все варианты</h2>
+        <p>Полная матрица компонента из макета.</p>
+      </div>
+    </div>
+    <div class="component-matrix" id="badgeMatrix"></div>
+  </section> -->
+
+  <!-- 02 / Guidelines -->
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <h2>Правила использования</h2>
+        <p>Выбирай вариант в зависимости от задачи и сохраняй единообразие.</p>
+      </div>
+    </div>
+    <div class="info-grid">
+      <div class="info"><strong>Default</strong><p>Нейтральный бейдж для информации без оценки статуса.</p></div>
+      <div class="info"><strong>Primary / Secondary</strong><p>Акцентные бейджи для новых или важных элементов интерфейса.</p></div>
+      <div class="info"><strong>Yellow</strong><p>Предупреждение или состояние «в процессе».</p></div>
+      <div class="info"><strong>Red</strong><p>Ошибка, отказ или критичный статус.</p></div>
+      <div class="info"><strong>Green</strong><p>Успех, завершённое действие, активный статус.</p></div>
+      <div class="info"><strong>Light / Dark</strong><p>Light — для спокойных статусов, Dark — когда нужно привлечь внимание. Icon — для счётчиков и компактных мест.</p></div>
+    </div>
+  </section>
+
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>

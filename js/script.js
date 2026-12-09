@@ -514,3 +514,168 @@ if (
     tick();
 })();
 
+/* =========================================
+   CHIPS PLAYGROUND
+========================================= */
+
+const CHIP_CLOSE_ICON =
+  '<svg class="chip-close" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+  '<path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
+
+function createChip({ type, close, size, state }) {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = `chip chip-${type} chip-${size}`;
+    if (state !== 'default') chip.classList.add(`is-${state}`);
+    chip.disabled = state === 'disabled';
+    chip.innerHTML = '<span>chips</span>' + (close === 'with' ? CHIP_CLOSE_ICON : '');
+    return chip;
+}
+
+const chipPreview = document.getElementById('chipPreview');
+
+if (chipPreview) {
+    const chipType = document.getElementById('chipType');
+    const chipClose = document.getElementById('chipClose');
+    const chipSize = document.getElementById('chipSize');
+    const chipState = document.getElementById('chipState');
+
+    function updateChipPreview() {
+        chipPreview.innerHTML = '';
+        chipPreview.append(createChip({
+            type: chipType.value,
+            close: chipClose.checked ? 'with' : 'without',
+            size: chipSize.value,
+            state: chipState.value
+        }));
+    }
+
+    [chipType, chipSize, chipState, chipClose].forEach(c =>
+    c.addEventListener('change', updateChipPreview)
+    );
+    updateChipPreview();
+
+    // Матрица всех вариантов
+    const matrix = document.getElementById('chipMatrix');
+    if (matrix) {
+        matrix.classList.add('chips-matrix');
+        const states = ['default', 'hover', 'disabled', 'focus'];
+        const sizes = [['l', 'Large'], ['m', 'Medium'], ['s', 'Small']];
+        const groups = [
+            ['off', 'without', 'Type off without close'],
+            ['off', 'with', 'Type off with close'],
+            ['on', 'without', 'Type on without close'],
+            ['on', 'with', 'Type on with close']
+        ];
+
+        matrix.append(document.createElement('span'));
+        states.forEach(s => {
+            const h = document.createElement('span');
+            h.className = 'm-head';
+            h.textContent = s[0].toUpperCase() + s.slice(1);
+            matrix.append(h);
+        });
+
+        groups.forEach(([type, close, title]) => {
+            const g = document.createElement('span');
+            g.className = 'm-group';
+            g.textContent = title;
+            matrix.append(g, ...states.map(() => document.createElement('span')));
+
+            sizes.forEach(([size, sizeName]) => {
+                const row = document.createElement('span');
+                row.className = 'm-row';
+                row.textContent = sizeName;
+                matrix.append(row);
+                states.forEach(state => {
+                    const cell = document.createElement('span');
+                    cell.className = 'm-cell';
+                    cell.append(createChip({ type, close, size, state }));
+                    matrix.append(cell);
+                });
+            });
+        });
+    }
+}
+
+
+/* =========================================
+   BADGES PLAYGROUND
+========================================= */
+
+const BADGE_STAR_ICON =
+  '<svg class="badge-icon" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+  '<path d="M8 2.2l1.8 3.7 4 .5-2.9 2.8.7 4L8 11.3 4.4 13.2l.7-4L2.2 6.4l4-.5L8 2.2z" ' +
+  'stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>';
+
+function createBadge({ style, theme, content, size }) {
+    const badge = document.createElement('span');
+    badge.className = `badge badge-${style} badge-${theme} badge-${size}`;
+    if (content === 'icon') {
+        badge.classList.add('badge-only-icon');
+        badge.innerHTML = BADGE_STAR_ICON;
+    } else {
+        badge.innerHTML = BADGE_STAR_ICON + '<span>Badges</span>';
+    }
+    return badge;
+}
+
+const badgePreview = document.getElementById('badgePreview');
+
+if (badgePreview) {
+    const badgeStyle = document.getElementById('badgeStyle');
+    const badgeTheme = document.getElementById('badgeTheme');
+    const badgeContent = document.getElementById('badgeContent');
+    const badgeSize = document.getElementById('badgeSize');
+
+    function updateBadgePreview() {
+        badgePreview.innerHTML = '';
+        badgePreview.append(createBadge({
+            style: badgeStyle.value,
+            theme: badgeTheme.value,
+            content: badgeContent.value,
+            size: badgeSize.value
+        }));
+    }
+
+    [badgeStyle, badgeTheme, badgeContent, badgeSize].forEach(c => c.addEventListener('change', updateBadgePreview));
+    updateBadgePreview();
+
+    // Матрица всех вариантов
+    const matrix = document.getElementById('badgeMatrix');
+    if (matrix) {
+        matrix.classList.add('badges-matrix');
+        const cols = [['text', 'light', 'Text · Light'], ['text', 'dark', 'Text · Dark'],
+                      ['icon', 'light', 'Icon · Light'], ['icon', 'dark', 'Icon · Dark']];
+        const styles = ['default', 'primary', 'secondary', 'yellow', 'red', 'green'];
+        const sizes = [['l', 'Large'], ['s', 'Small']];
+
+        matrix.append(document.createElement('span'));
+        cols.forEach(c => {
+            const h = document.createElement('span');
+            h.className = 'm-head';
+            h.textContent = c[2];
+            matrix.append(h);
+        });
+
+        styles.forEach(style => {
+            const g = document.createElement('span');
+            g.className = 'm-group';
+            g.textContent = style[0].toUpperCase() + style.slice(1);
+            matrix.append(g, ...cols.map(() => document.createElement('span')));
+
+            sizes.forEach(([size, sizeName]) => {
+                const row = document.createElement('span');
+                row.className = 'm-row';
+                row.textContent = sizeName;
+                matrix.append(row);
+                cols.forEach(([content, theme]) => {
+                    const cell = document.createElement('span');
+                    cell.className = 'm-cell';
+                    cell.append(createBadge({ style, theme, content, size }));
+                    matrix.append(cell);
+                });
+            });
+        });
+    }
+}

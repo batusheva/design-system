@@ -3427,3 +3427,118 @@ select {
   margin: -24px 0;
 }
 
+/* =========================================
+   CHIPS
+   Добавить в конец css/style.css
+========================================= */
+
+.chip {
+  --chip-bg: var(--neutral-20);
+  --chip-fg: var(--neutral-100);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  background: var(--chip-bg);
+  color: var(--chip-fg);
+  font-family: var(--font-family);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.chip-close { 
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  position: relative;
+  top: 0.08em;
+}
+.chip:has(.chip-close).chip-l { padding-right: 24px; }
+.chip:has(.chip-close).chip-m { padding-right: 20px; }
+.chip:has(.chip-close).chip-s { padding-right: 12px; }
+/* Sizes */
+.chip.chip-l { height: 52px; padding: 0 32px; font-size: var(--heading-m-size); gap: 8px; }
+.chip.chip-m { height: 36px; padding: 0 24px; font-size: var(--heading-s-size); gap: 6px; }
+.chip.chip-s { height: 28px; padding: 0 16px;  font-size: var(--heading-xs-size); gap: 4px; }
+
+/* Type on */
+.chip.chip-on { --chip-bg: var(--neutral-100, #262842); --chip-fg: var(--neutral-0, #fff); }
+
+/* Hover */
+.chip.chip-off:hover, .chip.chip-off.is-hover { --chip-bg: var(--neutral-35, #a8a9c8); }
+.chip.chip-on:hover,  .chip.chip-on.is-hover  { --chip-bg: var(--neutral-80, #565c8c); }
+
+/* Focus */
+.chip:focus-visible, .chip.is-focus {
+  outline: 2px solid var(--secondary-90);
+  outline-offset: 1px;
+}
+
+/* Disabled */
+.chip:disabled, .chip.is-disabled {
+  --chip-bg: var(--neutral-25, #cfd0de);
+  --chip-fg: var(--neutral-0, #fff);
+  cursor: not-allowed;
+}
+.chip.chip-off:disabled, .chip.chip-off.is-disabled { --chip-fg: var(--neutral-40, #aeb0c6); }
+
+/* =========================================
+   BADGES
+========================================= */
+
+.badge {
+  --b-light: var(--primary-20); --b-main: var(--neutral-90); --b-text: var(--neutral-90);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 999px;
+  font-family: var(--font-family);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  background: var(--b-light);
+  color: var(--b-text);
+}
+
+.badge-icon { flex-shrink: 0; width: 1em; height: 1em; }
+
+.badge.badge-primary   { --b-light: var(--primary-30); --b-main: var(--primary-100); --b-text: var(--primary-100); --b-dark-text: var(--neutral-0);}
+.badge.badge-secondary { --b-light: var(--secondary-40); --b-main: var(--secondary-100); --b-text: var(--secondary-100); --b-dark-text: var(--neutral-0);}
+.badge.badge-yellow    { --b-light: var(--yellow-20); --b-main: var(--yellow-90); --b-text: var(--primary-60); --b-dark-text: var(--primary-60);}
+.badge.badge-red       { --b-light: var(--red-20); --b-main: var(--red-90); --b-text: var(--red-100);--b-dark-text: var(--neutral-0); }
+.badge.badge-green     { --b-light: var(--green-20); --b-main: var(--green-100); --b-text: var(--primary-60);--b-dark-text: var(--neutral-0);}
+
+.badge.badge-dark { background: var(--b-main); color: var(--b-dark-text); }
+
+.badge.badge-l { height: 28px; padding: 0  14px 0 12px; font-size: 14px; gap: 4px;}
+.badge.badge-s { height: 16px; padding: 0 8px 0 6px;  font-size: 10px; gap: 3px; }
+
+.badge.badge-l.badge-only-icon { width: 28px; padding: 0 8px; font-size: 14px; }
+.badge.badge-s.badge-only-icon { width: 16px; padding: 0 4px; font-size: 10px; }
+
+/* =========================================
+   COMPONENT MATRIX (общая для Chips / Badges)
+========================================= */
+
+.component-matrix {
+  display: grid;
+  gap: 8px 24px;
+  padding: 24px;
+  border: 1px dashed var(--secondary-70, #b58cf0);
+  border-radius: 12px;
+  overflow-x: auto;
+  align-items: center;
+  justify-items: center;
+}
+.component-matrix .m-head,
+.component-matrix .m-row { font-family: var(--font-family); font-size: 14px; color: var(--neutral-40); justify-self: start; }
+.component-matrix .m-head { justify-self: center; }
+.component-matrix .m-group { font-weight: 700; color: var(--neutral-90); justify-self: start; margin-top: 12px; }
+.component-matrix.chips-matrix  { grid-template-columns: 160px repeat(4, minmax(110px, 1fr)); }
+.component-matrix.badges-matrix { grid-template-columns: 160px repeat(4, minmax(110px, 1fr)); }
+.component-matrix .m-cell { padding: 6px; }
