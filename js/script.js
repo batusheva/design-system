@@ -427,3 +427,49 @@ window.addEventListener('pageshow', () => {
         });
     });
 })();
+
+
+// ==========================================
+// LIQUID DROP — заменяет курсор над градиентом
+// ==========================================
+
+(function () {
+    const drop = document.getElementById('liquidDrop');
+    const gradient = document.getElementById('liquidGradient');
+    if (!drop || !gradient) return;
+
+    const area = drop.parentElement;
+    let last = null;
+
+    gradient.addEventListener('pointerenter', () => {
+        drop.classList.add('visible');
+        last = null;
+    });
+
+    gradient.addEventListener('pointerleave', () => {
+        drop.classList.remove('visible');
+        drop.style.transform = '';
+    });
+
+    gradient.addEventListener('pointermove', event => {
+        const areaRect = area.getBoundingClientRect();
+        const rect = drop.getBoundingClientRect();
+
+        const x = event.clientX - areaRect.left - rect.width / 2;
+        const y = event.clientY - areaRect.top - rect.height / 2;
+
+        drop.style.left = x + 'px';
+        drop.style.top = y + 'px';
+
+        if (last) {
+            const dx = event.clientX - last.x;
+            const dy = event.clientY - last.y;
+            const speed = Math.hypot(dx, dy);
+            const stretch = Math.min(0.5, speed / 70);
+            const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+            drop.style.transform = `rotate(${angle}deg) scale(${1 + stretch}, ${1 - stretch * 0.4})`;
+        }
+
+        last = { x: event.clientX, y: event.clientY };
+    });
+})();

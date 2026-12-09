@@ -3186,3 +3186,22 @@ select {
     0 0 22px rgba(208, 119, 240, .5),
     0 0 46px rgba(128, 119, 224, .3);
 }
+
+/* Liquid drop — следует за курсором над градиентом */
+.liquid-gradient.liquid-free {
+  cursor: none;
+}
+
+.liquid-drop {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .25s ease, filter .3s ease, box-shadow .3s ease;
+}
+
+.liquid-drop.visible {
+  opacity: .95;
+  filter: blur(2px) saturate(1.5);
+  box-shadow:
+    0 0 18px rgba(208, 119, 240, .4),
+    0 0 36px rgba(128, 119, 224, .25);
+}
