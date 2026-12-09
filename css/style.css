@@ -2939,7 +2939,8 @@ select {
   background: linear-gradient(
     115deg,
     var(--primary-100) 0%,
-    var(--primary-90) 45%,
+    var(--primary-90) 40%,
+    var(--primary-80) 65%,
     var(--secondary-90) 100%
   );
 }
@@ -2949,9 +2950,9 @@ select {
   position: absolute;
   inset: -45%;
   background:
-    radial-gradient(circle at var(--mx, 35%) var(--my, 35%), rgba(223, 221, 247, .85), transparent 42%),
-    radial-gradient(circle at var(--mx2, 70%) var(--my2, 75%), var(--secondary-70), transparent 48%),
-    radial-gradient(circle at 62% 38%, var(--primary-70), transparent 45%);
+    radial-gradient(circle at var(--mx, 35%) var(--my, 35%), rgba(175, 169, 235, .55), transparent 28%),
+    radial-gradient(circle at var(--mx2, 70%) var(--my2, 75%), var(--secondary-80), transparent 40%),
+    radial-gradient(circle at 62% 38%, var(--primary-80), transparent 38%);
   filter: blur(42px);
   animation: liquid-drift 14s ease-in-out infinite alternate;
   pointer-events: none;
@@ -2961,11 +2962,13 @@ select {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    circle at var(--mx, 35%) var(--my, 35%),
-    rgba(255, 255, 255, .28),
-    transparent 38%
-  );
+  background:
+    radial-gradient(
+      circle at var(--mx, 35%) var(--my, 35%),
+      rgba(255, 255, 255, .14),
+      transparent 26%
+    ),
+    linear-gradient(90deg, rgba(56, 60, 94, .38), transparent 55%);
   pointer-events: none;
   transition: opacity .3s ease;
 }
