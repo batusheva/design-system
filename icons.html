@@ -39,6 +39,7 @@
         <div class="nav-sub">
           <a class="nav-link" href="buttons.html">Buttons</a>
           <a class="nav-link active" href="icons.html">Icons</a>
+          <a class="nav-link" href="switches.html">Switches</a>
 
         </div>
       </div>
@@ -63,6 +64,7 @@
       <a href="typography.html">Typography</a>
       <a href="buttons.html">Buttons</a>
       <a class="active" href="icons.html">Icons</a>
+      <a href="switches.html">Switches</a>
 
     </div>
 
@@ -725,13 +727,21 @@
             cell.title = `${name} ${index + 1}`;
             cell.appendChild(iconSvg(icon));
             cell.addEventListener('click', () => {
-                grid.querySelectorAll('.icon-cell.active').forEach(c => c.classList.remove('active'));
-                cell.classList.add('active');
-                preview.innerHTML = '';
-                preview.appendChild(iconSvg(icon));
-                applyPreviewStyle();
-                caption.textContent = cell.title + ' — выбери другую иконку из списка ниже';
-            });
+              grid.querySelectorAll('.icon-cell.active').forEach(c => c.classList.remove('active'));
+              cell.classList.add('active');
+
+              preview.innerHTML = '';
+              preview.appendChild(iconSvg(icon));
+              applyPreviewStyle();
+
+              caption.textContent = cell.title + ' — выбери другую иконку из списка ниже';
+
+              // Выводим полный SVG-код выбранной иконки в консоль
+              // const svgCode = iconSvg(icon).outerHTML;
+
+              console.log(`%c${cell.title}`, 'font-weight: bold; color: #8077E0;');
+              // console.log(svgCode);
+          });
             grid.appendChild(cell);
         });
     }

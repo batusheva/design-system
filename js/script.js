@@ -330,3 +330,152 @@ document.addEventListener('click', event => {
 window.addEventListener('pageshow', () => {
     document.body.classList.remove('page-leave');
 });
+
+
+
+
+/* =========================================
+   SWITCHES PLAYGROUND
+========================================= */
+
+const switchPreview = document.getElementById('switchPreview');
+const switchType = document.getElementById('switchType');
+const switchState = document.getElementById('switchState');
+const switchLabel = document.getElementById('switchLabel');
+
+if (
+    switchPreview &&
+    switchType &&
+    switchState &&
+    switchLabel
+) {
+    // SVG галочки из иконки пользователя
+    const CHECK_ICON = `
+        <svg class="checkbox-icon"
+             viewBox="711.8781433105469 0.06474828720092773 24 24"
+             fill="none"
+             xmlns="http://www.w3.org/2000/svg">
+            <path d="M721 18.2501C720.899 18.2467 720.8 18.2228 720.709 18.1798C720.618 18.1368 720.537 18.0757 720.47 18.0001L715.47 13.0001C715.375 12.9383 715.295 12.8556 715.236 12.7584C715.177 12.6611 715.141 12.5517 715.131 12.4386C715.121 12.3254 715.136 12.2114 715.177 12.1052C715.217 11.9989 715.281 11.9032 715.363 11.8252C715.446 11.7473 715.545 11.6891 715.654 11.6551C715.762 11.6211 715.877 11.6122 715.989 11.6291C716.101 11.6459 716.209 11.6881 716.302 11.7523C716.396 11.8166 716.474 11.9013 716.53 12.0001L721 16.4401L731.47 6.00009C731.611 5.9087 731.778 5.86728 731.946 5.88247C732.113 5.89765 732.27 5.96857 732.393 6.08385C732.515 6.19913 732.595 6.3521 732.62 6.51823C732.645 6.68437 732.613 6.85405 732.53 7.00009L721.53 18.0001C721.463 18.0757 721.382 18.1368 721.291 18.1798C721.2 18.2228 721.101 18.2467 721 18.2501Z"
+                  fill="currentColor"/>
+        </svg>
+    `;
+
+    // SVG внутреннего круга радиокнопки
+    const RADIO_ICON = `
+        <svg class="radio-icon"
+             viewBox="0 0 16 16"
+             fill="none"
+             xmlns="http://www.w3.org/2000/svg">
+            <circle cx="8" cy="8" r="6" fill="currentColor"/>
+        </svg>
+    `;
+
+    function updateSwitchPreview() {
+        const type = switchType.value;
+        const state = switchState.value;
+        const labelType = switchLabel.value;
+
+        // Очищаем предыдущий предпросмотр
+        switchPreview.innerHTML = '';
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'switch-preview-item';
+
+        const label = document.createElement('label');
+        label.className = 'switch-control';
+
+        // Тип компонента
+        label.classList.add(type);
+
+        // Состояние
+        if (state !== 'default') {
+            label.classList.add(`is-${state}`);
+        }
+
+        // Наличие текста
+        if (labelType === 'with') {
+            label.classList.add('with-text');
+        }
+
+        // Input
+        const input = document.createElement('input');
+        input.type = type === 'radio' ? 'radio' : 'checkbox';
+
+        if (type === 'radio') {
+            input.addEventListener('mousedown', function () {
+                this.dataset.wasChecked = String(this.checked);
+            });
+
+            input.addEventListener('click', function () {
+                if (this.dataset.wasChecked === 'true') {
+                    this.checked = false;
+                }
+            });
+        }
+        input.checked = false;
+        input.disabled = state === 'disabled';
+
+        // Визуальная часть компонента
+        const visual = document.createElement('span');
+
+        if (type === 'toggle') {
+            visual.className = 'toggle-track';
+
+        } else if (type === 'checkbox') {
+            visual.className = 'checkbox-box';
+            visual.innerHTML = CHECK_ICON;
+
+        } else {
+            visual.className = 'radio-circle';
+            visual.innerHTML = RADIO_ICON;
+        }
+
+        label.append(input, visual);
+        if (type === 'radio') {
+            label.addEventListener('click', function (event) {
+                event.preventDefault();
+
+                input.checked = !input.checked;
+            });
+        }
+
+        // Добавляем текст только если он предусмотрен настройкой
+        if (labelType !== 'none') {
+            const description = document.createElement('span');
+            description.className = 'switch-description';
+
+            const title = document.createElement('span');
+            title.textContent =
+                type === 'toggle' ? 'Toggle' :
+                type === 'checkbox' ? 'Checkbox' :
+                'Radiobutton';
+
+            description.append(title);
+
+            // Дополнительный текст
+            if (labelType === 'with') {
+                const subtitle = document.createElement('small');
+                subtitle.textContent = 'Дополнительная информация';
+                description.append(subtitle);
+            }
+
+            label.append(description);
+        }
+
+    
+
+        wrapper.append(label);
+        switchPreview.append(wrapper);
+    }
+
+    // Обновление при изменении настроек
+    [
+        switchType,
+        switchState,
+        switchLabel
+    ].forEach(control => {
+        control.addEventListener('change', updateSwitchPreview);
+    });
+
+    updateSwitchPreview();
+}

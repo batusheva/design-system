@@ -1,0 +1,233 @@
+
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<title>BN Design System — Switches</title>
+</head>
+
+<body>
+<div class="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div>
+        <img class="brand-mark" src="img/logo.svg" alt="BN">
+      </div>
+    </div>
+
+    <nav>
+      <div class="nav-group">
+        <a class="nav-heading nav-heading-link" href="index.html">Home</a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-heading">Styleguide <svg class="chevron" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="nav-sub">
+          <a class="nav-link" href="colors.html">Colors</a>
+          <a class="nav-link" href="typography.html">Typography</a>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-heading">Components <svg class="chevron" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="nav-sub">
+          <a class="nav-link" href="buttons.html">Buttons</a>
+          <a class="nav-link" href="icons.html">Icons</a>
+          <a class="nav-link active" href="switches.html">Switches</a>
+
+
+        </div>
+      </div>
+    </nav>
+
+    <a class="figma-link"
+       href="https://www.figma.com/design/VcT1dkcrr0aIZUdzHJV1pT/%D0%94%D0%A1.-%D0%9D%D0%B0%D0%B3%D0%B0%D0%B5%D0%B2%D0%B0.-%D0%91%D0%B0%D1%82%D1%83%D1%88%D0%B5%D0%B2%D0%B0?node-id=0-1&t=jiyOrPauaGtOYL0h-1"
+       target="_blank"
+       rel="noreferrer">
+      Go to Figma&nbsp; <svg class="link-arrow" viewBox="32 32 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M45 50.7501C44.9015 50.7506 44.8038 50.7313 44.7128 50.6936C44.6218 50.6558 44.5392 50.6002 44.47 50.5301C44.3295 50.3895 44.2507 50.1988 44.2507 50.0001C44.2507 49.8013 44.3295 49.6107 44.47 49.4701L49.94 44.0001L44.47 38.5301C44.3375 38.3879 44.2654 38.1999 44.2688 38.0056C44.2723 37.8113 44.351 37.6259 44.4884 37.4885C44.6258 37.3511 44.8112 37.2723 45.0055 37.2689C45.1998 37.2655 45.3878 37.3376 45.53 37.4701L51.53 43.4701C51.6705 43.6107 51.7493 43.8013 51.7493 44.0001C51.7493 44.1988 51.6705 44.3895 51.53 44.5301L45.53 50.5301C45.4608 50.6002 45.3782 50.6558 45.2872 50.6936C45.1962 50.7313 45.0985 50.7506 45 50.7501Z" fill="currentColor"/><path d="M51 44.7501H37C36.8011 44.7501 36.6103 44.6711 36.4697 44.5304C36.329 44.3898 36.25 44.199 36.25 44.0001C36.25 43.8012 36.329 43.6104 36.4697 43.4698C36.6103 43.3291 36.8011 43.2501 37 43.2501H51C51.1989 43.2501 51.3893 43.3294 51.53 43.4701C51.6705 43.6107 51.7493 43.8013 51.7493 44.0001C51.7493 44.1988 51.6705 44.3895 51.53 44.5301C51.3893 44.6707 51.1989 44.7501 51 44.7501Z" fill="currentColor"/></svg>
+    </a>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+
+    <!-- Mobile navigation -->
+    <div class="mobile-nav">
+      <a href="index.html">Home</a>
+      <a href="index.html">Colors</a>
+      <a href="typography.html">Typography</a>
+      <a href="buttons.html">Buttons</a>
+      <a href="icons.html">Icons</a>
+      <a class="active" href="switches.html">Switches</a>
+
+    </div>
+
+    <!-- Buttons page -->
+    
+<div class="content">
+
+  <header class="page-banner">
+    <h1>Switches</h1>
+  </header>
+
+  <div class="intro">
+    <div class="eyebrow">Components</div>
+    <h2>Управление выбором и состояниями</h2>
+    <p>
+      Switches — базовые элементы управления, которые позволяют
+      выбирать параметры, переключать настройки и задавать значения.
+      В зависимости от задачи используются Toggle, Checkbox и Radiobutton.
+    </p>
+  </div>
+
+  <!-- 01 / Component playground -->
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">01 / Component playground</div>
+        <h2>Настрой свой Switch</h2>
+        <p>
+          Измени тип элемента, состояние и значение,
+          чтобы посмотреть, как выглядит компонент.
+        </p>
+      </div>
+      <span class="section-kicker">LIVE PREVIEW</span>
+    </div>
+
+    <div class="playground">
+
+      <div class="preview">
+        <div class="preview-top">Live component preview</div>
+
+        <div class="preview-stage" id="switchPreview">
+        <!-- Компонент создаётся через JavaScript -->
+        </div>
+
+        <div class="preview-caption">
+          Предпросмотр выбранного варианта
+        </div>
+      </div>
+
+      <div class="controls">
+
+        <div class="control">
+          <label for="switchType">Type</label>
+          <select id="switchType">
+            <option value="toggle">Toggle</option>
+            <option value="checkbox">Checkbox</option>
+            <option value="radio">Radiobutton</option>
+          </select>
+        </div>
+
+        <div class="control">
+          <label for="switchState">State</label>
+          <select id="switchState">
+            <option value="default">Default</option>
+            <option value="hover">Hover</option>
+            <option value="focus">Focus</option>
+            <option value="disabled">Disabled</option>
+          </select>
+        </div>
+
+
+        <div class="control">
+          <label for="switchLabel">Label</label>
+          <select id="switchLabel">
+            <option value="without" selected>Label only</option>
+            <option value="none">Without label</option>
+            <option value="with">Label with description</option>
+          </select>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 02 / Guidelines -->
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">02 / Guidelines</div>
+        <h2>Правила использования</h2>
+        <p>
+          Выбирай тип элемента в зависимости от задачи
+          и сохраняй последовательность взаимодействия.
+        </p>
+      </div>
+    </div>
+
+    <div class="info-grid">
+
+      <div class="info">
+        <strong>Toggle</strong>
+        <p>
+          Используй для включения и выключения настройки.
+          Переключение сразу изменяет состояние функции.
+          Например, уведомления или тёмная тема.
+        </p>
+      </div>
+
+      <div class="info">
+        <strong>Checkbox</strong>
+        <p>
+          Используй, когда пользователь может выбрать
+          один или несколько независимых вариантов.
+          Например, фильтры или согласия.
+        </p>
+      </div>
+
+      <div class="info">
+        <strong>Radiobutton</strong>
+        <p>
+          Используй для выбора только одного варианта
+          из нескольких взаимоисключающих.
+          Например, способ доставки или оплаты.
+        </p>
+      </div>
+
+      <div class="info">
+        <strong>Labels</strong>
+        <p>
+          Подписывай элементы понятным текстом.
+          Дополнительное описание используй,
+          если назначение настройки неочевидно.
+        </p>
+      </div>
+
+      <div class="info">
+        <strong>States</strong>
+        <p>
+          Обеспечивай визуальное различие Default,
+          Hover, Focus и Disabled. Не полагайся
+          только на изменение цвета.
+        </p>
+      </div>
+
+      <div class="info">
+        <strong>Consistency</strong>
+        <p>
+          Используй одинаковые размеры, отступы,
+          цвета и правила состояний для однотипных
+          элементов во всём интерфейсе.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+
+<!-- JavaScript -->
+<script src="js/script.js"></script>
+
+</body>
+</html>
