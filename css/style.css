@@ -3559,7 +3559,7 @@ select {
   line-height: var(--heading-xs-line);
   font-weight: var(--heading-xs-weight);
   color: var(--neutral-90);
-  margin-bottom: 5.5px;
+  margin-bottom: 13.5px;
 }
 
 .field-box {
@@ -3576,7 +3576,7 @@ select {
   background: var(--neutral-0);
   padding: 0 44px 0 18px;
   font: inherit;
-  font-size: var(--body-m-size);
+  font-size: var(--body-l-size);
   color: var(--neutral-90);
   outline: none;
   white-space: nowrap;
@@ -3603,7 +3603,7 @@ select {
   line-height: var(--heading-xs-line);
   font-weight: var(--heading-xs-weight);
   color: var(--neutral-40);
-  margin-top: 5.5px;
+  margin-top: 13.5px;
 }
 
 /* Состояния */
