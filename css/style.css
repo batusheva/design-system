@@ -3784,16 +3784,16 @@ select {
 
 /* Отступы строк вокруг поля */
 .field-row {
-  margin-bottom: 13.5px;
+  margin-bottom: 5.5px;
 }
 
 .field-desc-row {
-  margin-top: 13.5px;
+  margin-top: 5.5px;
   margin-bottom: 0;
 }
 
 /* Иконка внутри поля */
 .field-star {
-  width: 18.32px;
-  height: 17.46px;
+  width: 21px;
+  height: 20px;
 }
