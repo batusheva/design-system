@@ -3739,3 +3739,41 @@ select {
   width: 16px;
   height: 16px;
 }
+
+/* Строки Label / Description с иконкой слева, текст по линии текста поля */
+.field-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.field-row .field-label {
+  margin-bottom: 0;
+}
+
+.field-row .field-desc {
+  margin-top: 0;
+}
+
+.field-side-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--neutral-90);
+}
+
+.field-desc-row .field-side-icon {
+  color: var(--neutral-50);
+}
+
+.field-demo.st-disabled .field-side-icon {
+  color: var(--neutral-35);
+}
+
+.field-demo.st-success .field-desc-row .field-side-icon {
+  color: var(--green-90);
+}
+
+.field-demo.st-error .field-desc-row .field-side-icon {
+  color: var(--red-90);
+}

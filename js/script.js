@@ -694,6 +694,8 @@ if (badgePreview) {
     const asteriskToggle = document.getElementById('inputAsteriskToggle');
     const descToggle = document.getElementById('inputDescToggle');
     const iconToggle = document.getElementById('inputIconToggle');
+    const labelIconToggle = document.getElementById('inputLabelIconToggle');
+    const descIconToggle = document.getElementById('inputDescIconToggle');
     if (!demo || !input) return;
 
     const STATES = ['st-hover', 'st-active', 'st-focus', 'st-disabled', 'st-success', 'st-error'];
@@ -703,7 +705,9 @@ if (badgePreview) {
         labelToggle,
         asteriskToggle,
         descToggle,
-        iconToggle
+        iconToggle,
+        labelIconToggle,
+        descIconToggle
     ];
 
     function update() {
@@ -719,10 +723,14 @@ if (badgePreview) {
             labelToggle?.checked ? '' : 'none';
         document.getElementById('inputAsterisk').style.display =
             asteriskToggle?.checked ? '' : 'none';
-        document.getElementById('inputDesc').style.display =
+        document.getElementById('inputDescRow').style.display =
             descToggle?.checked ? '' : 'none';
         document.getElementById('inputStar').style.display =
             iconToggle?.checked ? '' : 'none';
+        document.getElementById('inputLabelIcon').style.display =
+            labelIconToggle?.checked ? '' : 'none';
+        document.getElementById('inputDescIcon').style.display =
+            descIconToggle?.checked ? '' : 'none';
     }
 
     CONTROLS.forEach(control => {
