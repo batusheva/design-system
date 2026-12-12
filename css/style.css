@@ -3569,7 +3569,7 @@ select {
 .field-input {
   width: 100%;
   height: 50px;
-  border: 1.5px solid var(--neutral-30);
+  border: 2.5px solid var(--neutral-30);
   border-radius: 30px;
   background: var(--neutral-0);
   padding: 0 44px 0 18px;
@@ -3614,7 +3614,7 @@ select {
 
 .field-demo.st-focus .field-input {
   border-color: var(--primary-70);
-  box-shadow: 0 0 0 2px var(--neutral-0), 0 0 0 4px var(--secondary-90);
+  box-shadow: 0 0 0 4px var(--neutral-0), 0 0 0 6px var(--secondary-90);
 }
 
 .field-demo.st-disabled .field-input {
@@ -3673,7 +3673,7 @@ select {
 }
 
 .ta-box {
-  border: 1.5px solid var(--neutral-30);
+  border: 2.5px solid var(--neutral-30);
   border-radius: 16px;
   background: var(--neutral-0);
   overflow: hidden;
@@ -3710,7 +3710,7 @@ select {
 
 .ta-demo.st-focus .ta-box {
   border-color: var(--primary-70);
-  box-shadow: 0 0 0 2px var(--neutral-0), 0 0 0 4px var(--secondary-90);
+  box-shadow: 0 0 0 4px var(--neutral-0), 0 0 0 6px var(--secondary-90);
 }
 
 .ta-demo.st-disabled .ta-box {
