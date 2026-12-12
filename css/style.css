@@ -3559,7 +3559,7 @@ select {
   line-height: var(--heading-xs-line);
   font-weight: var(--heading-xs-weight);
   color: var(--neutral-90);
-  margin-bottom: 6px;
+  margin-bottom: 5.5px;
 }
 
 .field-box {
@@ -3601,7 +3601,7 @@ select {
 .field-desc {
   font-size: var(--caption-m-size);
   color: var(--neutral-40);
-  margin-top: 6px;
+  margin-top: 5.5px;
 }
 
 /* Состояния */
@@ -3616,7 +3616,7 @@ select {
 
 .field-demo.st-focus .field-input {
   border-color: var(--primary-70);
-  box-shadow: 0 0 0 4px var(--neutral-0), 0 0 0 6px var(--secondary-90);
+  box-shadow: 0 0 0 2px var(--neutral-0), 0 0 0 4px var(--secondary-90);
 }
 
 .field-demo.st-disabled .field-input {
@@ -3712,7 +3712,7 @@ select {
 
 .ta-demo.st-focus .ta-box {
   border-color: var(--primary-70);
-  box-shadow: 0 0 0 4px var(--neutral-0), 0 0 0 6px var(--secondary-90);
+  box-shadow: 0 0 0 2px var(--neutral-0), 0 0 0 4px var(--secondary-90);
 }
 
 .ta-demo.st-disabled .ta-box {
