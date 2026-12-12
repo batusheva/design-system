@@ -3730,3 +3730,12 @@ select {
 .ta-demo.st-error .ta-error {
   display: block;
 }
+
+.ta-toolbar span {
+  display: inline-flex;
+}
+
+.ta-toolbar svg {
+  width: 16px;
+  height: 16px;
+}
