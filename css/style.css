@@ -3781,3 +3781,19 @@ select {
 .field-demo.st-error .field-desc-row .field-side-icon {
   color: var(--red-90);
 }
+
+/* Отступы строк вокруг поля */
+.field-row {
+  margin-bottom: 13.5px;
+}
+
+.field-desc-row {
+  margin-top: 13.5px;
+  margin-bottom: 0;
+}
+
+/* Иконка внутри поля */
+.field-star {
+  width: 18.32px;
+  height: 17.46px;
+}
