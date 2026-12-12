@@ -679,3 +679,62 @@ if (badgePreview) {
         });
     }
 }
+
+// ==========================================
+// INPUT PLAYGROUND
+// Работает только на странице input.html
+// ==========================================
+
+(function () {
+    const demo = document.getElementById('inputDemo');
+    const input = document.getElementById('demoInput');
+    const stateSelect = document.getElementById('inputState');
+    const filledSelect = document.getElementById('inputFilled');
+    if (!demo || !input) return;
+
+    const STATES = ['st-hover', 'st-active', 'st-focus', 'st-disabled', 'st-success', 'st-error'];
+
+    function update() {
+        demo.classList.remove(...STATES);
+        input.value = filledSelect?.value === 'filled' ? 'Text' : '';
+
+        const state = stateSelect?.value || 'default';
+        if (state !== 'default') demo.classList.add(`st-${state}`);
+
+        input.disabled = state === 'disabled';
+    }
+
+    [stateSelect, filledSelect].forEach(control => {
+        control?.addEventListener('change', update);
+    });
+
+    update();
+})();
+
+
+// ==========================================
+// TEXT AREA PLAYGROUND
+// Работает только на странице textarea.html
+// ==========================================
+
+(function () {
+    const demo = document.getElementById('taDemo');
+    const area = document.getElementById('demoTa');
+    const stateSelect = document.getElementById('taState');
+    if (!demo || !area) return;
+
+    const STATES = ['st-hover', 'st-active', 'st-focus', 'st-disabled', 'st-error'];
+
+    function update() {
+        demo.classList.remove(...STATES);
+
+        const state = stateSelect?.value || 'default';
+        if (state !== 'default') demo.classList.add(`st-${state}`);
+
+        area.disabled = state === 'disabled';
+    }
+
+    stateSelect?.addEventListener('change', update);
+
+    update();
+})();

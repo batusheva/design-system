@@ -3542,3 +3542,188 @@ select {
 .component-matrix.chips-matrix  { grid-template-columns: 160px repeat(4, minmax(110px, 1fr)); }
 .component-matrix.badges-matrix { grid-template-columns: 160px repeat(4, minmax(110px, 1fr)); }
 .component-matrix .m-cell { padding: 6px; }
+/* ==========================================
+   INPUT & TEXT AREA (поля ввода)
+   ========================================== */
+
+.field-demo {
+  max-width: 340px;
+  width: 100%;
+  margin: auto;
+  text-align: left;
+}
+
+.field-label {
+  display: block;
+  font-size: var(--caption-m-size);
+  color: var(--neutral-90);
+  margin-bottom: 6px;
+}
+
+.field-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.field-input {
+  width: 100%;
+  height: 44px;
+  border: 1.5px solid var(--neutral-30);
+  border-radius: 30px;
+  background: var(--neutral-0);
+  padding: 0 42px 0 16px;
+  font: inherit;
+  font-size: var(--body-s-size);
+  color: var(--neutral-90);
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.field-input::placeholder {
+  color: var(--neutral-35);
+}
+
+.field-star {
+  position: absolute;
+  right: 14px;
+  width: 18px;
+  height: 18px;
+  color: var(--neutral-40);
+  pointer-events: none;
+}
+
+.field-desc {
+  font-size: var(--caption-m-size);
+  color: var(--neutral-40);
+  margin-top: 6px;
+}
+
+/* Состояния */
+
+.field-demo.st-hover .field-input {
+  border-color: var(--primary-90);
+}
+
+.field-demo.st-active .field-input {
+  border-color: var(--primary-90);
+}
+
+.field-demo.st-focus .field-input {
+  border-color: var(--primary-90);
+  box-shadow: 0 0 0 2px var(--neutral-0), 0 0 0 4px var(--secondary-90);
+}
+
+.field-demo.st-disabled .field-input {
+  background: var(--neutral-20);
+  border-color: var(--neutral-25);
+  color: var(--neutral-35);
+}
+
+.field-demo.st-disabled .field-label,
+.field-demo.st-disabled .field-desc,
+.field-demo.st-disabled .field-star {
+  color: var(--neutral-35);
+}
+
+.field-demo.st-success .field-input {
+  border-color: var(--green-1000);
+}
+
+.field-demo.st-success .field-desc {
+  color: var(--green-1000);
+}
+
+.field-demo.st-error .field-input {
+  border-color: var(--red-1000);
+}
+
+.field-demo.st-error .field-desc {
+  color: var(--red-1000);
+}
+
+/* ==========================================
+   TEXT AREA
+   ========================================== */
+
+.ta-demo {
+  max-width: 380px;
+  width: 100%;
+  margin: auto;
+  text-align: left;
+}
+
+.ta-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  height: 34px;
+  color: var(--neutral-40);
+  font-size: 14px;
+}
+
+.ta-tools-right {
+  margin-left: auto;
+  display: flex;
+  gap: 12px;
+}
+
+.ta-box {
+  border: 1.5px solid var(--neutral-30);
+  border-radius: 16px;
+  background: var(--neutral-0);
+  overflow: hidden;
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.ta-input {
+  display: block;
+  width: 100%;
+  border: 0;
+  outline: none;
+  resize: none;
+  padding: 8px 16px 14px;
+  font: inherit;
+  font-size: var(--body-s-size);
+  color: var(--neutral-90);
+  background: transparent;
+}
+
+.ta-error {
+  display: none;
+  font-size: 10px;
+  color: var(--red-1000);
+  margin-top: 6px;
+}
+
+.ta-demo.st-hover .ta-box {
+  border-color: var(--primary-90);
+}
+
+.ta-demo.st-active .ta-box {
+  border-color: var(--primary-90);
+}
+
+.ta-demo.st-focus .ta-box {
+  border-color: var(--primary-90);
+  box-shadow: 0 0 0 2px var(--neutral-0), 0 0 0 4px var(--secondary-90);
+}
+
+.ta-demo.st-disabled .ta-box {
+  background: var(--neutral-20);
+  border-color: var(--neutral-25);
+}
+
+.ta-demo.st-disabled .ta-toolbar,
+.ta-demo.st-disabled .ta-input {
+  color: var(--neutral-35);
+}
+
+.ta-demo.st-error .ta-box {
+  border-color: var(--red-1000);
+}
+
+.ta-demo.st-error .ta-error {
+  display: block;
+}
