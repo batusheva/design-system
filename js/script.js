@@ -689,14 +689,14 @@ if (badgePreview) {
     const demo = document.getElementById('inputDemo');
     const input = document.getElementById('demoInput');
     const stateSelect = document.getElementById('inputState');
-    const filledSelect = document.getElementById('inputFilled');
+    const filledToggle = document.getElementById('inputFilledToggle');
     if (!demo || !input) return;
 
     const STATES = ['st-hover', 'st-active', 'st-focus', 'st-disabled', 'st-success', 'st-error'];
 
     function update() {
         demo.classList.remove(...STATES);
-        input.value = filledSelect?.value === 'filled' ? 'Text' : '';
+        input.value = filledToggle?.checked ? 'Text' : '';
 
         const state = stateSelect?.value || 'default';
         if (state !== 'default') demo.classList.add(`st-${state}`);
@@ -704,7 +704,7 @@ if (badgePreview) {
         input.disabled = state === 'disabled';
     }
 
-    [stateSelect, filledSelect].forEach(control => {
+    [stateSelect, filledToggle].forEach(control => {
         control?.addEventListener('change', update);
     });
 
