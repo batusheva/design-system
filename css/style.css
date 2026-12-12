@@ -3555,7 +3555,9 @@ select {
 
 .field-label {
   display: block;
-  font-size: var(--caption-m-size);
+  font-size: var(--heading-xs-size);
+  line-height: var(--heading-xs-line);
+  font-weight: var(--heading-xs-weight);
   color: var(--neutral-90);
   margin-bottom: 6px;
 }
