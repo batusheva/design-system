@@ -3576,7 +3576,7 @@ select {
   background: var(--neutral-0);
   padding: 0 44px 0 18px;
   font: inherit;
-  font-size: var(--body-s-size);
+  font-size: var(--body-m-size);
   color: var(--neutral-90);
   outline: none;
   white-space: nowrap;
@@ -3599,7 +3599,9 @@ select {
 }
 
 .field-desc {
-  font-size: var(--caption-m-size);
+  font-size: var(--heading-xs-size);
+  line-height: var(--heading-xs-line);
+  font-weight: var(--heading-xs-weight);
   color: var(--neutral-40);
   margin-top: 5.5px;
 }
