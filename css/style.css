@@ -278,11 +278,6 @@ select {
   display: grid;
   grid-template-columns: 252px minmax(0, 1fr);
 }
-
-.mobile-nav {
-  display: none;
-}
-
 .sidebar {
   background: var(--primary-20);
   padding: 34px 22px 24px;
@@ -1854,9 +1849,11 @@ select {
 
   .mobile-nav {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
-    overflow: auto;
     padding-bottom: 3px;
+    width: 100%;
+    box-sizing: border-box;
   }
 
   .mobile-nav a {
@@ -1869,7 +1866,7 @@ select {
     padding: 8px 13px;
     font-size: 12px;
   }
-
+  
   .mobile-nav a.active {
     background: var(--primary-90);
     color: var(--neutral-0);
@@ -3796,4 +3793,235 @@ select {
 .field-star {
   width: 21px;
   height: 20px;
+}
+
+
+
+/* =========================================
+   SELECT
+   Добавить в конец css/style.css
+   (используются стили .chip из блока CHIPS)
+========================================= */
+
+.select {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  font-family: var(--font-family);
+}
+
+.select-field {
+  --sel-border: var(--neutral-35);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  height: 52px;
+  padding: 0 16px;
+  border: 2.5px solid var(--sel-border);
+  border-radius: 999px;
+  background: var(--neutral-0);
+  color: var(--neutral-70);
+  font-size: var(--body-m-size);
+  line-height: var(--body-m-line);
+  font-weight: var(--body-m-weight);
+  cursor: pointer;
+  outline: none;
+  transition: .2s ease;
+}
+
+.select-icon { width: 20px; height: 20px; flex-shrink: 0; color: var(--neutral-70); }
+
+.select-value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--neutral-70);
+}
+
+.select.is-filled .select-value { color: var(--neutral-100); }
+.select.is-filled .select-icon  { color: var(--neutral-80); }
+
+.select-badge { flex-shrink: 0; margin-right: -6px; }
+.select-badge[hidden] { display: none; }
+
+.select-chevron { width: 24px; height: 24px; flex-shrink: 0; color: var(--neutral-60); }
+.select-chevron.up { display: none; }
+.select.is-expanded .select-chevron.up   { display: block; }
+.select.is-expanded .select-chevron.down { display: none; }
+
+/* States */
+.select:not(.is-disabled) .select-field:hover,
+.select.is-hover .select-field { --sel-border: var(--neutral-90); }
+
+.select-field:focus-visible,
+.select.is-focus .select-field {
+  --sel-border: var(--neutral-35);
+  outline: 2px solid var(--secondary-90);
+  outline-offset: 2px;
+}
+
+.select.is-active .select-field,
+.select.is-expanded .select-field { --sel-border: var(--primary-90); }
+
+.select.is-error .select-field { --sel-border: var(--red-100); }
+
+.select.is-disabled .select-field {
+  --sel-border: var(--neutral-30);
+  background: var(--neutral-15);
+  cursor: not-allowed;
+}
+.select.is-disabled .select-value,
+.select.is-disabled .select-icon,
+.select.is-disabled .select-chevron { color: var(--neutral-30); }
+
+/* Dropdown (в потоке страницы, чтобы не обрезался контейнером) */
+.select-menu {
+  display: none;
+  margin: 8px 0 0;
+  padding: 8px;
+  list-style: none;
+  border-radius: 16px;
+  background: var(--neutral-0);
+  box-shadow: 0 4px 16px rgba(37, 40, 62, .08);
+}
+.select.is-expanded .select-menu { display: block; }
+
+.select-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: var(--body-s-size);
+  color: var(--neutral-70);
+  cursor: pointer;
+  transition: .2s ease;
+}
+.select-option:hover { background: var(--primary-30); }
+.select-option.is-selected { color: var(--primary-90); }
+
+.select-check {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  border: 1px solid var(--primary-90);
+  border-radius: 1px;
+}
+.select-check svg { display: none; width: 12px; height: 12px; color: var(--primary-90); }
+.select-option.is-selected .select-check svg { display: block; }
+
+/* =========================================
+   NUMBER
+========================================= */
+
+.number-field {
+  --num-border: var(--neutral-35);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 360px;
+  height: 52px;
+  padding: 0 12px;
+  border: 2.5px solid var(--num-border);
+  border-radius: 999px;
+  background: var(--neutral-0);
+  font-family: var(--font-family);
+  transition: .2s ease;
+}
+
+.number-field.is-filled { --num-border: var(--neutral-70); }
+
+.number-btn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--neutral-30);
+  cursor: pointer;
+  transition: .2s ease;
+}
+.number-btn svg { width: 24px; height: 24px; }
+.number-field.is-filled .number-btn { color: var(--primary-90); }
+.number-btn:hover:not(:disabled) { background: var(--primary-30); }
+.number-btn:disabled { color: var(--neutral-30); cursor: not-allowed; }
+.number-btn:focus-visible { outline: 2.5px solid var(--secondary-90); outline-offset: 2.5px; }
+
+.number-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  text-align: center;
+  font-family: var(--font-family);
+  font-size: var(--body-m-size);
+  line-height: var(--body-m-line);
+  font-weight: var(--body-m-weight);
+  color: var(--neutral-100);
+}
+.number-input::placeholder { color: var(--neutral-40); opacity: 1; }
+
+/* States */
+.number-field:hover,
+.number-field.is-hover {
+  --num-border: var(--neutral-60);
+  background: var(--neutral-0);
+}
+/* Клик по полю / ввод — Active */
+.number-field.is-active,
+.number-field:focus-within { --num-border: var(--primary-90); background: var(--neutral-0); }
+
+/* Focus — только демо-состояние (в макете: рамка + фиолетовое кольцо) */
+.number-field.is-focus {
+  --num-border: var(--neutral-40);
+  background: var(--neutral-0);
+  outline: 2.5px solid var(--secondary-90);
+  outline-offset: 2px;
+}
+
+/* Disabled */
+.number-field.is-disabled {
+  --num-border: var(--neutral-30);
+  background: var(--neutral-15);
+}
+
+.number-field.is-disabled .number-btn,
+.number-field.is-disabled .number-input {
+  color: var(--neutral-30);
+  cursor: not-allowed;
+}
+
+.number-field.is-disabled .number-input::placeholder {
+  color: var(--neutral-30);
+}
+/* Матрицы */
+.component-matrix.select-matrix { grid-template-columns: 120px repeat(2, minmax(280px, 1fr)); }
+.component-matrix.number-matrix { grid-template-columns: 120px repeat(2, minmax(260px, 1fr)); }
+.component-matrix.select-matrix .m-cell,
+.component-matrix.number-matrix .m-cell { width: 100%; display: flex; justify-content: center; align-items: flex-start; }
+.component-matrix.select-matrix .m-row,
+.component-matrix.number-matrix .m-row { font-weight: 700; color: var(--neutral-90); }
+
+/* Превью селекта: место под раскрытый список */
+.preview-stage:has(.select) {
+  align-items: flex-start;
+  min-height: 320px;
+  padding-top: 64px;
+  box-sizing: border-box;
+  overflow: visible;
 }

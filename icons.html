@@ -44,6 +44,8 @@
           <a class="nav-link" href="badges.html">Badges</a>
           <a class="nav-link" href="input.html">Input</a>
           <a class="nav-link" href="textarea.html">Text area</a>
+          <a class="nav-link" href="select.html">Select</a>
+          <a class="nav-link" href="number.html">Number</a>
 
         </div>
       </div>
@@ -73,6 +75,8 @@
       <a href="badges.html">Badges</a>
       <a href="input.html">Input</a>
       <a href="textarea.html">Text area</a>
+      <a href="select.html">Select</a>
+      <a href="number.html">Number</a>
 
     </div>
 
@@ -741,10 +745,10 @@
               caption.textContent = cell.title + ' — выбери другую иконку из списка ниже';
 
               // Выводим полный SVG-код выбранной иконки в консоль
-              // const svgCode = iconSvg(icon).outerHTML;
+             const svgCode = iconSvg(icon).outerHTML;
 
               console.log(`%c${cell.title}`, 'font-weight: bold; color: #8077E0;');
-              // console.log(svgCode);
+              console.log(svgCode);
           });
             grid.appendChild(cell);
         });
