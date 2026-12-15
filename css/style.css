@@ -4663,3 +4663,12 @@ html, body {
   justify-self: end;
   margin-right: 12px;
 }
+
+/* Блобы: розовый статичен, фиолетовый не заходит на текст */
+.home-art {
+  overflow: hidden;
+}
+
+.orb-pink {
+  pointer-events: none;
+}
