@@ -1038,7 +1038,7 @@ if (numberPreview) {
     const GAP = 3;
     const RADIUS = 3;
     const STEP = CELL + GAP;
-    const TRAIL = 1.6;          // секунды жизни краски
+    const TRAIL = 0.9;          // секунды жизни краски
     const FADE = 1 / (TRAIL * 60);
 
     // Градиент из четырех опорных цветов палитры
@@ -1079,7 +1079,7 @@ if (numberPreview) {
     function paint(cx, cy, heat) {
         const ix = Math.round(cx / STEP);
         const iy = Math.round(cy / STEP);
-        const r = heat > 0.6 ? 1 : 0; // быстрое движение — шире мазок
+        const r = 1; // ширина мазка ~5 клеток
         for (let dx = -r; dx <= r; dx++) {
             for (let dy = -r; dy <= r; dy++) {
                 const key = (ix + dx) + ':' + (iy + dy);
@@ -1129,7 +1129,7 @@ if (numberPreview) {
     let introDone = false;
 
     function introStroke(t) {
-        const p = Math.min(1, t / 1.4);
+        const p = Math.min(1, t / 0.45);
         const x = W * (0.1 + 0.8 * p);
         const y = H * (0.5 + Math.sin(p * Math.PI * 2) * 0.18);
         paint(x, y, 0.7);
@@ -1139,7 +1139,7 @@ if (numberPreview) {
     let autoT = Math.random() * 100;
 
     function autoStroke(dt) {
-        autoT += dt * 0.00035;
+        autoT += dt * 0.0013;
         const x = W * (0.5 + Math.sin(autoT * 1.3) * 0.38);
         const y = H * (0.5 + Math.sin(autoT * 2.1 + 1.2) * 0.28);
         paint(x, y, 0.25);
@@ -1154,7 +1154,7 @@ if (numberPreview) {
         if (!introDone) {
             introT += 1 / 60;
             introStroke(introT);
-            if (introT > 1.6) introDone = true;
+            if (introT > 0.6) introDone = true;
         } else if (idle && px === null) {
             autoStroke(16);
         }
@@ -1179,14 +1179,23 @@ if (numberPreview) {
             g = Math.min(255, g * boost + 255 * cell.heat * 0.12);
             b = Math.min(255, b * boost + 255 * cell.heat * 0.12);
 
-            const alpha = Math.pow(cell.life, 1.25);
-            const size = CELL * (0.75 + cell.life * 0.25);
+            // акварель: без потери насыщенности, клетка сжимается к центру
+            const alpha = Math.pow(cell.life, 0.8) * 0.85 + cell.life * 0.15;
+            const size = CELL * (0.25 + 0.75 * cell.life);
 
             ctx.fillStyle = `rgba(${r | 0}, ${g | 0}, ${b | 0}, ${alpha})`;
             const x0 = cell.x * STEP - size / 2;
             const y0 = cell.y * STEP - size / 2;
+            // мягкая акварельная кромка
+            const grad = ctx.createRadialGradient(
+                cell.x * STEP, cell.y * STEP, size * 0.1,
+                cell.x * STEP, cell.y * STEP, size * 0.72
+            );
+            grad.addColorStop(0, ctx.fillStyle);
+            grad.addColorStop(1, "rgba(255,255,255,0)");
+            ctx.fillStyle = grad;
             ctx.beginPath();
-            ctx.roundRect(x0, y0, size, size, RADIUS + 1);
+            ctx.arc(cell.x * STEP, cell.y * STEP, size * 0.72, 0, Math.PI * 2);
             ctx.fill();
         }
 

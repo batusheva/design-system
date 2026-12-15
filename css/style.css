@@ -4200,3 +4200,30 @@ select {
     gap: 28px;
   }
 }
+
+/* Футер: ровные колонки */
+.footer-nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(120px, auto));
+  gap: 56px;
+  align-items: start;
+  justify-content: center;
+}
+
+.footer-group:last-child {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 32px;
+}
+
+.footer-group:last-child .footer-group-title {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 900px) {
+  .footer-nav {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 28px;
+    justify-content: start;
+  }
+}
