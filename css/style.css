@@ -1,5 +1,5 @@
 
-:root {
+ КОНЕЦ:root {
 
   /* Primary palette */
   --primary-100: #5E56BA;
@@ -836,7 +836,7 @@ p {
 }
 
 .section-head p {
-  max-width: 520px;
+  max-width: 340px;
 }
 
 .section-kicker {
