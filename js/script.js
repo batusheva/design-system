@@ -137,20 +137,7 @@ if (playgroundInput && playgroundStyle && playgroundOutput) {
 
 // ==========================================
 // SIDEBAR NAV
-// Сворачивание групп меню по клику на заголовок
-// ==========================================
 
-document.querySelectorAll('.sidebar .nav-heading').forEach(heading => {
-    heading.addEventListener('click', () => {
-        const collapsed = heading.classList.toggle('collapsed');
-
-        let el = heading.nextElementSibling;
-        while (el && !el.classList.contains('nav-heading')) {
-            el.classList.toggle('nav-hidden', collapsed);
-            el = el.nextElementSibling;
-        }
-    });
-});
 
 
 
