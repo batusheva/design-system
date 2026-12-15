@@ -4054,3 +4054,34 @@ select {
   box-sizing: border-box;
   overflow: visible;
 }
+/* Text area: больше места в области предпросмотра (шаг 8px) */
+.preview-stage:has(.ta-demo) {
+  min-height: 320px;
+  padding: 24px;
+}
+
+.ta-demo {
+  width: 100%;
+  max-width: 546px;
+}
+
+/* ==========================================
+   LIQUID SQUARES — эффект «жидких квадратов»
+   ========================================== */
+
+.liquid-canvas-wrap {
+  width: 100%;
+  height: min(38vh, 430px);
+  min-height: 300px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(120deg, var(--primary-20), var(--neutral-0));
+  border: 1px solid var(--neutral-20);
+}
+
+#liquidCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}

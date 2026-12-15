@@ -1022,3 +1022,159 @@ if (numberPreview) {
         });
     }
 }
+
+// ==========================================
+// LIQUID SQUARES (страница Colors)
+// «Жидкие квадратики»: след за курсором рисует сетку из
+// квадратов в оттенках primary -> secondary, след затухает.
+// ==========================================
+
+(function () {
+    const canvas = document.getElementById('liquidCanvas');
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    const CELL = 14;
+    const GAP = 2;
+    const RADIUS = 2;
+    const STEP = CELL + GAP;
+    const TRAIL = 1.6;          // секунды жизни краски
+    const FADE = 1 / (TRAIL * 60);
+
+    const C_PRIMARY = [112, 102, 220];   // primary-90 #7066DC
+    const C_SECONDARY = [208, 119, 240]; // secondary-90 #D077F0
+
+    let W = 0, H = 0, dpr = 1;
+    const ink = new Map(); // "x:y" -> { life, heat }
+
+    function resize() {
+        const rect = canvas.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = rect.width;
+        H = rect.height;
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+
+    function paint(cx, cy, heat) {
+        const ix = Math.round(cx / STEP);
+        const iy = Math.round(cy / STEP);
+        const r = heat > 0.6 ? 1 : 0; // быстрое движение — шире мазок
+        for (let dx = -r; dx <= r; dx++) {
+            for (let dy = -r; dy <= r; dy++) {
+                const key = (ix + dx) + ':' + (iy + dy);
+                const cell = ink.get(key);
+                if (cell) {
+                    cell.life = Math.min(1, cell.life + 0.55);
+                    cell.heat = Math.min(1, cell.heat + heat);
+                } else {
+                    ink.set(key, { x: ix + dx, y: iy + dy, life: 1, heat });
+                }
+            }
+        }
+    }
+
+    // --- Интерактив: след за указателем ---
+    let px = null, py = null;
+    let lastMove = 0;
+
+    canvas.addEventListener('pointermove', event => {
+        const rect = canvas.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+
+        if (px !== null) {
+            const dist = Math.hypot(x - px, y - py);
+            const heat = Math.min(1, dist / 40);
+            const steps = Math.max(1, Math.ceil(dist / (STEP * 0.5)));
+            for (let i = 0; i <= steps; i++) {
+                paint(px + (x - px) * (i / steps), py + (y - py) * (i / steps), heat);
+            }
+        } else {
+            paint(x, y, 0.4);
+        }
+
+        px = x;
+        py = y;
+        lastMove = performance.now();
+    });
+
+    canvas.addEventListener('pointerleave', () => {
+        px = null;
+        py = null;
+    });
+
+    // Вступительный мазок при появлении
+    let introT = 0;
+    let introDone = false;
+
+    function introStroke(t) {
+        const p = Math.min(1, t / 1.4);
+        const x = W * (0.1 + 0.8 * p);
+        const y = H * (0.5 + Math.sin(p * Math.PI * 2) * 0.18);
+        paint(x, y, 0.7);
+    }
+
+    // Автоплеи, когда курсор в стороне
+    let autoT = Math.random() * 100;
+
+    function autoStroke(dt) {
+        autoT += dt * 0.00035;
+        const x = W * (0.5 + Math.sin(autoT * 1.3) * 0.38);
+        const y = H * (0.5 + Math.sin(autoT * 2.1 + 1.2) * 0.28);
+        paint(x, y, 0.25);
+    }
+
+    function lerp(a, b, t) { return a + (b - a) * t; }
+
+    function draw() {
+        ctx.clearRect(0, 0, W, H);
+
+        const idle = performance.now() - lastMove > 1500;
+        if (!introDone) {
+            introT += 1 / 60;
+            introStroke(introT);
+            if (introT > 1.6) introDone = true;
+        } else if (idle && px === null) {
+            autoStroke(16);
+        }
+
+        for (const [key, cell] of ink) {
+            cell.life -= FADE;
+            cell.heat = Math.max(0, cell.heat - FADE * 0.6);
+            if (cell.life <= 0) {
+                ink.delete(key);
+                continue;
+            }
+
+            const t = Math.min(1, Math.max(0, cell.x * STEP / W));
+            let r = lerp(C_PRIMARY[0], C_SECONDARY[0], t);
+            let g = lerp(C_PRIMARY[1], C_SECONDARY[1], t);
+            let b = lerp(C_PRIMARY[2], C_SECONDARY[2], t);
+
+            // свежая краска ярче
+            const boost = 1 + cell.heat * 0.4;
+            r = Math.min(255, r * boost + 255 * cell.heat * 0.12);
+            g = Math.min(255, g * boost + 255 * cell.heat * 0.12);
+            b = Math.min(255, b * boost + 255 * cell.heat * 0.12);
+
+            const alpha = Math.pow(cell.life, 1.4) * 0.92;
+            const size = CELL * (0.75 + cell.life * 0.25);
+
+            ctx.fillStyle = `rgba(${r | 0}, ${g | 0}, ${b | 0}, ${alpha})`;
+            const x0 = cell.x * STEP - size / 2;
+            const y0 = cell.y * STEP - size / 2;
+            ctx.beginPath();
+            ctx.roundRect(x0, y0, size, size, RADIUS + 1);
+            ctx.fill();
+        }
+
+        requestAnimationFrame(draw);
+    }
+
+    draw();
+})();
