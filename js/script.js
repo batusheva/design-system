@@ -240,9 +240,9 @@ document.querySelectorAll('.orb').forEach(orb => {
     orb.addEventListener('pointermove', event => {
         if (!stretching) return;
 
-        const container = orb.parentElement;
-        const maxW = container.clientWidth;
-        const maxH = container.clientHeight;
+        // Растяжение не ограничено рамками блока: до 480px
+        const maxW = 480;
+        const maxH = 480;
 
         // Тянем от центра, поэтому смещение умножаем на 2
         const newW = Math.min(maxW, Math.max(60, startW + (event.clientX - startX) * 2));
