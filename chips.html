@@ -16,9 +16,9 @@
   <!-- Sidebar -->
   <aside class="sidebar">
     <div class="brand">
-      <div>
+      <a href="index.html" title="Home">
         <img class="brand-mark" src="img/logo.svg" alt="BN">
-      </div>
+      </a>
     </div>
 
     <nav>
@@ -109,25 +109,6 @@
 
       <div class="controls">
         <div class="control">
-          <label for="chipType">Type</label>
-          <select id="chipType">
-            <option value="off">Type off</option>
-            <option value="on">Type on</option>
-          </select>
-        </div>
-        <div class="check-row">
-            <label for="chipClose">Show close</label>
-            <input class="switch" id="chipClose" type="checkbox">
-        </div>
-        <div class="control">
-          <label for="chipSize">Size</label>
-          <select id="chipSize">
-            <option value="l">Large</option>
-            <option value="m">Medium</option>
-            <option value="s">Small</option>
-          </select>
-        </div>
-        <div class="control">
           <label for="chipState">State</label>
           <select id="chipState">
             <option value="default">Default</option>
@@ -135,6 +116,22 @@
             <option value="focus">Focus</option>
             <option value="disabled">Disabled</option>
           </select>
+        </div>
+        <div class="check-row">
+            <label for="chipSelected">Selected</label>
+            <input class="switch" id="chipSelected" type="checkbox">
+        </div>
+        <div class="control">
+          <label for="chipSize">Size</label>
+          <select id="chipSize">
+            <option value="l">Large</option>
+            <option value="m" selected>Medium</option>
+            <option value="s">Small</option>
+          </select>
+        </div>
+        <div class="check-row">
+            <label for="chipClose">Show close</label>
+            <input class="switch" id="chipClose" type="checkbox">
         </div>
       </div>
     </div>

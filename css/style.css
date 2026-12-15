@@ -276,7 +276,7 @@ select {
 .app {
   min-height: 100vh;
   display: grid;
-  grid-template-columns: 252px minmax(0, 1fr);
+  grid-template-columns: clamp(240px, 21vw, 330px) minmax(0, 1fr);
 }
 .sidebar {
   background: var(--primary-20);
@@ -3791,8 +3791,37 @@ select {
 
 /* Иконка внутри поля */
 .field-star {
-  width: 21px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
+}
+
+/* Text area по макету: 546x156, текст Body L, иконки 24px */
+.ta-demo {
+  max-width: 546px;
+}
+
+.ta-input {
+  font-size: var(--body-l-size);
+  min-height: 112px;
+}
+
+.ta-toolbar {
+  height: 44px;
+  gap: 14px;
+}
+
+.ta-tools-right {
+  gap: 14px;
+}
+
+.ta-toolbar svg {
+  width: 24px;
+  height: 24px;
+}
+
+.brand a {
+  display: block;
+  text-decoration: none;
 }
 
 

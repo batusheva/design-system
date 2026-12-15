@@ -535,7 +535,7 @@ function createChip({ type, close, size, state }) {
 const chipPreview = document.getElementById('chipPreview');
 
 if (chipPreview) {
-    const chipType = document.getElementById('chipType');
+    const chipSelected = document.getElementById('chipSelected');
     const chipClose = document.getElementById('chipClose');
     const chipSize = document.getElementById('chipSize');
     const chipState = document.getElementById('chipState');
@@ -543,14 +543,14 @@ if (chipPreview) {
     function updateChipPreview() {
         chipPreview.innerHTML = '';
         chipPreview.append(createChip({
-            type: chipType.value,
+            type: chipSelected.checked ? 'on' : 'off',
             close: chipClose.checked ? 'with' : 'without',
             size: chipSize.value,
             state: chipState.value
         }));
     }
 
-    [chipType, chipSize, chipState, chipClose].forEach(c =>
+    [chipSelected, chipSize, chipState, chipClose].forEach(c =>
     c.addEventListener('change', updateChipPreview)
     );
     updateChipPreview();
