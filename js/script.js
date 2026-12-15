@@ -1296,13 +1296,57 @@ if (numberPreview) {
 })();
 
 
-// Клик по правому краю сайдбара скрывает шторку
-document.querySelectorAll('.sidebar').forEach(sidebar => {
-    sidebar.addEventListener('click', event => {
-        const rect = sidebar.getBoundingClientRect();
-        if (rect.right - event.clientX <= 42 && !event.target.closest('a, button, input, select')) {
-            document.querySelector('.app')?.classList.add('collapsed');
-            localStorage.setItem('sidebar-collapsed', '1');
+
+
+// ==========================================
+// ШТОРКА v3: иконка следует за курсором у края
+// ==========================================
+
+(function () {
+    const app = document.querySelector('.app');
+    const sidebar = document.querySelector('.sidebar');
+    const curtain = document.querySelector('#curtainBtn');
+    const peek = document.querySelector('#peekBtn');
+    if (!app || !sidebar || !curtain || !peek) return;
+
+    const clampY = y => Math.max(56, Math.min(window.innerHeight - 88, y));
+
+    window.addEventListener('pointermove', event => {
+        if (app.classList.contains('collapsed')) {
+            // Скрыто: стрелка появляется у левого края страницы в точке курсора
+            if (event.clientX <= 18) {
+                peek.style.display = 'grid';
+                peek.style.top = clampY(event.clientY - 31) + 'px';
+            } else if (!peek.matches(':hover')) {
+                peek.style.display = 'none';
+            }
+            curtain.style.opacity = '';
+        } else {
+            peek.style.display = 'none';
+            // Открыто: иконка скрытия появляется у правого края меню в точке курсора
+            const rect = sidebar.getBoundingClientRect();
+            const nearEdge = rect.width > 0 &&
+                event.clientX >= rect.right - 42 &&
+                event.clientX <= rect.right + 6;
+            if (nearEdge) {
+                curtain.style.opacity = '1';
+                curtain.style.top = clampY(event.clientY - 20) + 'px';
+            } else if (!curtain.matches(':hover')) {
+                curtain.style.opacity = '';
+            }
         }
     });
-});
+
+    // Наведение на стрелку у края открывает меню (клик не обязателен)
+    peek.addEventListener('pointerenter', () => {
+        app.classList.remove('collapsed');
+        localStorage.setItem('sidebar-collapsed', '');
+        peek.style.display = 'none';
+    });
+
+    peek.addEventListener('click', () => {
+        app.classList.remove('collapsed');
+        localStorage.setItem('sidebar-collapsed', '');
+        peek.style.display = 'none';
+    });
+})();
