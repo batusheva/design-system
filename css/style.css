@@ -3201,6 +3201,9 @@ select {
   min-height: 16px;
   flex: 0 0 16px;
   box-sizing: border-box;
+  margin-top: 0;
+  padding: 0;
+  line-height: 0;
 }
 
 .checkbox-icon,
@@ -4445,4 +4448,12 @@ select {
   width: 12px;
   height: 12px;
   display: block;
+}
+
+.radio-icon {
+  width: 10px;
+  height: 10px;
+  display: none;
+  flex-shrink: 0;
+  color: var(--primary-90);
 }
