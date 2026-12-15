@@ -219,7 +219,7 @@ if (sidebarSearch) {
 // вверх/вниз — высоту
 // ==========================================
 
-document.querySelectorAll('.orb:not(.orb-pink)').forEach(orb => {
+document.querySelectorAll('.orb').forEach(orb => {
     let stretching = false;
     let startX = 0;
     let startY = 0;
