@@ -4543,7 +4543,7 @@ select {
 }
 
 .peek:hover {
-  width: 26px;
+  width: 24px;
   color: var(--primary-90);
 }
 
@@ -4586,20 +4586,21 @@ html, body {
 /* Стрелка открытия: постоянная, только шеврон, с hover-эффектом */
 .peek {
   display: none;
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
   border: none;
   background: transparent;
   box-shadow: none;
-  color: var(--neutral-40);
-  top: 46vh;
+  color: var(--neutral-35);
+  top: 50vh;
+  margin-top: -12px;
   left: 6px;
-  transition: color .2s ease, transform .2s ease;
+  transition: color .2s ease;
 }
 
 .peek svg {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   transition: transform .2s ease;
 }
 

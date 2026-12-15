@@ -1313,9 +1313,9 @@ if (numberPreview) {
 
     window.addEventListener('pointermove', event => {
         if (app.classList.contains('collapsed')) {
-            // Скрыто: стрелка постоянно видна, позиция плавно следует за курсором у края
-            if (event.clientX <= 120) {
-                peek.style.top = clampY(event.clientY - 14) + 'px';
+            // Скрыто: подход к самому краю (до 8px) открывает меню
+            if (event.clientX <= 8) {
+                openSidebar();
             }
             curtain.style.opacity = '';
         } else {
@@ -1333,8 +1333,17 @@ if (numberPreview) {
         }
     });
 
-    peek.addEventListener('click', () => {
+    function openSidebar() {
         app.classList.remove('collapsed');
         localStorage.setItem('sidebar-collapsed', '');
+    }
+
+    peek.addEventListener('pointerenter', openSidebar);
+    peek.addEventListener('click', openSidebar);
+
+    document.addEventListener('click', event => {
+        if (app.classList.contains('collapsed') && event.clientX <= 28) {
+            openSidebar();
+        }
     });
 })();
