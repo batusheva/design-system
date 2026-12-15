@@ -4461,7 +4461,8 @@ select {
 /* Футер: 4 равные колонки, активная страница жирная */
 .footer-nav {
   display: grid;
-  grid-template-columns: repeat(4, auto);
+  grid-template-rows: repeat(3, auto);
+  grid-auto-flow: column;
   gap: 14px 64px;
   justify-content: center;
   align-items: start;
@@ -4481,5 +4482,108 @@ select {
     grid-template-columns: repeat(2, auto);
     gap: 12px 40px;
     justify-content: start;
+  }
+}
+
+/* ==========================================
+   ШТОРКА v2: кнопка у логотипа + выглядывающая полоса
+   ========================================== */
+
+.curtain-btn {
+  position: absolute;
+  top: 42px;
+  right: 14px;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--neutral-40);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transition: opacity .25s ease, color .2s ease, background .2s ease, border-color .2s ease;
+}
+
+.curtain-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.sidebar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 34px;
+  height: 110px;
+}
+
+.sidebar:hover .curtain-btn,
+.curtain-btn:focus-visible {
+  opacity: 1;
+}
+
+.curtain-btn:hover {
+  color: var(--primary-90);
+  background: var(--primary-20);
+  border-color: var(--primary-40);
+}
+
+/* Выглядывающая полоса (меню скрыто) */
+.peek {
+  position: fixed;
+  left: 0;
+  top: 62vh;
+  z-index: 64;
+  width: 18px;
+  height: 62px;
+  border-radius: 0 12px 12px 0;
+  border: 1px solid var(--neutral-30);
+  border-left: none;
+  background: var(--neutral-0);
+  color: var(--neutral-90);
+  cursor: pointer;
+  display: none;
+  place-items: center;
+  box-shadow: 2px 4px 14px rgba(37, 40, 62, .12);
+  transition: width .2s ease, color .2s ease;
+}
+
+.peek svg {
+  width: 14px;
+  height: 14px;
+}
+
+.peek:hover {
+  width: 26px;
+  color: var(--primary-90);
+}
+
+.app.collapsed .peek {
+  display: grid;
+}
+
+/* Оверлей для мобильного меню */
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 68;
+  background: rgba(37, 40, 62, .35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease;
+}
+
+.sidebar-overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (max-width: 900px) {
+  .curtain-btn,
+  .peek {
+    display: none;
   }
 }

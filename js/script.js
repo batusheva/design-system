@@ -1251,3 +1251,63 @@ document.querySelectorAll('.sidebar .nav-link, .sidebar .nav-heading-link').forE
         if (href === current) link.classList.add('active');
     });
 })();
+
+
+// ==========================================
+// ШТОРКА v2: сворачивание, полоса-подсказка, клик вне меню
+// ==========================================
+
+(function () {
+    const app = document.querySelector('.app');
+    const sidebar = document.querySelector('.sidebar');
+    if (!app || !sidebar) return;
+
+    const setCollapsed = collapsed => {
+        app.classList.toggle('collapsed', collapsed);
+        localStorage.setItem('sidebar-collapsed', collapsed ? '1' : '');
+    };
+
+    if (localStorage.getItem('sidebar-collapsed') === '1') {
+        app.classList.add('collapsed');
+    }
+
+    document.querySelectorAll('#curtainBtn').forEach(btn =>
+        btn.addEventListener('click', () => setCollapsed(true))
+    );
+
+    document.querySelectorAll('#peekBtn').forEach(btn =>
+        btn.addEventListener('click', () => setCollapsed(false))
+    );
+
+    // Закрытие щелчком по свободной области
+    document.addEventListener('click', event => {
+        if (app.classList.contains('collapsed')) return;
+        if (sidebar.contains(event.target)) return;
+        if (event.target.closest('.burger, .peek, #curtainBtn')) return;
+        setCollapsed(true);
+    });
+
+    // Мобильное меню: бургер + оверлей
+    const overlay = document.createElement('div');
+    overlay.className = 'sidebar-overlay';
+    document.body.appendChild(overlay);
+
+    document.querySelectorAll('#burgerBtn').forEach(btn =>
+        btn.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show', sidebar.classList.contains('open'));
+        })
+    );
+
+    overlay.addEventListener('click', () => {
+        sidebar.classList.remove('open');
+        overlay.classList.remove('show');
+    });
+
+    sidebar.querySelectorAll('.nav-link, .nav-heading-link').forEach(link =>
+        link.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+            overlay.classList.remove('show');
+        })
+    );
+})();
