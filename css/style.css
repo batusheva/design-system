@@ -4153,10 +4153,6 @@ select {
     height: 24px;
   }
 
-  .sidebar .burger {
-    display: none;
-  }
-
   .content {
     padding-top: 8px;
   }
