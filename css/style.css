@@ -153,7 +153,7 @@ body {
 }
 
 .main {
-  animation: page-fade .6s cubic-bezier(.22, .61, .36, 1) both;
+  animation: page-fade .6s cubic-bezier(.22, .61, .36, 1) backwards;
 }
 
 body.page-leave .main {
