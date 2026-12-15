@@ -1319,9 +1319,7 @@ if (numberPreview) {
                 openSidebar();
             }
             curtain.style.opacity = '';
-        } else {
-            // Открыто: иконка скрытия появляется у правого края меню в точке курсора
-        }?
+        }
     });
 
     function openSidebar() {
