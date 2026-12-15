@@ -430,8 +430,7 @@ select {
 }
 
 .chip:hover {
-  color: var(--primary-90);
-  border-color: var(--primary-60);
+  /* hover меняет только заливку, текст остается прежним */
 }
 
 .chip.active {
@@ -4646,4 +4645,25 @@ html, body {
 
 .curtain-btn:hover svg {
   transform: translateX(-3px);
+}
+
+/* Отступ перед блоком Primary и фон как у других панелей */
+.liquid-canvas-wrap {
+  background: var(--primary-20);
+  margin-bottom: 34px;
+}
+
+/* Текстовые блоки: мера строки 5-7 слов */
+.section-head p {
+  max-width: 280px;
+}
+
+/* Главная: выравнивание hero по сетке контента */
+.home-hero > div:first-child {
+  padding-left: 12px;
+}
+
+.home-art {
+  justify-self: end;
+  margin-right: 12px;
 }
