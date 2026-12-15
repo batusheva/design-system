@@ -4653,11 +4653,6 @@ html, body {
   margin-bottom: 34px;
 }
 
-/* Текстовые блоки: мера строки 5-7 слов */
-.section-head p {
-  max-width: 280px;
-}
-
 /* Главная: выравнивание hero по сетке контента */
 .home-hero > div:first-child {
   padding-left: 12px;
