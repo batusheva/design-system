@@ -1034,15 +1034,31 @@ if (numberPreview) {
     if (!canvas) return;
 
     const ctx = canvas.getContext('2d');
-    const CELL = 14;
-    const GAP = 2;
-    const RADIUS = 2;
+    const CELL = 18;
+    const GAP = 3;
+    const RADIUS = 3;
     const STEP = CELL + GAP;
     const TRAIL = 1.6;          // секунды жизни краски
     const FADE = 1 / (TRAIL * 60);
 
-    const C_PRIMARY = [112, 102, 220];   // primary-90 #7066DC
-    const C_SECONDARY = [208, 119, 240]; // secondary-90 #D077F0
+    // Градиент из четырех опорных цветов палитры
+    const STOPS = [
+        [94, 86, 186],
+        [112, 102, 220],
+        [182, 106, 210],
+        [208, 119, 240]
+    ];
+
+    function paletteColor(t) {
+        const seg = Math.min(STOPS.length - 2, Math.floor(t * (STOPS.length - 1)));
+        const local = t * (STOPS.length - 1) - seg;
+        const a = STOPS[seg], b = STOPS[seg + 1];
+        return [
+            a[0] + (b[0] - a[0]) * local,
+            a[1] + (b[1] - a[1]) * local,
+            a[2] + (b[2] - a[2]) * local
+        ];
+    }
 
     let W = 0, H = 0, dpr = 1;
     const ink = new Map(); // "x:y" -> { life, heat }
@@ -1152,9 +1168,10 @@ if (numberPreview) {
             }
 
             const t = Math.min(1, Math.max(0, cell.x * STEP / W));
-            let r = lerp(C_PRIMARY[0], C_SECONDARY[0], t);
-            let g = lerp(C_PRIMARY[1], C_SECONDARY[1], t);
-            let b = lerp(C_PRIMARY[2], C_SECONDARY[2], t);
+            const base = paletteColor(t);
+            let r = base[0];
+            let g = base[1];
+            let b = base[2];
 
             // свежая краска ярче
             const boost = 1 + cell.heat * 0.4;
@@ -1162,7 +1179,7 @@ if (numberPreview) {
             g = Math.min(255, g * boost + 255 * cell.heat * 0.12);
             b = Math.min(255, b * boost + 255 * cell.heat * 0.12);
 
-            const alpha = Math.pow(cell.life, 1.4) * 0.92;
+            const alpha = Math.pow(cell.life, 1.25);
             const size = CELL * (0.75 + cell.life * 0.25);
 
             ctx.fillStyle = `rgba(${r | 0}, ${g | 0}, ${b | 0}, ${alpha})`;
@@ -1178,3 +1195,20 @@ if (numberPreview) {
 
     draw();
 })();
+
+
+// ==========================================
+// BURGER MENU
+// ==========================================
+
+document.querySelectorAll('#burgerBtn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelector('.sidebar')?.classList.toggle('open');
+    });
+});
+
+document.querySelectorAll('.sidebar .nav-link, .sidebar .nav-heading-link').forEach(link => {
+    link.addEventListener('click', () => {
+        document.querySelector('.sidebar')?.classList.remove('open');
+    });
+});
