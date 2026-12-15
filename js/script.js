@@ -1200,23 +1200,6 @@ if (numberPreview) {
 
 
 // ==========================================
-// BURGER MENU
-// ==========================================
-
-document.querySelectorAll('#burgerBtn').forEach(btn => {
-    btn.addEventListener('click', () => {
-        document.querySelector('.sidebar')?.classList.toggle('open');
-    });
-});
-
-document.querySelectorAll('.sidebar .nav-link, .sidebar .nav-heading-link').forEach(link => {
-    link.addEventListener('click', () => {
-        document.querySelector('.sidebar')?.classList.remove('open');
-    });
-});
-
-
-// ==========================================
 // SIDEBAR «ШТОРКА»
 // ==========================================
 
