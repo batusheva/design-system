@@ -4616,3 +4616,34 @@ html, body {
 .app.collapsed .peek {
   display: grid;
 }
+
+/* Кнопка скрытия: всегда видна, просто стрелка без обводки */
+.curtain-btn {
+  top: 50vh;
+  margin-top: -12px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--neutral-35);
+  opacity: 1;
+  transition: color .2s ease;
+}
+
+.curtain-btn svg {
+  width: 16px;
+  height: 16px;
+  transition: transform .2s ease;
+}
+
+.curtain-btn:hover {
+  color: var(--primary-90);
+  background: transparent;
+  border-color: transparent;
+}
+
+.curtain-btn:hover svg {
+  transform: translateX(-3px);
+}

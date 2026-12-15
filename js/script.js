@@ -1320,17 +1320,7 @@ if (numberPreview) {
             curtain.style.opacity = '';
         } else {
             // Открыто: иконка скрытия появляется у правого края меню в точке курсора
-            const rect = sidebar.getBoundingClientRect();
-            const nearEdge = rect.width > 0 &&
-                event.clientX >= rect.right - 42 &&
-                event.clientX <= rect.right + 6;
-            if (nearEdge) {
-                curtain.style.opacity = '1';
-                curtain.style.top = clampY(event.clientY - 20) + 'px';
-            } else if (!curtain.matches(':hover')) {
-                curtain.style.opacity = '';
-            }
-        }
+        }?
     });
 
     function openSidebar() {
@@ -1347,3 +1337,17 @@ if (numberPreview) {
         }
     });
 })();
+
+
+// Клик по правой полосе бокового меню закрывает его
+document.addEventListener('click', event => {
+    const app = document.querySelector('.app');
+    const sidebar = document.querySelector('.sidebar');
+    if (!app || !sidebar || app.classList.contains('collapsed')) return;
+    if (event.target.closest('a, button, input, select, label')) return;
+    const rect = sidebar.getBoundingClientRect();
+    if (rect.width > 0 && rect.right - event.clientX <= 44) {
+        app.classList.add('collapsed');
+        localStorage.setItem('sidebar-collapsed', '1');
+    }
+});
