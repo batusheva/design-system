@@ -4582,3 +4582,36 @@ html, body {
 }
 
 /* Клик по краю (псевдоэлемент) тоже прячет шторку */
+
+/* Стрелка открытия: постоянная, только шеврон, с hover-эффектом */
+.peek {
+  display: none;
+  width: 26px;
+  height: 26px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--neutral-40);
+  top: 46vh;
+  left: 6px;
+  transition: color .2s ease, transform .2s ease;
+}
+
+.peek svg {
+  width: 18px;
+  height: 18px;
+  transition: transform .2s ease;
+}
+
+.peek:hover {
+  width: 26px;
+  color: var(--primary-90);
+}
+
+.peek:hover svg {
+  transform: translateX(3px);
+}
+
+.app.collapsed .peek {
+  display: grid;
+}
