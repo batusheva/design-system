@@ -1294,3 +1294,15 @@ if (numberPreview) {
         })
     );
 })();
+
+
+// Клик по правому краю сайдбара скрывает шторку
+document.querySelectorAll('.sidebar').forEach(sidebar => {
+    sidebar.addEventListener('click', event => {
+        const rect = sidebar.getBoundingClientRect();
+        if (rect.right - event.clientX <= 42 && !event.target.closest('a, button, input, select')) {
+            document.querySelector('.app')?.classList.add('collapsed');
+            localStorage.setItem('sidebar-collapsed', '1');
+        }
+    });
+});

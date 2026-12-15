@@ -4491,10 +4491,10 @@ select {
 
 .curtain-btn {
   position: absolute;
-  top: 42px;
-  right: 14px;
-  width: 28px;
-  height: 28px;
+  top: 36px;
+  right: 8px;
+  width: 38px;
+  height: 40px;
   border-radius: 9px;
   border: 1px solid transparent;
   background: transparent;
@@ -4516,8 +4516,9 @@ select {
   position: absolute;
   top: 0;
   right: 0;
-  width: 34px;
-  height: 110px;
+  width: 40px;
+  height: 100%;
+  cursor: pointer;
 }
 
 .sidebar:hover .curtain-btn,
@@ -4587,3 +4588,16 @@ select {
     display: none;
   }
 }
+
+/* Peek строго внутри экрана */
+.peek {
+  left: 0;
+  transform: none;
+  box-sizing: border-box;
+}
+
+html, body {
+  overflow-x: clip;
+}
+
+/* Клик по краю (псевдоэлемент) тоже прячет шторку */
