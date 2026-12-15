@@ -1214,3 +1214,27 @@ document.querySelectorAll('.sidebar .nav-link, .sidebar .nav-heading-link').forE
         document.querySelector('.sidebar')?.classList.remove('open');
     });
 });
+
+
+// ==========================================
+// SIDEBAR «ШТОРКА»
+// ==========================================
+
+(function () {
+    const app = document.querySelector('.app');
+    if (!app) return;
+
+    if (localStorage.getItem('sidebar-collapsed') === '1') {
+        app.classList.add('collapsed');
+    }
+
+    document.querySelectorAll('#sideToggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+            app.classList.toggle('collapsed');
+            localStorage.setItem(
+                'sidebar-collapsed',
+                app.classList.contains('collapsed') ? '1' : ''
+            );
+        });
+    });
+})();

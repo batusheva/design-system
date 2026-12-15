@@ -276,7 +276,7 @@ select {
 .app {
   min-height: 100vh;
   display: grid;
-  grid-template-columns: clamp(240px, 21vw, 330px) minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr);
 }
 .sidebar {
   background: var(--primary-20);
@@ -4225,5 +4225,160 @@ select {
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
     gap: 28px;
     justify-content: start;
+  }
+}
+
+/* Визуальные мини-демо в карточках home */
+.home-vis {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  pointer-events: none;
+}
+
+.chip-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 30px;
+  background: var(--primary-90);
+  color: var(--neutral-0);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.chip-mini-alt {
+  background: var(--primary-40);
+  color: var(--primary-90);
+}
+
+.badge-mini {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 30px;
+  background: var(--red-90);
+  color: var(--neutral-0);
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-grid;
+  place-items: center;
+}
+
+.badge-mini-alt {
+  background: var(--neutral-30);
+  color: var(--neutral-90);
+}
+
+.input-mini {
+  width: 150px;
+  height: 34px;
+  border: 2px solid var(--neutral-30);
+  border-radius: 30px;
+  background: var(--neutral-0);
+  display: inline-flex;
+  align-items: center;
+  padding: 0 14px;
+  font-size: 12px;
+  color: var(--neutral-90);
+  box-sizing: border-box;
+}
+
+.select-mini {
+  border-color: var(--primary-70);
+}
+
+.textarea-mini {
+  width: 160px;
+  height: 58px;
+  border: 2px solid var(--neutral-30);
+  border-radius: 12px;
+  background: var(--neutral-0);
+  display: inline-block;
+}
+
+.number-mini {
+  display: inline-flex;
+  align-items: center;
+  border: 2px solid var(--neutral-30);
+  border-radius: 30px;
+  background: var(--neutral-0);
+  overflow: hidden;
+}
+
+.number-mini i,
+.number-mini b {
+  font-style: normal;
+  min-width: 30px;
+  height: 32px;
+  display: inline-grid;
+  place-items: center;
+  font-size: 13px;
+}
+
+.number-mini b {
+  border-left: 2px solid var(--neutral-25);
+  border-right: 2px solid var(--neutral-25);
+}
+
+/* ==========================================
+   SIDEBAR «ШТОРКА» — сворачивание по ручке
+   ========================================== */
+
+.sidebar {
+  width: clamp(240px, 21vw, 330px);
+  overflow: hidden;
+  transition: width .38s cubic-bezier(.4, 0, .2, 1), padding .38s cubic-bezier(.4, 0, .2, 1);
+}
+
+.app.collapsed .sidebar {
+  width: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.side-toggle {
+  position: sticky;
+  top: 46vh;
+  z-index: 65;
+  width: 26px;
+  height: 52px;
+  margin-left: -14px;
+  margin-right: -12px;
+  border-radius: 14px;
+  border: 1px solid var(--neutral-30);
+  background: var(--neutral-0);
+  color: var(--neutral-90);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 14px rgba(37, 40, 62, .1);
+  transition: color .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.side-toggle:hover {
+  color: var(--primary-90);
+  border-color: var(--primary-50);
+}
+
+.side-toggle svg {
+  width: 14px;
+  height: 14px;
+  transition: transform .38s cubic-bezier(.4, 0, .2, 1);
+}
+
+.app.collapsed .side-toggle svg {
+  transform: rotate(180deg);
+}
+
+@media (max-width: 900px) {
+  .side-toggle {
+    display: none;
+  }
+
+  .sidebar {
+    width: min(300px, 84vw);
   }
 }
