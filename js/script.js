@@ -1186,16 +1186,9 @@ if (numberPreview) {
             ctx.fillStyle = `rgba(${r | 0}, ${g | 0}, ${b | 0}, ${alpha})`;
             const x0 = cell.x * STEP - size / 2;
             const y0 = cell.y * STEP - size / 2;
-            // мягкая акварельная кромка
-            const grad = ctx.createRadialGradient(
-                cell.x * STEP, cell.y * STEP, size * 0.1,
-                cell.x * STEP, cell.y * STEP, size * 0.72
-            );
-            grad.addColorStop(0, ctx.fillStyle);
-            grad.addColorStop(1, "rgba(255,255,255,0)");
-            ctx.fillStyle = grad;
+            // четкие квадраты без размытия
             ctx.beginPath();
-            ctx.arc(cell.x * STEP, cell.y * STEP, size * 0.72, 0, Math.PI * 2);
+            ctx.roundRect(x0, y0, size, size, RADIUS);
             ctx.fill();
         }
 
