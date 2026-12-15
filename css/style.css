@@ -4457,3 +4457,29 @@ select {
   flex-shrink: 0;
   color: var(--primary-90);
 }
+
+/* Футер: 4 равные колонки, активная страница жирная */
+.footer-nav {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 14px 64px;
+  justify-content: center;
+  align-items: start;
+}
+
+.footer-nav a {
+  white-space: nowrap;
+}
+
+.footer-nav a.active {
+  font-weight: 700;
+  opacity: 1;
+}
+
+@media (max-width: 900px) {
+  .footer-nav {
+    grid-template-columns: repeat(2, auto);
+    gap: 12px 40px;
+    justify-content: start;
+  }
+}
