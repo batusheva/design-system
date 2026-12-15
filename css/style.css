@@ -3145,10 +3145,6 @@ select {
   color: var(--neutral-30);
 }
 
-.switch-control input:checked + .radio-circle::after {
-  transform: scale(1);
-}
-
 .switch-control:hover .radio-circle {
   border-color: var(--primary-70);
 }
@@ -3160,10 +3156,6 @@ select {
 
 .switch-control input:disabled + .radio-circle {
   border-color: var(--neutral-30);
-}
-
-.switch-control input:checked:disabled + .radio-circle::after {
-  background: var(--neutral-30);
 }
 
 /* Демонстрационные состояния */
@@ -4417,4 +4409,40 @@ select {
   inset: 3px;
   border-radius: 50%;
   background: var(--primary-90);
+}
+
+/* Home: чекбокс и радио по аналогии со страницей Switches */
+.home-check {
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid var(--primary-90);
+  border-radius: 1px;
+  display: inline-grid;
+  place-items: center;
+  color: var(--primary-90);
+}
+
+.home-check svg {
+  width: 13px;
+  height: 13px;
+  display: block;
+}
+
+.home-radio {
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid var(--primary-90);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-90);
+}
+
+.home-radio svg {
+  width: 12px;
+  height: 12px;
+  display: block;
 }
