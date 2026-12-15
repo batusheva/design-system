@@ -1264,6 +1264,7 @@ if (numberPreview) {
 
     // Закрытие щелчком по свободной области
     document.addEventListener('click', event => {
+        if (!sidebar.classList.contains('open')) return;
         if (app.classList.contains('collapsed')) return;
         if (sidebar.contains(event.target)) return;
         if (event.target.closest('.burger, .peek, #curtainBtn')) return;
