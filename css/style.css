@@ -280,7 +280,7 @@ select {
 }
 .sidebar {
   background: var(--primary-20);
-  padding: 34px 22px 24px;
+  padding: 2px 22px 24px;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -4461,7 +4461,7 @@ select {
 /* Футер: 4 равные колонки, активная страница жирная */
 .footer-nav {
   display: grid;
-  grid-template-rows: repeat(3, auto);
+  grid-template-rows: repeat(4, auto);
   grid-auto-flow: column;
   gap: 14px 64px;
   justify-content: center;
@@ -4786,9 +4786,6 @@ html, body {
   background: var(--neutral-20);
 }
 
-.mi.st-focus {
-  box-shadow: 0 0 0 2px var(--primary-90);
-}
 
 .mi.st-disabled {
   cursor: default;
@@ -4822,4 +4819,273 @@ html, body {
 
 .mi-textdivider .mi-text + .mi-text {
   color: var(--primary-90);
+}
+
+/* ==========================================
+   MENU ITEM — спецификация
+   ========================================== */
+
+.mi {
+  background: var(--neutral-10);
+  align-items: flex-start;
+}
+
+.mi-icon,
+.mi-text,
+.mi-caret {
+  color: var(--neutral-60);
+}
+
+.mi.is-selected .mi-icon,
+.mi.is-selected .mi-text,
+.mi.is-selected .mi-caret {
+  color: var(--primary-90);
+}
+
+.mi-hint {
+  color: var(--neutral-60);
+}
+
+.mi.st-hover {
+  background: var(--neutral-15);
+}
+
+.mi.st-focus {
+  box-shadow: 0 0 0 2px var(--secondary-90);
+}
+
+.mi.st-disabled {
+  background: var(--neutral-10);
+}
+
+.mi.st-disabled .mi-icon,
+.mi.st-disabled .mi-text,
+.mi.st-disabled .mi-caret {
+  color: var(--neutral-35);
+}
+
+.mi.st-disabled .mi-hint {
+  color: var(--neutral-35);
+}
+
+.mi.is-selected.st-disabled .mi-icon,
+.mi.is-selected.st-disabled .mi-text,
+.mi.is-selected.st-disabled .mi-caret {
+  color: var(--primary-60);
+}
+
+.mi-textdivider {
+  cursor: pointer;
+}
+
+.mi-textdivider .mi-text {
+  color: var(--neutral-60);
+}
+
+.mi-textdivider.st-hover .mi-text,
+.mi-textdivider:hover .mi-text {
+  color: var(--primary-90);
+}
+
+/* ==========================================
+   MENU ITEM — уточнения v2
+   ========================================== */
+
+/* Disabled: нейтральный 25 */
+.mi.st-disabled .mi-icon,
+.mi.st-disabled .mi-text,
+.mi.st-disabled .mi-caret,
+.mi.st-disabled .mi-hint {
+  color: var(--neutral-25);
+}
+
+/* Hover-заливка только у обычного пункта */
+.mi.st-hover {
+  background: transparent;
+}
+
+.mi:not(.mi-divider):not(.mi-textdivider).st-hover {
+  background: var(--neutral-15);
+}
+
+/* Divider: без фона, линия 1.5px */
+.mi-divider {
+  background: transparent;
+  padding: 10px 14px;
+  box-sizing: border-box;
+}
+
+.mi-divider hr {
+  border-top: 1.5px solid var(--neutral-50);
+}
+
+.mi-divider.st-hover {
+  background: transparent;
+}
+
+.mi-divider.st-hover hr {
+  border-color: var(--primary-80);
+}
+
+.mi-divider.st-disabled hr {
+  border-color: var(--neutral-25);
+}
+
+/* Text-Divider: без фона */
+.mi-textdivider {
+  background: transparent;
+}
+
+.mi-textdivider.st-hover {
+  background: transparent;
+}
+
+.mi-textdivider.st-hover .mi-text {
+  color: var(--primary-80);
+}
+
+.mi-textdivider.st-focus .mi-text {
+  color: var(--neutral-60);
+}
+
+.mi-textdivider.st-disabled .mi-text {
+  color: var(--neutral-25);
+}
+
+/* Подпись предпросмотра — внизу справа */
+.preview-caption {
+  align-self: flex-end;
+}
+
+.mi-divider.st-disabled,
+.mi-textdivider.st-disabled,
+.mi-divider.st-focus,
+.mi-textdivider.st-focus {
+  background: transparent;
+}
+
+.accent {
+  color: var(--primary-90);
+  font-weight: 700;
+}
+
+/* ==========================================
+   DRAG & DROP
+   ========================================== */
+
+.dd {
+  width: 460px;
+  max-width: 100%;
+  box-sizing: border-box;
+  background: var(--neutral-10);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font: inherit;
+  cursor: pointer;
+  transition: background .2s ease, box-shadow .2s ease;
+}
+
+.dd-s {
+  height: 52px;
+  border-radius: 30px;
+  flex-direction: row;
+}
+
+.dd-m {
+  height: 176px;
+  border-radius: 16px;
+  flex-direction: column;
+}
+
+.dd-prompt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--neutral-60);
+  font-size: 14px;
+}
+
+.dd-prompt svg {
+  width: 20px;
+  height: 20px;
+}
+
+.dd.st-hover {
+  background: var(--neutral-15);
+}
+
+.dd.st-active {
+  background: var(--primary-20);
+  box-shadow: inset 0 0 0 1.5px var(--primary-80);
+}
+
+.dd.st-focus {
+  box-shadow: 0 0 0 2px var(--secondary-90);
+}
+
+.dd.st-disabled {
+  cursor: default;
+}
+
+.dd.st-disabled .dd-prompt {
+  color: var(--neutral-35);
+}
+
+.dd-upload {
+  flex-direction: column;
+  align-items: stretch;
+  height: auto;
+  padding: 14px;
+  gap: 10px;
+  box-shadow: inset 0 0 0 1.5px var(--neutral-30);
+}
+
+.dd-upload .dd-prompt {
+  justify-content: center;
+}
+
+.dd-files {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dd-file {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-25);
+  border-radius: 10px;
+  padding: 9px 12px;
+  box-sizing: border-box;
+}
+
+.dd-file svg {
+  width: 18px;
+  height: 18px;
+  color: var(--primary-90);
+  flex: none;
+}
+
+.dd-file-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary-90);
+}
+
+.dd-file-status {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--green-90);
+}
+
+.dd-file-x {
+  width: 16px;
+  height: 16px;
+  color: var(--neutral-60);
+  cursor: pointer;
+  flex: none;
 }

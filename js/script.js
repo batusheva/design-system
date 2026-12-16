@@ -1365,7 +1365,13 @@ document.addEventListener('click', event => {
         const state = stateSelect?.value || 'default';
 
         mi.classList.remove(...STATES, 'mi-divider', 'mi-textdivider', 'is-selected');
-        if (state !== 'default') mi.classList.add(`st-${state}`);
+        if (type === 'textdivider') {
+            if (state === 'hover') mi.classList.add('st-hover');
+            if (state === 'focus') mi.classList.add('st-focus');
+            if (state === 'disabled') mi.classList.add('st-disabled');
+        } else if (state !== 'default') {
+            mi.classList.add(`st-${state}`);
+        }
         if (selectedToggle?.checked && type === 'default') mi.classList.add('is-selected');
 
         const hint = hintToggle?.checked
@@ -1378,7 +1384,6 @@ document.addEventListener('click', event => {
         } else if (type === 'textdivider') {
             mi.classList.add('mi-textdivider');
             mi.innerHTML =
-                '<span class="mi-body"><span class="mi-text">Text</span></span>' +
                 '<span class="mi-body"><span class="mi-text">Text</span></span>';
         } else {
             mi.innerHTML =
@@ -1387,7 +1392,7 @@ document.addEventListener('click', event => {
                 CARET_SVG;
         }
 
-        mi.disabled = state === 'disabled' || type !== 'default';
+        mi.disabled = type === 'divider' || (state === 'disabled' && type === 'default');
     }
 
     [typeSelect, stateSelect, selectedToggle, hintToggle].forEach(control => {
