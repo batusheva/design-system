@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<title>BN Design System — Menu Item</title>
+</head>
+
+<body>
+<div class="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <a href="index.html" title="Home">
+        <img class="brand-mark" src="img/logo.svg" alt="BN">
+      </a>
+    </div>
+<button class="curtain-btn" id="curtainBtn" aria-label="Скрыть меню"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14.5 5.5L8 12l6.5 6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <nav>
+      <div class="nav-group">
+        <a class="nav-heading nav-heading-link" href="index.html">Home</a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-heading">Styleguide</div>
+        <div class="nav-sub">
+          <a class="nav-link" href="colors.html">Colors</a>
+          <a class="nav-link" href="typography.html">Typography</a>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-heading">Components</div>
+        <div class="nav-sub">
+          <a class="nav-link" href="buttons.html">Buttons</a>
+          <a class="nav-link" href="icons.html">Icons</a>
+          <a class="nav-link" href="switches.html">Switches</a>
+          <a class="nav-link" href="chips.html">Chips</a>
+          <a class="nav-link" href="badges.html">Badges</a>
+          <a class="nav-link" href="input.html">Input</a>
+          <a class="nav-link" href="textarea.html">Text area</a>
+          <a class="nav-link" href="select.html">Select</a>
+          <a class="nav-link" href="number.html">Number</a>
+          <a class="nav-link active" href="menuitem.html">Menu Item</a>
+        </div>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+<button class="peek" id="peekBtn" aria-label="Показать меню"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 5.5L16 12l-6.5 6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button class="burger" id="burgerBtn" aria-label="Меню"><svg viewBox="0 496 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 506.75H4C3.80109 506.75 3.61032 506.671 3.46967 506.53C3.32902 506.39 3.25 506.199 3.25 506C3.25 505.801 3.32902 505.61 3.46967 505.47C3.61032 505.329 3.80109 505.25 4 505.25H20C20.1989 505.25 20.3897 505.329 20.5303 505.47C20.671 505.61 20.75 505.801 20.75 506C20.75 506.199 20.671 506.39 20.5303 506.53C20.3897 506.671 20.1989 506.75 20 506.75ZM20 502.75H4C3.80109 502.75 3.61032 502.671 3.46967 502.53C3.32902 502.39 3.25 502.199 3.25 502C3.25 501.801 3.32902 501.61 3.46967 501.47C3.61032 501.329 3.80109 501.25 4 501.25H20C20.1989 501.25 20.3897 501.329 20.5303 501.47C20.671 501.61 20.75 501.801 20.75 502C20.75 502.199 20.671 502.39 20.5303 502.53C20.3897 502.671 20.1989 502.75 20 502.75ZM20 510.75H4C3.80109 510.75 3.61032 510.671 3.46967 510.53C3.32902 510.39 3.25 510.199 3.25 510C3.25 509.801 3.32902 509.61 3.46967 509.47C3.61032 509.329 3.80109 509.25 4 509.25H20C20.1989 509.25 20.3897 509.329 20.5303 509.47C20.671 509.61 20.75 509.801 20.75 510C20.75 510.199 20.671 510.39 20.5303 510.53C20.3897 510.671 20.1989 510.75 20 510.75ZM20 514.75H4C3.80109 514.75 3.61032 514.671 3.46967 514.53C3.32902 514.39 3.25 514.199 3.25 514C3.25 513.801 3.32902 513.61 3.46967 513.47C3.61032 513.329 3.80109 513.25 4 513.25H20C20.1989 513.25 20.3897 513.329 20.5303 513.47C20.671 513.61 20.75 513.801 20.75 514C20.75 514.199 20.671 514.39 20.5303 514.53C20.3897 514.671 20.1989 514.75 20 514.75Z" fill="currentColor"/></svg></button>
+
+    <div class="content">
+
+      <header class="page-banner">
+        <h1>Menu Item</h1>
+      </header>
+
+      <div class="intro">
+        <h2>Пункт выпадающего меню</h2>
+        <p>
+          Menu Item — это отдельный элемент выпадающего или
+          контекстного меню. При нажатии на него выполняется
+          заданное действие или открывается соответствующий
+          раздел.
+        </p>
+      </div>
+
+      <!-- 01 / Component playground -->
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>Настрой свой Menu Item</h2>
+            <p>
+              Измени параметры, чтобы посмотреть,
+              как выглядит компонент.
+            </p>
+          </div>
+        </div>
+
+        <div class="playground">
+
+          <div class="preview">
+            <div class="preview-stage">
+              <div class="mi-wrap">
+                <button class="mi" id="miDemo" type="button">
+                  <svg class="mi-icon" viewBox="710 40.55 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M718.94 60.74C717.457 60.7458 716.027 60.1882 714.94 59.18C714.41 58.6904 713.988 58.0965 713.699 57.4356C713.41 56.7748 713.261 56.0613 713.261 55.34C713.261 54.6188 713.41 53.9053 713.699 53.2445C713.988 52.5836 714.41 51.9897 714.94 51.5L722.5 44.36C723.278 43.6503 724.292 43.2568 725.345 43.2568C726.398 43.2568 727.413 43.6503 728.19 44.36C728.595 44.7364 728.92 45.1909 729.146 45.6961C729.371 46.2014 729.491 46.747 729.5 47.3C729.503 47.778 729.406 48.2514 729.217 48.6903C729.028 49.1291 728.75 49.524 728.4 49.85L720.83 57C720.373 57.4239 719.773 57.6594 719.15 57.6594C718.527 57.6594 717.927 57.4239 717.47 57C717.243 56.7912 717.062 56.5376 716.939 56.2554C716.815 55.9731 716.751 55.6682 716.751 55.36C716.751 55.0518 716.815 54.747 716.939 54.4647C717.062 54.1824 717.243 53.9289 717.47 53.72L724.47 47.13C724.611 46.9896 724.801 46.9107 725 46.9107C725.199 46.9107 725.389 46.9896 725.53 47.13C725.671 47.2707 725.749 47.4613 725.749 47.66C725.749 47.8588 725.671 48.0494 725.53 48.19L718.53 54.78C718.452 54.8486 718.389 54.9331 718.345 55.028C718.302 55.1228 718.28 55.2258 718.28 55.33C718.28 55.4343 718.302 55.5373 718.345 55.6321C718.389 55.727 718.452 55.8115 718.53 55.88C718.711 56.035 718.942 56.1201 719.18 56.1201C719.418 56.1201 719.649 56.035 719.83 55.88L727.4 48.75C727.593 48.5613 727.745 48.3355 727.848 48.0864C727.951 47.8372 728.003 47.5697 728 47.3C727.992 46.9525 727.913 46.6102 727.769 46.2939C727.624 45.9777 727.417 45.694 727.16 45.46C726.666 45.0025 726.018 44.7483 725.345 44.7483C724.672 44.7483 724.024 45.0025 723.53 45.46L716 52.59C715.619 52.9395 715.314 53.3644 715.106 53.8378C714.898 54.3113 714.79 54.8228 714.79 55.34C714.79 55.8573 714.898 56.3688 715.106 56.8423C715.314 57.3157 715.619 57.7406 716 58.09C716.815 58.8492 717.887 59.2714 719 59.2714C720.114 59.2714 721.186 58.8492 722 58.09L729.49 51C729.559 50.9293 729.641 50.8731 729.732 50.8347C729.823 50.7963 729.921 50.7765 730.02 50.7765C730.119 50.7765 730.217 50.7963 730.308 50.8347C730.399 50.8731 730.481 50.9293 730.55 51C730.691 51.1407 730.769 51.3313 730.769 51.53C730.769 51.7288 730.691 51.9194 730.55 52.06L723 59.18C721.898 60.2034 720.444 60.7622 718.94 60.74Z" fill="currentColor"/></svg>
+                  <span class="mi-body">
+                    <span class="mi-text">Text</span>
+                    <span class="mi-hint" id="miHintText">Hint</span>
+                  </span>
+                  <svg class="mi-caret" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 15l6-6 6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <span class="preview-caption">Предпросмотр выбранного варианта</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls">
+
+            <div class="control">
+              <label for="miType">Type</label>
+              <select id="miType">
+                <option value="default">Default</option>
+                <option value="divider">Divider</option>
+                <option value="textdivider">Text-Divider</option>
+              </select>
+            </div>
+
+            <div class="control">
+              <label for="miState">State</label>
+              <select id="miState">
+                <option value="default">Default</option>
+                <option value="hover">Hover</option>
+                <option value="focus">Focus</option>
+                <option value="disabled">Disabled</option>
+              </select>
+            </div>
+
+            <div class="check-row">
+              <label for="miSelected">Selected</label>
+              <input class="switch" id="miSelected" type="checkbox">
+            </div>
+
+            <div class="check-row">
+              <label for="miHint">Hint</label>
+              <input class="switch" id="miHint" type="checkbox" checked>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 / Guidelines -->
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>Правила использования</h2>
+            <p>
+              Выбирай тип пункта под задачу и сохраняй
+              единообразие внутри одного меню.
+            </p>
+          </div>
+        </div>
+
+        <div class="info-grid">
+
+          <div class="info">
+            <strong>Selected</strong>
+            <p>
+              Выбранный пункт подсвечивается фиолетовым
+              текстом — так пользователь видит активный
+              раздел.
+            </p>
+          </div>
+
+          <div class="info">
+            <strong>Hint</strong>
+            <p>
+              Дополнительная подсказка под основным текстом
+              поясняет назначение пункта, если оно неочевидно.
+            </p>
+          </div>
+
+          <div class="info">
+            <strong>Divider и Text-Divider</strong>
+            <p>
+              Разделители группируют пункты меню по смыслу.
+              Text-Divider показывает название группы.
+            </p>
+          </div>
+
+          <div class="info">
+            <strong>Иконки и слоты</strong>
+            <p>
+              Иконки слева и справа можно менять
+              в настройках: Switchers, Button-Icons,
+              Badges и Slot.
+            </p>
+          </div>
+
+          <div class="info">
+            <strong>Состояния</strong>
+            <p>
+              Hover подсвечивает фон, Focus обводит пункт
+              фиолетовой рамкой, Disabled показывает
+              недоступность без потери читаемости.
+            </p>
+          </div>
+
+          <div class="info">
+            <strong>Consistency</strong>
+            <p>
+              Используй одинаковые отступы, размеры
+              и логику состояний для всех пунктов
+              одного меню.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+
+    <footer class="footer">
+      <div>
+        <img class="brand-mark" src="img/logo.svg" alt="BN">
+      </div>
+
+      <nav class="footer-nav">
+        <a href="index.html">Home</a>
+        <a href="colors.html">Colors</a>
+        <a href="typography.html">Typography</a>
+        <a href="buttons.html">Buttons</a>
+        <a href="icons.html">Icons</a>
+        <a href="switches.html">Switches</a>
+        <a href="chips.html">Chips</a>
+        <a href="badges.html">Badges</a>
+        <a href="input.html">Input</a>
+        <a href="textarea.html">Text area</a>
+        <a href="select.html">Select</a>
+        <a href="number.html">Number</a>
+        <a href="menuitem.html">Menu Item</a>
+      </nav>
+
+      <div class="footer-right">
+        <small>Olga Batusheva &amp; Inna Nagaeva<br>© 2026. All rights reserved</small>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<!-- JavaScript -->
+<script src="js/script.js"></script>
+
+</body>
+</html>

@@ -4657,3 +4657,169 @@ html, body {
   justify-self: end;
   margin-right: 48px;
 }
+
+.home-hero > div:first-child {
+  padding-left: 12px;
+}
+
+/* Блоб растягивается сам по себе: колонки не перестраиваются, текст и фон статичны */
+.home-hero {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+}
+
+.home-hero > div:first-child,
+.home-art {
+  min-width: 0;
+}
+
+.home-art .orb {
+  z-index: 2;
+}
+
+/* Фиолетовый блоб — вне потока: растёт от своего центра, ничего не сдвигает */
+.home-art {
+  display: block;
+}
+
+.home-art .orb:not(.orb-pink) {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 197px;
+  height: 197px;
+  margin: -98px 0 0 -98px;
+}
+
+.home-art .orb-ring {
+  left: 50%;
+  top: 50%;
+  margin: -95px 0 0 -190px;
+}
+
+.home-art::before {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.home-art .orb-hint {
+  left: 50%;
+}
+
+/* Сдвиг области блобов влево (визуальный, свойства не меняются) */
+.home-art {
+  transform: translateX(-112px);
+}
+
+/* Розовый блоб: у правого края фиолетового, перекрытие ~треть */
+.home-art .orb-pink {
+  right: auto;
+  top: calc(32% - 40px);
+  left: calc(50% + 70px);
+}
+
+/* ==========================================
+   MENU ITEM
+   ========================================== */
+
+.mi-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.mi {
+  width: 220px;
+  box-sizing: border-box;
+  border: none;
+  border-radius: 12px;
+  background: var(--neutral-0);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: background .2s ease;
+}
+
+.mi-icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: var(--neutral-90);
+}
+
+.mi-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.mi-text {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--neutral-90);
+}
+
+.mi.is-selected .mi-text {
+  color: var(--primary-90);
+}
+
+.mi-hint {
+  font-size: 11px;
+  color: var(--neutral-40);
+}
+
+.mi-caret {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--neutral-50);
+}
+
+.mi.st-hover {
+  background: var(--neutral-20);
+}
+
+.mi.st-focus {
+  box-shadow: 0 0 0 2px var(--primary-90);
+}
+
+.mi.st-disabled {
+  cursor: default;
+}
+
+.mi.st-disabled .mi-icon,
+.mi.st-disabled .mi-caret {
+  color: var(--neutral-35);
+}
+
+.mi.st-disabled .mi-text {
+  color: var(--neutral-50);
+}
+
+.mi.st-disabled .mi-hint {
+  color: var(--neutral-35);
+}
+
+.mi-divider {
+  height: auto;
+  padding: 10px 14px;
+  cursor: default;
+}
+
+.mi-divider hr {
+  width: 100%;
+  border: none;
+  border-top: 1px solid var(--neutral-30);
+  margin: 0;
+}
+
+.mi-textdivider .mi-text + .mi-text {
+  color: var(--primary-90);
+}

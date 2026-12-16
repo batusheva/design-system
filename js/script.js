@@ -219,7 +219,7 @@ if (sidebarSearch) {
 // вверх/вниз — высоту
 // ==========================================
 
-document.querySelectorAll('.orb').forEach(orb => {
+document.querySelectorAll('.orb:not(.orb-pink)').forEach(orb => {
     let stretching = false;
     let startX = 0;
     let startY = 0;
@@ -240,9 +240,9 @@ document.querySelectorAll('.orb').forEach(orb => {
     orb.addEventListener('pointermove', event => {
         if (!stretching) return;
 
-        // Растяжение в пределах своего блока, не заходя на текст
-        const maxW = container.clientWidth;
-        const maxH = container.clientHeight;
+        // Растяжение свободное: на сетку не влияет, текст не двигает
+        const maxW = 520;
+        const maxH = 520;
 
         // Тянем от центра, поэтому смещение умножаем на 2
         const newW = Math.min(maxW, Math.max(60, startW + (event.clientX - startX) * 2));
@@ -250,6 +250,8 @@ document.querySelectorAll('.orb').forEach(orb => {
 
         orb.style.width = newW + 'px';
         orb.style.height = newH + 'px';
+        orb.style.marginLeft = (-newW / 2) + 'px';
+        orb.style.marginTop = (-newH / 2) + 'px';
     });
 
     ['pointerup', 'pointercancel'].forEach(type => {
@@ -1337,3 +1339,60 @@ document.addEventListener('click', event => {
         localStorage.setItem('sidebar-collapsed', '1');
     }
 });
+
+
+// ==========================================
+// MENU ITEM PLAYGROUND
+// Работает только на странице menuitem.html
+// ==========================================
+
+(function () {
+    const mi = document.getElementById('miDemo');
+    if (!mi) return;
+
+    const typeSelect = document.getElementById('miType');
+    const stateSelect = document.getElementById('miState');
+    const selectedToggle = document.getElementById('miSelected');
+    const hintToggle = document.getElementById('miHint');
+
+    const ICON_SVG = mi.querySelector('.mi-icon').outerHTML;
+    const CARET_SVG = mi.querySelector('.mi-caret').outerHTML;
+
+    const STATES = ['st-hover', 'st-focus', 'st-disabled'];
+
+    function update() {
+        const type = typeSelect?.value || 'default';
+        const state = stateSelect?.value || 'default';
+
+        mi.classList.remove(...STATES, 'mi-divider', 'mi-textdivider', 'is-selected');
+        if (state !== 'default') mi.classList.add(`st-${state}`);
+        if (selectedToggle?.checked && type === 'default') mi.classList.add('is-selected');
+
+        const hint = hintToggle?.checked
+            ? '<span class="mi-hint">Hint</span>'
+            : '';
+
+        if (type === 'divider') {
+            mi.classList.add('mi-divider');
+            mi.innerHTML = '<hr>';
+        } else if (type === 'textdivider') {
+            mi.classList.add('mi-textdivider');
+            mi.innerHTML =
+                '<span class="mi-body"><span class="mi-text">Text</span></span>' +
+                '<span class="mi-body"><span class="mi-text">Text</span></span>';
+        } else {
+            mi.innerHTML =
+                ICON_SVG +
+                '<span class="mi-body"><span class="mi-text">Text</span>' + hint + '</span>' +
+                CARET_SVG;
+        }
+
+        mi.disabled = state === 'disabled' || type !== 'default';
+    }
+
+    [typeSelect, stateSelect, selectedToggle, hintToggle].forEach(control => {
+        control?.addEventListener('change', update);
+    });
+
+    update();
+})();
