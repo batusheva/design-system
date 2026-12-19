@@ -4477,7 +4477,8 @@ select {
   .footer-nav {
     grid-template-columns: repeat(2, auto);
     gap: 12px 40px;
-    justify-content: start;
+    justify-content: center;
+    width: 100%;
   }
 }
 
@@ -5187,3 +5188,64 @@ html, body {
 .file-demo    { width: 460px; max-width: 100%; }
 .select,
 .number-field { width: 360px; max-width: 100%; }
+
+/* ==========================================
+   HOME: мини-превью для новых карточек
+   Добавить в конец css/style.css
+   ========================================== */
+
+/* Menu Item */
+.menu-mini {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 180px;
+  padding: 6px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  background: var(--neutral-0);
+  box-shadow: 0 4px 16px rgba(37, 40, 62, .08);
+}
+.menu-mini-row {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--neutral-70);
+  transition: background .18s ease, color .18s ease;
+}
+.menu-mini-row.is-selected { color: var(--primary-90); background: var(--primary-30); }
+.home-card:hover .menu-mini-row:nth-child(2) { background: var(--neutral-20); }
+
+/* Drag & Drop */
+.dd-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 20px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  /* border: 1.5px dashed var(--neutral-20); */
+  background: var(--neutral-10);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--neutral-60);
+  transition: background .18s ease;
+}
+.dd-mini svg { width: 20px; height: 20px; flex-shrink: 0; }
+.dd-mini b { font-weight: 500; color: var(--primary-90); }
+.home-card:hover .dd-mini { background: var(--primary-40); }
+
+/* File */
+.home-vis .file-item {
+  max-width: 260px;
+  height: 40px;
+  pointer-events: none;
+}
+.home-vis .file-icon, .file-x svg, .file-x { width: 20px; height: 20px; }
+
+.home-card:hover .home-vis .file-item { background: var(--neutral-20); border-color: transparent; }
