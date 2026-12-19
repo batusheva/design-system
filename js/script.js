@@ -1589,3 +1589,147 @@ if (ddDemo) {
         if (!isDisabled()) addUploadedFiles(e.dataTransfer.files, ddFiles);
     });
 }
+
+/* =========================================
+   BUTTONS: живой сниппет кода + Copy
+========================================= */
+
+const buttonCode = document.getElementById('buttonCode');
+
+if (buttonCode && typeof demoButton !== 'undefined' && demoButton) {
+    const copyBtn = document.getElementById('buttonCodeCopy');
+
+    function renderButtonCode() {
+        // Классы без демонстрационных состояний (state-*): состояния возникают сами
+        const classes = [...demoButton.classList].filter(c => !c.startsWith('state-'));
+        const disabled = document.getElementById('stateSelect')?.value === 'disabled';
+        const counter = document.getElementById('counterToggle')?.checked ? ' (3)' : '';
+        const left = document.getElementById('leftIconToggle')?.checked;
+        const right = document.getElementById('rightIconToggle')?.checked;
+
+        const lines = [`<button class="${classes.join(' ')}"${disabled ? ' disabled' : ''}>`];
+        if (left)  lines.push('  <span class="btn-arrow-flip"><svg class="btn-arrow">…</svg></span>');
+        lines.push(`  <span>Button${counter}</span>`);
+        if (right) lines.push('  <svg class="btn-arrow">…</svg>');
+        lines.push('</button>');
+
+        buttonCode.textContent = lines.join('\n');
+    }
+
+    ['stateSelect', 'sizeSelect', 'styleSelect', 'counterToggle', 'leftIconToggle', 'rightIconToggle']
+        .forEach(id => document.getElementById(id)?.addEventListener('change', renderButtonCode));
+
+    renderButtonCode();
+
+    copyBtn?.addEventListener('click', async () => {
+        try {
+            await navigator.clipboard.writeText(buttonCode.textContent);
+            copyBtn.textContent = 'Copied';
+            copyBtn.classList.add('is-copied');
+            setTimeout(() => {
+                copyBtn.textContent = 'Copy';
+                copyBtn.classList.remove('is-copied');
+            }, 1500);
+        } catch (e) {}
+    });
+}
+
+/* =========================================
+   ICON BUTTON: живой код + спецификация
+   (значения спецификации считываются из реальных стилей)
+========================================= */
+
+(function () {
+    const ib = document.getElementById('demoIconButton');
+    if (!ib) return;
+
+    /* ---------- Код + Copy ---------- */
+    const codeEl = document.getElementById('ibCode');
+    const copyBtn = document.getElementById('ibCodeCopy');
+
+    function renderIbCode() {
+        if (!codeEl) return;
+        // Без демонстрационных состояний (is-*): состояния возникают сами
+        const classes = [...ib.classList].filter(c => !c.startsWith('is-'));
+        codeEl.textContent = [
+            `<button class="${classes.join(' ')}" aria-label="Описание действия"${ib.disabled ? ' disabled' : ''}>`,
+            '  <svg viewBox="0 0 24 24">…</svg>',
+            '</button>'
+        ].join('\n');
+    }
+
+    ['ibStateSelect', 'ibSizeSelect', 'ibVariantSelect']
+        .forEach(id => document.getElementById(id)?.addEventListener('change', renderIbCode));
+    renderIbCode();
+
+    copyBtn?.addEventListener('click', async () => {
+        try {
+            await navigator.clipboard.writeText(codeEl.textContent);
+            copyBtn.textContent = 'Copied';
+            copyBtn.classList.add('is-copied');
+            setTimeout(() => {
+                copyBtn.textContent = 'Copy';
+                copyBtn.classList.remove('is-copied');
+            }, 1500);
+        } catch (e) {}
+    });
+
+    /* ---------- Спецификация из computed styles ---------- */
+    const sizesBody = document.getElementById('ibSpecSizes');
+    const colorsBody = document.getElementById('ibSpecColors');
+    if (!sizesBody && !colorsBody) return;
+
+    const stage = document.createElement('div');
+    stage.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;';
+    document.body.append(stage);
+
+    const iconHTML = ib.innerHTML;
+
+    function make(classes, disabled) {
+        const b = document.createElement('button');
+        b.className = 'icon-btn ' + classes;
+        b.style.transition = 'none';
+        b.disabled = !!disabled;
+        b.innerHTML = iconHTML;
+        stage.append(b);
+        return b;
+    }
+
+    const num = v => Math.round(parseFloat(v) * 100) / 100;
+
+    function toHex(color) {
+        const m = color.match(/rgba?\(([^)]+)\)/);
+        if (!m) return color;
+        const [r, g, b, a = 1] = m[1].split(',').map(s => parseFloat(s));
+        if (a === 0) return 'transparent';
+        return '#' + [r, g, b].map(v => Math.round(v).toString(16).padStart(2, '0')).join('').toUpperCase();
+    }
+
+    if (sizesBody) {
+        const rows = [
+            ['ib-s', 'Small', 'Плотные интерфейсы, таблицы, карточки'],
+            ['ib-m', 'Medium', 'Основной размер в большинстве интерфейсов'], 
+            ['ib-l', 'Large', 'Главные панели инструментов, крупные элементы управления']
+        ];
+        sizesBody.innerHTML = rows.map(([cls, name, when]) => {
+            const b = make('ib-primary ' + cls);
+            const r = b.getBoundingClientRect();
+            const cs = getComputedStyle(b);
+            const svg = b.querySelector('svg');
+            const sr = svg ? svg.getBoundingClientRect() : { width: 0, height: 0 };
+            const pt = num(cs.paddingTop), pr = num(cs.paddingRight);
+            const radius = parseFloat(cs.borderTopLeftRadius);
+            const round = radius >= r.width / 2 - 0.5;
+            return `<tr>
+                <td><strong>${name}</strong><br><span class="token">${cls}</span></td>
+                <td>${num(r.width)} × ${num(r.height)} px</td>
+                <td>${num(sr.width)} × ${num(sr.height)} px</td>
+                <td>${pt} × ${pr}</td>
+                <td>${round ? 'Круг' : num(radius) + ' px'}</td>
+                <td>${when}</td>
+            </tr>`;
+        }).join('');
+    }
+
+    stage.remove();
+})();

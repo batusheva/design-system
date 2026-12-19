@@ -159,6 +159,23 @@
         </div>
       </section>
 
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>Код</h2>
+            <p>
+              Сниппет обновляется вместе с настройками выше.
+              Скопируй его и вставь в проект.
+            </p>
+          </div>
+        </div>
+
+        <div class="code-block">
+          <button class="code-copy" id="buttonCodeCopy" type="button">Copy</button>
+          <pre><code id="buttonCode"></code></pre>
+        </div>
+      </section>
+
       <!-- 02 / Interaction states -->
       <section class="section">
         <div class="section-head">
@@ -239,6 +256,141 @@
         </div>
       </section>
 
+      <!-- Когда какой стиль -->
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>Какой стиль выбрать</h2>
+            <p>
+              Стиль показывает важность действия.
+              На одном экране должна быть понятная иерархия.
+            </p>
+          </div>
+        </div>
+
+        <div class="info-grid">
+
+          <div class="info">
+            <strong>Primary</strong>
+            <p>
+              Главное действие экрана: «Сохранить», «Оплатить», «Отправить».
+              Не больше одной на экран или блок.
+            </p>
+            <div class="info-demo"><button class="demo-button size-small" tabindex="-1">Primary</button></div>
+          </div>
+
+          <div class="info">
+            <strong>Secondary</strong>
+            <p>
+              Акцентное действие бренда, которое должно выделяться,
+              но не конкурирует с главным: новая функция, промо.
+            </p>
+            <div class="info-demo"><button class="demo-button size-small style-secondary" tabindex="-1">Secondary</button></div>
+          </div>
+
+          <div class="info">
+            <strong>Accent</strong>
+            <p>
+              Тёмная нейтральная кнопка для важных действий,
+              когда фиолетовый уже занят или нужен строгий контраст.
+            </p>
+            <div class="info-demo"><button class="demo-button size-small style-accent" tabindex="-1">Accent</button></div>
+          </div>
+
+          <div class="info">
+            <strong>Outline</strong>
+            <p>
+              Второстепенное действие рядом с главным:
+              «Отмена», «Назад», «Подробнее».
+            </p>
+            <div class="info-demo"><button class="demo-button size-small style-outline" tabindex="-1">Outline</button></div>
+          </div>
+
+          <div class="info">
+            <strong>Link</strong>
+            <p>
+              Третичное действие и навигация внутри контента,
+              когда кнопка не должна привлекать внимание.
+            </p>
+            <div class="info-demo"><button class="demo-button size-small style-link" tabindex="-1">Link</button></div>
+          </div>
+
+          <div class="info">
+            <strong>Иерархия</strong>
+            <p>
+              Пара Primary + Outline подходит для большинства форм
+              и диалогов. Не ставь рядом две кнопки одного веса.
+            </p>
+            <div class="info-demo">
+              <button class="demo-button size-small style-outline" tabindex="-1">Отмена</button>
+              <button class="demo-button size-small" tabindex="-1">Сохранить</button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Размеры и спецификация -->
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>Размеры и спецификация</h2>
+            <p>
+              Размеры, отступы и токены, из которых собрана кнопка.
+              Значения совпадают с CSS компонента.
+            </p>
+          </div>
+        </div>
+
+        <div class="spec-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Size</th>
+                <th>Высота</th>
+                <th>Padding</th>
+                <th>Текст</th>
+                <th>Border</th>
+                <th>Focus</th>
+                <th>Когда</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Small</strong><br><span class="token">size-small</span></td>
+                <td>36 px</td>
+                <td>8 × 16</td>
+                <td>16 / 22<br><span class="token">heading-xs</span></td>
+                <td>1.25 px</td>
+                <td>1.25 px, offset 2</td>
+                <td>Плотные интерфейсы, таблицы, карточки</td>
+              </tr>
+              <tr>
+                <td><strong>Medium</strong><br><span class="token">size-default</span></td>
+                <td>52 px</td>
+                <td>12 × 24</td>
+                <td>24 / 28<br><span class="token">heading-s</span></td>
+                <td>2 px</td>
+                <td>2 px, offset 3</td>
+                <td>Основной размер, формы и диалоги</td>
+              </tr>
+              <tr>
+                <td><strong>Large</strong><br><span class="token">size-large</span></td>
+                <td>72 px</td>
+                <td>16 × 32</td>
+                <td>32 / 40<br><span class="token">heading-m</span></td>
+                <td>2.5 px</td>
+                <td>2.5 px, offset 4</td>
+                <td>Главные призывы к действию</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="spec-note">
+          Радиус — 50 px. Между соседними кнопками оставляй не меньше 12 px.
+        </p>
+      </section>
 
       <!-- 03 / Icon button playground -->
       <section class="section">
@@ -288,8 +440,8 @@
             <div class="control">
               <label for="ibSizeSelect">Size</label>
               <select id="ibSizeSelect">
-                <option value="ib-l" selected>Large</option>
-                <option value="ib-m">Medium</option>
+                <option value="ib-l selected">Large</option>
+                <option value="ib-m ">Medium</option>
                 <option value="ib-s">Small</option>
               </select>
             </div>
@@ -309,6 +461,52 @@
         </div>
       </section>
 
+      <!-- "03 / Icon button playground" -->
+
+      <!-- Icon Button: код -->
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>Код Icon Button</h2>
+            <p>
+              Сниппет обновляется вместе с настройками выше.
+              Скопируй его и вставь в проект.
+            </p>
+          </div>
+        </div>
+
+        <div class="code-block">
+          <button class="code-copy" id="ibCodeCopy" type="button">Copy</button>
+          <pre><code id="ibCode"></code></pre>
+        </div>
+      </section>
+
+      <!-- Icon Button: размеры и спецификация -->
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>Размеры и спецификация Icon Button</h2>
+            <p>
+              Значения считываются из реальных стилей компонента,
+              поэтому всегда совпадают с CSS.
+            </p>
+          </div>
+        </div>
+
+        <div class="spec-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Size</th>
+                <th>Кнопка</th>
+                <th>Padding</th>
+                <th>Когда</th>
+              </tr>
+            </thead>
+            <tbody id="ibSpecSizes"></tbody>
+          </table>
+        </div>
+        
     </div>
 
     <!-- Footer -->

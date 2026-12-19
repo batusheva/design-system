@@ -68,62 +68,62 @@
    Font family: Manrope
 ========================================== */
 
---font-family: 'Manrope', sans-serif;
+  --font-family: 'Manrope', sans-serif;
 
-/* Heading XXL */
---heading-xxl-size: 96px;
---heading-xxl-line: 112px;
---heading-xxl-weight: 600;
+  /* Heading XXL */
+  --heading-xxl-size: 96px;
+  --heading-xxl-line: 112px;
+  --heading-xxl-weight: 600;
 
-/* Heading XL */
---heading-xl-size: 48px;
---heading-xl-line: 64px;
---heading-xl-weight: 600;
+  /* Heading XL */
+  --heading-xl-size: 48px;
+  --heading-xl-line: 64px;
+  --heading-xl-weight: 600;
 
-/* Heading L */
---heading-l-size: 40px;
---heading-l-line: 48px;
---heading-l-weight: 600;
+  /* Heading L */
+  --heading-l-size: 40px;
+  --heading-l-line: 48px;
+  --heading-l-weight: 600;
 
-/* Heading M */
---heading-m-size: 32px;
---heading-m-line: 40px;
---heading-m-weight: 600;
+  /* Heading M */
+  --heading-m-size: 32px;
+  --heading-m-line: 40px;
+  --heading-m-weight: 600;
 
-/* Heading S */
---heading-s-size: 24px;
---heading-s-line: 28px;
---heading-s-weight: 600;
+  /* Heading S */
+  --heading-s-size: 24px;
+  --heading-s-line: 28px;
+  --heading-s-weight: 600;
 
-/* Heading XS */
---heading-xs-size: 16px;
---heading-xs-line: 22px;
---heading-xs-weight: 600;
+  /* Heading XS */
+  --heading-xs-size: 16px;
+  --heading-xs-line: 22px;
+  --heading-xs-weight: 600;
 
-/* Caption M */
---caption-m-size: 12px;
---caption-m-line: 16px;
---caption-m-weight: 400;
+  /* Caption M */
+  --caption-m-size: 12px;
+  --caption-m-line: 16px;
+  --caption-m-weight: 400;
 
-/* Caption S */
---caption-s-size: 10px;
---caption-s-line: 12px;
---caption-s-weight: 400;
+  /* Caption S */
+  --caption-s-size: 10px;
+  --caption-s-line: 12px;
+  --caption-s-weight: 400;
 
-/* Body L */
---body-l-size: 20px;
---body-l-line: 28px;
---body-l-weight: 500;
+  /* Body L */
+  --body-l-size: 20px;
+  --body-l-line: 28px;
+  --body-l-weight: 500;
 
-/* Body M */
---body-m-size: 16px;
---body-m-line: 24px;
---body-m-weight: 500;
+  /* Body M */
+  --body-m-size: 16px;
+  --body-m-line: 24px;
+  --body-m-weight: 500;
 
-/* Body S */
---body-s-size: 14px;
---body-s-line: 20px;
---body-s-weight: 500;
+  /* Body S */
+  --body-s-size: 14px;
+  --body-s-line: 20px;
+  --body-s-weight: 500;
 
   --radius: 18px;
 }
@@ -540,20 +540,20 @@ select {
 }
 
 .icon-btn.ib-l {
-  width: 56px;
-  height: 56px;
+  width: 64px;
+  height: 64px;
   --ib-focus-width: 2.5px;
 }
 
 .icon-btn.ib-m {
-  width: 40px;
-  height: 40px;
+  width: 48px;
+  height: 48px;
   --ib-focus-width: 2px;
 }
 
 .icon-btn.ib-s {
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   --ib-focus-width: 1.25px;
 }
 
@@ -1378,7 +1378,7 @@ p {
   font-weight: var(--heading-s-weight);
   cursor: pointer;
   transition: .18s;
-  box-shadow: 0 5px 12px rgba(112, 103, 220, .15);
+  box-shadow: inset 0 0 0 var(--button-border-width) transparent;
   display: inline-flex;
   align-items: center;
   gap: .45em;
@@ -1411,6 +1411,7 @@ p {
 
 /* Большая кнопка */
 .demo-button.size-large {
+  height: 72px;
   --button-font-size: var(--heading-m-size);
   --button-line-height: var(--heading-m-line);
   --button-border-width: 2.5px;
@@ -1522,24 +1523,24 @@ p {
 /* LINK */
 .demo-button.style-link {
   background: transparent;
-  color: var(--primary-90);
+  color: var(--neutral-40);
   border-color: transparent;
   box-shadow: none;
 }
 
 .demo-button.style-link.state-hover {
   background: transparent;
-  color: var(--primary-70);
+  color: var(--neutral-60);
 }
 
 .demo-button.style-link.state-active {
   background: transparent;
-  color: var(--primary-100);
+  color: var(--neutral-90);
 }
 
 .demo-button.style-link.state-disabled {
   background: transparent;
-  color: var(--primary-50);
+  color: var(--neutral-25);
   box-shadow: none;
 }
 
@@ -1554,7 +1555,7 @@ p {
 /* Для Link оставляем прозрачный фон */
 .demo-button.style-link.state-focus {
   background: transparent;
-  color: var(--primary-90);
+  color: var(--neutral-40);
 }
 
 .preview-caption {
@@ -5249,3 +5250,171 @@ html, body {
 .home-vis .file-icon, .file-x svg, .file-x { width: 20px; height: 20px; }
 
 .home-card:hover .home-vis .file-item { background: var(--neutral-20); border-color: transparent; }
+
+
+
+
+/* ==========================================
+   BUTTONS PAGE: спецификация, Do/Don't, код
+   Добавить в конец css/style.css
+   ========================================== */
+
+/* Демо внутри карточек .info */
+.info-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+  pointer-events: none;
+}
+
+/* Таблицы спецификации */
+.spec-wrap { overflow-x: auto; margin-top: 8px; }
+
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-family);
+  font-size: var(--body-s-size);
+  line-height: var(--body-s-line);
+}
+.spec-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--neutral-40);
+  border-bottom: 1px solid var(--neutral-25);
+  white-space: nowrap;
+}
+.spec-table td {
+  padding: 14px 16px;
+  vertical-align: top;
+  color: var(--neutral-90);
+  border-bottom: 1px solid var(--neutral-20);
+}
+.spec-table small { color: var(--neutral-40); font-size: var(--caption-m-size); }
+.spec-note {
+  margin: 14px 0 28px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--neutral-40);
+}
+
+.token {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--primary-30);
+  color: var(--primary-100);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.dot {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 8px;
+  vertical-align: -2px;
+  border-radius: 50%;
+  border: 1px solid var(--neutral-25);
+}
+
+/* Do / Don't */
+.rule-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.rule {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--neutral-10);
+  border: 1px solid var(--neutral-20);
+  border-top-width: 4px;
+}
+.rule.do   { border-top-color: var(--green-100); }
+.rule.dont { border-top-color: var(--red-100); }
+
+.rule-tag {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.rule.do .rule-tag   { color: var(--green-100); }
+.rule.dont .rule-tag { color: var(--red-100); }
+
+.rule-demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  pointer-events: none;
+}
+.rule p { margin: 0; font-size: 13px; line-height: 1.7; color: var(--neutral-40); }
+
+@media (max-width: 650px) {
+  .rule-grid { grid-template-columns: 1fr; }
+}
+
+/* Код */
+.code-block {
+  position: relative;
+  border-radius: 16px;
+  background: var(--neutral-100);
+  color: var(--neutral-10);
+}
+.code-block pre {
+  margin: 0;
+  padding: 24px 96px 24px 24px;
+  overflow-x: hidden;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  tab-size: 2;
+}
+
+.code-copy {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--neutral-20);
+  box-shadow: none;
+  font-family: var(--font-family);
+  font-size: var(--caption-m-size);
+  line-height: var(--caption-m-line);
+  font-weight: 600;
+  cursor: pointer;
+  transition: color .2s ease;
+}
+
+.code-copy:hover {
+  background: transparent;
+  color: var(--neutral-40);
+}
+
+.code-copy:focus-visible {
+  outline: 2px solid var(--secondary-90);
+  outline-offset: 2px;
+}
+
+.code-copy.is-copied {
+  background: transparent;
+  border-color: transparent;
+  color: var(--primary-60);
+}
