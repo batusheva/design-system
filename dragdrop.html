@@ -48,6 +48,7 @@
           <a class="nav-link" href="number.html">Number</a>
           <a class="nav-link" href="menuitem.html">Menu Item</a>
           <a class="nav-link active" href="dragdrop.html">Drag &amp; Drop</a>
+          <a class="nav-link" href="file.html">File</a>
         </div>
       </div>
     </nav>
@@ -66,48 +67,38 @@
 
       <div class="intro">
         <h2>Перетаскивание файлов в область</h2>
-        <p>
-          Нужен для перемещения элементов или файлов с помощью
-          перетаскивания в определённую область интерфейса.
-          Позволяет пользователю добавлять и упорядочивать
-          содержимое без дополнительных действий.
-        </p>
+        <p>Нужен для перемещения элементов или файлов с помощью перетаскивания в определённую область интерфейса. Позволяет пользователю добавлять и упорядочивать содержимое без дополнительных действий.</p>
       </div>
 
-      <!-- 01 / Component playground -->
       <section class="section">
         <div class="section-head">
           <div>
             <h2>Настрой свой Drag &amp; Drop</h2>
-            <p>
-              Измени размер и состояние, чтобы посмотреть,
-              как выглядит компонент.
-            </p>
+            <p>Измени размер и состояние. В состоянии Default область рабочая: перетащи в неё файлы или нажми, чтобы выбрать.</p>
           </div>
         </div>
 
         <div class="playground">
-
           <div class="preview">
             <div class="preview-stage">
-              <div class="dd dd-m" id="ddDemo" role="button" tabindex="-1">
-                <span class="dd-prompt" id="ddPrompt"></span>
-                <span class="dd-files" id="ddFiles"></span>
+              <div class="dd-wrap">
+                <div class="dd dd-m" id="ddDemo" role="button" tabindex="0">
+                  <span class="dd-prompt" id="ddPrompt"></span>
+                </div>
+                <div class="dd-files" id="ddFiles"></div>
               </div>
             </div>
             <div class="preview-caption">Предпросмотр выбранного варианта</div>
           </div>
 
           <div class="controls">
-
             <div class="control">
               <label for="ddSize">Size</label>
               <select id="ddSize">
-                <option value="s">S — 460 × 52</option>
-                <option value="m" selected>M — 460 × 176</option>
+                <option value="s">Small</option>
+                <option value="m">Medium</option>
               </select>
             </div>
-
             <div class="control">
               <label for="ddState">State</label>
               <select id="ddState">
@@ -124,15 +115,11 @@
         </div>
       </section>
 
-      <!-- 02 / Guidelines -->
       <section class="section">
         <div class="section-head">
           <div>
             <h2>Правила использования</h2>
-            <p>
-              Сохраняй единообразие размеров и состояний
-              внутри одного интерфейса.
-            </p>
+            <p>Сохраняй единообразие размеров и состояний внутри одного интерфейса.</p>
           </div>
         </div>
 
@@ -140,58 +127,32 @@
 
           <div class="info">
             <strong>Размеры</strong>
-            <p>
-              S — 460 × 52 px, компактная строка.
-              M — 460 × 176 px, для основной загрузки файлов.
-              Все элементы выровнены по центру.
-            </p>
+            <p>Small — 460 × 52 px, компактная строка. Medium — 460 × 176 px, для основной загрузки файлов. Содержимое выровнено по центру.</p>
           </div>
 
           <div class="info">
             <strong>Состояния</strong>
-            <p>
-              Hover подсвечивает область, Active показывает
-              готовность к приёму файла пунктирной обводкой,
-              Focus обводит розовой рамкой, Disabled
-              отключает взаимодействие.
-            </p>
+            <p>Hover подсвечивает область, Active (файл над областью) показывает готовность к приёму пунктирной обводкой, Focus обводит розовой рамкой, Disabled отключает взаимодействие.</p>
           </div>
 
           <div class="info">
             <strong>Uploading files</strong>
-            <p>
-              При загрузке под областью появляются файлы.
-              Файлы меняют состояния: прогресс загрузки,
-              затем «Загружен». В демонстрации показаны
-              два загруженных файла.
-            </p>
+            <p>При загрузке под областью появляются файлы — компонент <a class="accent" href="file.html">File</a>. Они меняют состояния: прогресс загрузки, затем «Загружен».</p>
           </div>
 
           <div class="info">
             <strong>Файлы</strong>
-            <p>
-              Каждый файл можно убрать крестиком.
-              Имя файла подсвечено фиолетовым, статус
-              загрузки показан справа.
-            </p>
+            <p>Каждый файл можно убрать крестиком. Имя файла подсвечено фиолетовым, процент загрузки показан справа.</p>
           </div>
 
           <div class="info">
             <strong>Текст</strong>
-            <p>
-              Подпись «Перетащите или выберите файл»
-              остаётся одинаковой во всех состояниях
-              и размерах.
-            </p>
+            <p>Подпись «Перетащите или выберите файл» остаётся одинаковой во всех состояниях и размерах.</p>
           </div>
 
           <div class="info">
             <strong>Consistency</strong>
-            <p>
-              Используй один размер области внутри
-              одного сценария и одинаковую логику
-              состояний для всех зон загрузки.
-            </p>
+            <p>Используй один размер области внутри одного сценария и одинаковую логику состояний для всех зон загрузки.</p>
           </div>
 
         </div>
@@ -219,6 +180,7 @@
         <a href="number.html">Number</a>
         <a href="menuitem.html">Menu Item</a>
         <a href="dragdrop.html">Drag &amp; Drop</a>
+        <a href="file.html">File</a>
       </nav>
 
       <div class="footer-right">

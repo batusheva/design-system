@@ -1401,3 +1401,191 @@ document.addEventListener('click', event => {
 
     update();
 })();
+
+
+/* =========================================
+   FILE + DRAG & DROP
+========================================= */
+
+const FILE_ICONS = {
+    file: '<svg class="file-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 3H7.5A1.5 1.5 0 0 0 6 4.5v15A1.5 1.5 0 0 0 7.5 21h9a1.5 1.5 0 0 0 1.5-1.5V7l-4-4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 3v4h4" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+    x: '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    cloud: '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 18a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17 9.6 4.2 4.2 0 0 1 17.2 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 20v-7m0 0l-2.5 2.5M12 13l2.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+
+/* Один файл в списке. state: uploading | uploaded | hover | error | focus | disabled */
+function createFileItem({ name = 'File.pdf', state = 'uploaded', progress = 30, onRemove } = {}) {
+    const el = document.createElement('div');
+    el.className = 'file-item';
+    el.innerHTML =
+        FILE_ICONS.file +
+        '<div class="file-body">' +
+          '<div class="file-row"><span class="file-name"></span><span class="file-percent"></span></div>' +
+          '<div class="file-bar"><span></span></div>' +
+        '</div>' +
+        '<button type="button" class="file-x" aria-label="Remove file">' + FILE_ICONS.x + '</button>';
+
+    const x = el.querySelector('.file-x');
+    el.querySelector('.file-name').textContent = name;
+
+    el.setState = function (s, p = 0) {
+        el.classList.remove('is-uploading', 'is-uploaded', 'is-hover', 'is-error', 'is-focus', 'is-disabled');
+        if (s === 'hover') el.classList.add('is-uploaded', 'is-hover');
+        else el.classList.add(`is-${s}`);
+        el.querySelector('.file-percent').textContent = p + '%';
+        el.querySelector('.file-bar span').style.width = p + '%';
+        x.disabled = s === 'disabled';
+    };
+
+    x.addEventListener('click', () => {
+        el.remove();
+        if (onRemove) onRemove(el);
+    });
+
+    el.setState(state, progress);
+    return el;
+}
+
+/* Имитация загрузки: 0 → 100%, затем Uploaded */
+function simulateUpload(el, from = 0) {
+    let p = from;
+    const timer = setInterval(() => {
+        if (!el.isConnected) { clearInterval(timer); return; }
+        p += Math.random() * 16 + 6;
+        if (p >= 100) {
+            clearInterval(timer);
+            el.setState('uploaded');
+        } else {
+            el.setState('uploading', Math.round(p));
+        }
+    }, 280);
+}
+
+function addUploadedFiles(fileList, container) {
+    Array.from(fileList).forEach(file => {
+        const item = createFileItem({ name: file.name, state: 'uploading', progress: 0 });
+        container.append(item);
+        simulateUpload(item);
+    });
+}
+
+function pickFiles(callback) {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.multiple = true;
+    input.addEventListener('change', () => callback(input.files));
+    input.click();
+}
+
+/* ---------- File page: состояния ---------- */
+
+const fileDemo = document.getElementById('fileDemo');
+
+if (fileDemo) {
+    const fileState = document.getElementById('fileState');
+
+    function updateFileDemo() {
+        fileDemo.innerHTML = '';
+        fileDemo.append(createFileItem({ state: fileState.value, progress: 30 }));
+    }
+    fileState.addEventListener('change', updateFileDemo);
+    updateFileDemo();
+}
+
+/* ---------- File page: Button Upload + Slot-List ---------- */
+
+const uploadDemo = document.getElementById('uploadDemo');
+
+if (uploadDemo) {
+    const toggle = document.getElementById('uploadBtnToggle');
+    const slots = document.getElementById('uploadSlots');
+
+    function updateUploadDemo() {
+        uploadDemo.innerHTML = '';
+
+        const list = document.createElement('div');
+        list.className = 'slot-list';
+
+        if (slots.value !== 'empty') {
+            list.append(createFileItem({ state: 'uploaded' }), createFileItem({ state: 'uploaded' }));
+        }
+        if (slots.value === 'three') {
+            list.append(createFileItem({ state: 'uploading', progress: 30 }));
+        }
+
+        if (toggle.checked) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'demo-button size-small';  // кнопки из buttons.html: primary, размер Small
+            btn.textContent = 'Загрузить';
+            btn.addEventListener('click', () => pickFiles(files => addUploadedFiles(files, list)));
+            uploadDemo.append(btn);
+        }
+        uploadDemo.append(list);
+    }
+
+    [toggle, slots].forEach(c => c.addEventListener('change', updateUploadDemo));
+    updateUploadDemo();
+}
+
+/* ---------- Drag & Drop ---------- */
+
+const ddDemo = document.getElementById('ddDemo');
+
+if (ddDemo) {
+    const ddPrompt = document.getElementById('ddPrompt');
+    const ddFiles = document.getElementById('ddFiles');
+    const ddSize = document.getElementById('ddSize');
+    const ddState = document.getElementById('ddState');
+
+    ddPrompt.innerHTML = FILE_ICONS.cloud +
+        '<span>Перетащите или <span class="dd-link">выберите</span> файл</span>';
+
+    const isDisabled = () => ddState.value === 'disabled';
+
+    function updateDd() {
+        const size = ddSize.value;
+        const state = ddState.value;
+
+        ddDemo.className = `dd dd-${size}`;
+        if (!['default', 'uploading'].includes(state)) ddDemo.classList.add(`st-${state}`);
+        ddDemo.tabIndex = state === 'disabled' ? -1 : 0;
+        ddDemo.setAttribute('aria-disabled', state === 'disabled');
+
+        ddFiles.innerHTML = '';
+        if (state === 'uploading') {
+            ddFiles.append(createFileItem({ state: 'uploaded' }), createFileItem({ state: 'uploaded' }));
+            if (size === 's') ddFiles.append(createFileItem({ state: 'uploading', progress: 30 }));
+        }
+    }
+
+    [ddSize, ddState].forEach(c => c.addEventListener('change', updateDd));
+    updateDd();
+
+    // Реальное поведение
+    ddDemo.addEventListener('click', () => {
+        if (!isDisabled()) pickFiles(files => addUploadedFiles(files, ddFiles));
+    });
+
+    ddDemo.addEventListener('keydown', e => {
+        if ((e.key === 'Enter' || e.key === ' ') && !isDisabled()) {
+            e.preventDefault();
+            ddDemo.click();
+        }
+    });
+
+    ['dragenter', 'dragover'].forEach(type => {
+        ddDemo.addEventListener(type, e => {
+            e.preventDefault();
+            if (!isDisabled()) ddDemo.classList.add('is-dragover');
+        });
+    });
+
+    ddDemo.addEventListener('dragleave', () => ddDemo.classList.remove('is-dragover'));
+
+    ddDemo.addEventListener('drop', e => {
+        e.preventDefault();
+        ddDemo.classList.remove('is-dragover');
+        if (!isDisabled()) addUploadedFiles(e.dataTransfer.files, ddFiles);
+    });
+}
