@@ -134,13 +134,6 @@ if (playgroundInput && playgroundStyle && playgroundOutput) {
     updatePlayground();
 }
 
-
-// ==========================================
-// SIDEBAR NAV
-
-
-
-
 // ==========================================
 // SIDEBAR SEARCH
 // Фильтрация пунктов бокового меню по тексту
@@ -319,8 +312,6 @@ document.addEventListener('click', event => {
 window.addEventListener('pageshow', () => {
     document.body.classList.remove('page-leave');
 });
-
-
 
 
 /* =========================================
@@ -771,8 +762,7 @@ if (badgePreview) {
 
 const SEL_ICONS = {
     search: '<svg class="select-icon" viewBox="838.7699584960938 -1.2300066947937012 24 24" fill="none"><path d="M850.77 18.3C849.281 18.3 847.825 17.8584 846.587 17.031C845.348 16.2036 844.383 15.0275 843.813 13.6516C843.243 12.2757 843.094 10.7616 843.385 9.30096C843.675 7.84029 844.393 6.49857 845.446 5.44548C846.499 4.39239 847.841 3.67523 849.301 3.38468C850.762 3.09413 852.276 3.24325 853.652 3.81318C855.028 4.38311 856.204 5.34825 857.031 6.58655C857.859 7.82485 858.3 9.2807 858.3 10.77C858.3 11.7588 858.105 12.738 857.727 13.6516C857.349 14.5652 856.794 15.3953 856.095 16.0945C855.396 16.7937 854.565 17.3484 853.652 17.7268C852.738 18.1052 851.759 18.3 850.77 18.3ZM850.77 4.74999C849.584 4.74999 848.424 5.10189 847.437 5.76118C846.45 6.42046 845.681 7.35754 845.227 8.45389C844.773 9.55025 844.654 10.7566 844.886 11.9205C845.117 13.0844 845.688 14.1535 846.528 14.9926C847.367 15.8317 848.436 16.4032 849.6 16.6347C850.764 16.8662 851.97 16.7474 853.066 16.2933C854.163 15.8391 855.1 15.0701 855.759 14.0834C856.418 13.0967 856.77 11.9367 856.77 10.75C856.77 9.15869 856.138 7.63257 855.013 6.50735C853.888 5.38213 852.362 4.74999 850.77 4.74999Z" fill="currentColor"></path><path d="M860 20.75C859.902 20.7505 859.804 20.7312 859.713 20.6935C859.622 20.6557 859.539 20.6001 859.47 20.53L855.34 16.4C855.208 16.2578 855.136 16.0698 855.139 15.8755C855.142 15.6812 855.221 15.4958 855.359 15.3584C855.496 15.221 855.681 15.1422 855.876 15.1388C856.07 15.1354 856.258 15.2075 856.4 15.34L860.53 19.47C860.671 19.6106 860.75 19.8012 860.75 20C860.75 20.1987 860.671 20.3894 860.53 20.53C860.461 20.6001 860.378 20.6557 860.287 20.6935C860.196 20.7312 860.099 20.7505 860 20.75Z" fill="currentColor"></path></svg>',
-    down: '<svg class="select-chevron down" viewBox="191.98370361328125 0.0532994270324707 24 24" fill="none"><path d="M204 15.2499C203.902 15.2504 203.804 15.2312 203.713 15.1934C203.622 15.1556 203.539 15.1 203.47 15.0299L198.47 10.0299C198.37 9.88402 198.325 9.70759 198.343 9.53175C198.361 9.35592 198.44 9.19196 198.567 9.0688C198.693 8.94565 198.86 8.8712 199.036 8.8586C199.212 8.846 199.387 8.89604 199.53 8.99992L204 13.4399L208.47 8.99992C208.611 8.90853 208.779 8.8671 208.946 8.88229C209.113 8.89748 209.271 8.9684 209.393 9.08368C209.515 9.19896 209.595 9.35192 209.62 9.51806C209.645 9.68419 209.613 9.85388 209.53 9.99992L204.53 14.9999C204.464 15.0755 204.382 15.1366 204.291 15.1796C204.2 15.2226 204.101 15.2465 204 15.2499Z" fill="currentColor"></path></svg>',
-    up: '<svg class="select-chevron up" viewBox="160.06035614013672 0.015824317932128906 24 24" fill="none"><path d="M177 15.2501C176.902 15.2506 176.804 15.2313 176.713 15.1936C176.622 15.1558 176.539 15.1002 176.47 15.0301L172 10.5601L167.53 15.0001C167.389 15.0915 167.222 15.1329 167.054 15.1177C166.887 15.1025 166.73 15.0316 166.607 14.9163C166.485 14.8011 166.405 14.6481 166.38 14.482C166.355 14.3158 166.387 14.1461 166.47 14.0001L171.47 9.0001C171.611 8.85965 171.801 8.78076 172 8.78076C172.199 8.78076 172.389 8.85965 172.53 9.0001L177.53 14.0001C177.671 14.1407 177.749 14.3314 177.749 14.5301C177.749 14.7289 177.671 14.9195 177.53 15.0601C177.385 15.1908 177.195 15.2591 177 15.2501Z" fill="currentColor"></path></svg>',
+down: '<svg class="select-chevron down" viewBox="191.98370361328125 0.0532994270324707 24 24" fill="none"><path d="M204 15.2499C203.902 15.2504 203.804 15.2312 203.713 15.1934C203.622 15.1556 203.539 15.1 203.47 15.0299L198.47 10.0299C198.37 9.88402 198.325 9.70759 198.343 9.53175C198.361 9.35592 198.44 9.19196 198.567 9.0688C198.693 8.94565 198.86 8.8712 199.036 8.8586C199.212 8.846 199.387 8.89604 199.53 8.99992L204 13.4399L208.47 8.99992C208.611 8.90853 208.779 8.8671 208.946 8.88229C209.113 8.89748 209.271 8.9684 209.393 9.08368C209.515 9.19896 209.595 9.35192 209.62 9.51806C209.645 9.68419 209.613 9.85388 209.53 9.99992L204.53 14.9999C204.464 15.0755 204.382 15.1366 204.291 15.1796C204.2 15.2226 204.101 15.2465 204 15.2499Z" fill="currentColor"></path></svg>',    up: '<svg class="select-chevron up" viewBox="160.06035614013672 0.015824317932128906 24 24" fill="none"><path d="M177 15.2501C176.902 15.2506 176.804 15.2313 176.713 15.1936C176.622 15.1558 176.539 15.1002 176.47 15.0301L172 10.5601L167.53 15.0001C167.389 15.0915 167.222 15.1329 167.054 15.1177C166.887 15.1025 166.73 15.0316 166.607 14.9163C166.485 14.8011 166.405 14.6481 166.38 14.482C166.355 14.3158 166.387 14.1461 166.47 14.0001L171.47 9.0001C171.611 8.85965 171.801 8.78076 172 8.78076C172.199 8.78076 172.389 8.85965 172.53 9.0001L177.53 14.0001C177.671 14.1407 177.749 14.3314 177.749 14.5301C177.749 14.7289 177.671 14.9195 177.53 15.0601C177.385 15.1908 177.195 15.2591 177 15.2501Z" fill="currentColor"></path></svg>',
     check: '<svg viewBox="711.8781433105469 0.06474828720092773 24 24" fill="none"><path d="M721 18.2501C720.899 18.2467 720.8 18.2228 720.709 18.1798C720.618 18.1368 720.537 18.0757 720.47 18.0001L715.47 13.0001C715.375 12.9383 715.295 12.8556 715.236 12.7584C715.177 12.6611 715.141 12.5517 715.131 12.4386C715.121 12.3254 715.136 12.2114 715.177 12.1052C715.217 11.9989 715.281 11.9032 715.363 11.8252C715.446 11.7473 715.545 11.6891 715.654 11.6551C715.762 11.6211 715.877 11.6122 715.989 11.6291C716.101 11.6459 716.209 11.6881 716.302 11.7523C716.396 11.8166 716.474 11.9013 716.53 12.0001L721 16.4401L731.47 6.00009C731.611 5.9087 731.778 5.86728 731.946 5.88247C732.113 5.89765 732.27 5.96857 732.393 6.08385C732.515 6.19913 732.595 6.3521 732.62 6.51823C732.645 6.68437 732.613 6.85405 732.53 7.00009L721.53 18.0001C721.463 18.0757 721.382 18.1368 721.291 18.1798C721.2 18.2228 721.101 18.2467 721 18.2501Z" fill="currentColor"></path></svg>',
     x: '<svg class="chip-close" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg>'
 };
@@ -1732,4 +1722,522 @@ if (buttonCode && typeof demoButton !== 'undefined' && demoButton) {
     }
 
     stage.remove();
+})();
+/* =========================================
+   DOCS KIT: живой код + спецификация для всех компонентов
+   Добавить в КОНЕЦ script.js (после всех блоков с компонентами).
+
+   Подключение на странице — только разметкой:
+     <div class="code-block" data-code-for="#chipPreview"> … </div>
+     <tbody data-spec="chip" data-cols="name,height,padx,…"></tbody>   — таблица вариантов
+     <tbody data-props="select"></tbody>                              — список «параметр — значение»
+========================================= */
+
+(function () {
+
+    /* ---------- 1. Живой код ---------- */
+
+    const VOID = new Set(['input', 'br', 'img', 'hr']);
+    const KEEP_ATTRS = ['type', 'role', 'aria-label', 'placeholder', 'inputmode', 'name', 'href', 'for', 'rows'];
+
+    const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const STATE_CLASS = /^(is-|st-|state-)/;
+
+    function cleanClass(el) {
+        // демонстрационные состояния (is-*, st-*, state-*) в код не попадают
+        return [...el.classList].filter(c => !STATE_CLASS.test(c)).join(' ');
+    }
+
+    function attrsOf(el) {
+        const out = [];
+        const cls = cleanClass(el);
+        if (cls) out.push(`class="${cls}"`);
+        KEEP_ATTRS.forEach(a => {
+            if (el.hasAttribute(a)) out.push(`${a}="${esc(el.getAttribute(a))}"`);
+        });
+        if (el.tagName === 'INPUT') {
+            if (['text', 'number'].includes(el.type) && el.value) out.push(`value="${esc(el.value)}"`);
+            if (el.checked) out.push('checked');
+        }
+        if (el.disabled || el.hasAttribute('disabled')) out.push('disabled');
+        if (el.hasAttribute('hidden')) out.push('hidden');
+        return out.length ? ' ' + out.join(' ') : '';
+    }
+
+    function serialize(node, depth) {
+        const pad = '  '.repeat(depth);
+        if (node.nodeType === 3) {
+            const t = node.textContent.replace(/\s+/g, ' ').trim();
+            return t ? pad + esc(t) : '';
+        }
+        if (node.nodeType !== 1) return '';
+
+        const tag = node.tagName.toLowerCase();
+        if (tag === 'svg') {
+            const c = cleanClass(node);
+            return `${pad}<svg${c ? ` class="${c}"` : ''}>…</svg>`;
+        }
+
+        const attrs = attrsOf(node);
+        if (VOID.has(tag)) return `${pad}<${tag}${attrs}>`;
+
+        const kids = [...node.childNodes].map(n => serialize(n, depth + 1)).filter(Boolean);
+        if (!kids.length) return `${pad}<${tag}${attrs}></${tag}>`;
+        if (!node.children.length) return `${pad}<${tag}${attrs}>${kids[0].trim()}</${tag}>`;
+        return `${pad}<${tag}${attrs}>\n${kids.join('\n')}\n${pad}</${tag}>`;
+    }
+
+    function codeRoot(target) {
+        let root = target;
+        if (target.matches('.preview-stage') || /Preview$/.test(target.id)) {
+            root = target.firstElementChild;
+        }
+        // служебные обёртки превью пропускаем
+        while (root && root.classList.contains('switch-preview-item') && root.firstElementChild) {
+            root = root.firstElementChild;
+        }
+        return root;
+    }
+
+    function initCodeBlock(block) {
+        const target = document.querySelector(block.dataset.codeFor);
+        const codeEl = block.querySelector('code');
+        const copyBtn = block.querySelector('.code-copy');
+        if (!target || !codeEl) return;
+
+        function render() {
+            const root = codeRoot(target);
+            codeEl.textContent = root ? serialize(root, 0) : '';
+        }
+
+        new MutationObserver(render).observe(target, {
+            subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'hidden', 'disabled']
+        });
+        target.addEventListener('input', render);
+        target.addEventListener('change', render);
+        render();
+
+        copyBtn?.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(codeEl.textContent);
+                copyBtn.textContent = 'Copied';
+                copyBtn.classList.add('is-copied');
+                setTimeout(() => {
+                    copyBtn.textContent = 'Copy';
+                    copyBtn.classList.remove('is-copied');
+                }, 1500);
+            } catch (e) {}
+        });
+    }
+
+    /* ---------- 2. Хелперы измерений ---------- */
+
+    const num = v => Math.round(parseFloat(v) * 100) / 100;
+    const px = v => `${num(v)} px`;
+
+    // Типографика: токен подбирается по ДВУМ параметрам — размеру и межстрочному
+    // (--heading-xl-size: 48px + --heading-xl-line: 64px). Если межстрочный
+    // у компонента свой (например line-height: 1), ищем по размеру.
+    const FONT_TOKENS = ['heading-xxl', 'heading-xl', 'heading-l', 'heading-m', 'heading-s', 'heading-xs',
+                         'body-l', 'body-m', 'body-s', 'caption-m', 'caption-s'];
+
+    function fontToken(size, line) {
+        const root = getComputedStyle(document.documentElement);
+        let bySize = null;
+        for (const name of FONT_TOKENS) {
+            const s = parseFloat(root.getPropertyValue(`--${name}-size`));
+            const l = parseFloat(root.getPropertyValue(`--${name}-line`));
+            if (s && Math.abs(s - size) < 0.5) {
+                if (line && l && Math.abs(l - line) < 0.5) return name;
+                if (!bySize) bySize = name;
+            }
+        }
+        return bySize;
+    }
+
+    // Сверху «размер / межстрочный», ниже — название токена
+    function textInfo(el) {
+        const cs = getComputedStyle(el);
+        const fs = parseFloat(cs.fontSize);
+        const lh = parseFloat(cs.lineHeight);
+        const sizes = `${num(fs)}${isNaN(lh) ? '' : ' / ' + num(lh)} px`;
+        const t = fontToken(fs, lh);
+        return t ? `${sizes}<br><span class="token">${t}</span>` : sizes;
+    }
+
+    // Ширина обводки: браузер округляет border до физических пикселей
+    function declaredBorder(el) {
+        let found = null;
+        const visit = rules => {
+            for (const r of rules) {
+                if (r.cssRules && !r.selectorText) { visit(r.cssRules); continue; }
+                if (!r.selectorText || !r.style) continue;
+                let ok = false;
+                try { ok = el.matches(r.selectorText); } catch (e) {}
+                if (!ok) continue;
+                const raw = r.style.getPropertyValue('border-width')
+                    || r.style.getPropertyValue('border-top-width')
+                    || r.style.getPropertyValue('border');
+                const m = raw && raw.match(/(\d*\.?\d+)px/);
+                if (m) found = parseFloat(m[1]);
+            }
+        };
+        try { for (const sh of document.styleSheets) visit(sh.cssRules); } catch (e) {}
+        return found;
+    }
+
+    function borderWidth(el) {
+        const d = declaredBorder(el);
+        return d !== null ? d : parseFloat(getComputedStyle(el).borderTopWidth);
+    }
+
+    const size = el => {
+        const r = el.getBoundingClientRect();
+        return `${num(r.width)} × ${num(r.height)} px`;
+    };
+    const height = el => px(el.getBoundingClientRect().height);
+    const visible = el => el && el.getBoundingClientRect().width > 0;
+
+    // Строки списка параметров. Нулевые значения (padding 0, gap 0) не показываем.
+    const rowSize   = (label, el) => visible(el) ? [label, size(el)] : null;
+    const rowText   = (label, el) => el ? [label, textInfo(el)] : null;
+    function rowPad(label, el) {
+        const cs = getComputedStyle(el);
+        const l = parseFloat(cs.paddingLeft), r = parseFloat(cs.paddingRight);
+        if (!l && !r) return null;
+        return [label, l === r ? px(l) : `${num(l)} / ${num(r)} px`];
+    }
+    function rowGap(label, el) {
+        const g = parseFloat(getComputedStyle(el).columnGap);
+        return g ? [label, px(g)] : null;
+    }
+
+    // Копия компонента со страницы без демо-состояний — для замеров
+    function cloneOf(selector) {
+        const src = document.querySelector(selector);
+        if (!src) return null;
+        const c = src.cloneNode(true);
+        [c, ...c.querySelectorAll('*')].forEach(n => {
+            n.removeAttribute('id');
+            n.removeAttribute('style');
+            n.removeAttribute('hidden');
+            [...n.classList].filter(x => STATE_CLASS.test(x)).forEach(x => n.classList.remove(x));
+        });
+        return c;
+    }
+
+    /* ---------- 3. Таблицы вариантов (data-spec) ---------- */
+
+    const COLS = {
+        name:      { th: 'Вариант' },
+        size:      { th: 'Размер' },
+        width:     { th: 'Ширина' },
+        height:    { th: 'Высота' },
+        padx:      { th: 'Padding' },
+        gap:       { th: 'Отступ' },
+        icon:      { th: 'Иконка' },
+        fonttoken: { th: 'Текст' },
+        when:      { th: 'Когда' }
+    };
+    const DEFAULT_COLS = ['name', 'size', 'padx', 'fonttoken', 'when'];
+
+    function specRow(v, stage, cols) {
+        const el = v.make();
+        stage.append(el);
+
+        const r = el.getBoundingClientRect();
+        const cs = getComputedStyle(el);
+        const textEl = v.text === null ? null : (v.text ? v.text(el) : el);
+
+        const pl = num(cs.paddingLeft), pr = num(cs.paddingRight);
+        const gap = parseFloat(cs.columnGap);
+
+        // Иконка: из самого элемента или из отдельного экземпляра (например, чипс с крестиком)
+        let iconCell = '—';
+        let iconHost = el;
+        if (v.iconMake) { iconHost = v.iconMake(); stage.append(iconHost); }
+        const iconEl = v.icon === null ? null : iconHost.querySelector(v.iconSel || 'svg');
+        if (iconEl && visible(iconEl)) iconCell = size(iconEl);
+
+        const cell = {
+            name: `<strong>${v.name}</strong>${v.token ? `<br><span class="token">${v.token}</span>` : ''}`,
+            size: v.hideWidth ? px(r.height) : size(el),
+            width: px(r.width),
+            height: px(r.height),
+            padx: (pl || pr) ? (pl === pr ? px(pl) : `${pl} / ${pr} px`) : '—',
+            gap: (gap && !v.noGap) ? px(gap) : '—',
+            icon: iconCell,
+            fonttoken: textEl ? textInfo(textEl) : '—',
+            when: v.when || ''
+        };
+
+        return `<tr>${cols.map(c => `<td>${cell[c]}</td>`).join('')}</tr>`;
+    }
+
+    function dropBox(cls) {
+        const d = document.createElement('div');
+        d.className = 'dd ' + cls;
+        const cloud = (typeof FILE_ICONS !== 'undefined') ? FILE_ICONS.cloud : '<svg viewBox="0 0 24 24"></svg>';
+        d.innerHTML = `<span class="dd-prompt">${cloud}<span>Перетащите или выберите файл</span></span>`;
+        return d;
+    }
+
+    const SPECS = {
+        chip: () => {
+            const mk = (size, close = 'without') => () => createChip({ type: 'off', close, size, state: 'default' });
+            const label = el => el.querySelector('span');
+            return [
+                { name: 'Large',  token: 'chip-l', when: 'Основной размер, заметные фильтры',
+                  make: mk('l'), text: label, iconMake: mk('l', 'with'), iconSel: '.chip-close' },
+                { name: 'Medium', token: 'chip-m', when: 'Плотные списки',
+                  make: mk('m'), text: label, iconMake: mk('m', 'with'), iconSel: '.chip-close' },
+                { name: 'Small',  token: 'chip-s', when: 'Вторичные теги',
+                  make: mk('s'), text: label, iconMake: mk('s', 'with'), iconSel: '.chip-close' }
+            ];
+        },
+        badge: () => {
+            const mk = (content, size) => () => createBadge({ style: 'default', theme: 'light', content, size });
+            const label = el => el.querySelector('span');
+            return [
+                { name: 'Large · Text', token: 'badge-l', when: 'Статусы рядом с заголовками и в карточках',
+                  hideWidth: true, make: mk('text', 'l'), text: label, iconSel: '.badge-icon' },
+                { name: 'Small · Text', token: 'badge-s', when: 'Плотные списки и таблицы',
+                  hideWidth: true, make: mk('text', 's'), text: label, iconSel: '.badge-icon' },
+                { name: 'Large · Icon', token: 'badge-l badge-only-icon', when: 'Счётчики и индикаторы',
+                  noGap: true, make: mk('icon', 'l'), text: null, iconSel: '.badge-icon' },
+                { name: 'Small · Icon', token: 'badge-s badge-only-icon', when: 'Компактные места',
+                  noGap: true, make: mk('icon', 's'), text: null, iconSel: '.badge-icon' }
+            ];
+        },
+        dragdrop: () => [
+            { name: 'Small', token: 'dd-s', when: 'Компактная строка загрузки',
+              make: () => dropBox('dd-s'), text: el => el.querySelector('.dd-prompt span'), iconSel: '.dd-prompt svg' },
+            { name: 'Medium', token: 'dd-m', when: 'Основная область загрузки',
+              make: () => dropBox('dd-m'), text: el => el.querySelector('.dd-prompt span'), iconSel: '.dd-prompt svg' }
+        ]
+    };
+
+    /* ---------- 4. Списки параметров (data-props) ---------- */
+
+    function switchControl(kind, withText) {
+        const label = document.createElement('label');
+        label.className = 'switch-control' + (withText ? ' with-text' : '');
+        const input = document.createElement('input');
+        input.type = kind === 'radio' ? 'radio' : 'checkbox';
+        input.checked = true;                       // чтобы галочка и точка были видны
+        const visual = document.createElement('span');
+        visual.className = { toggle: 'toggle-track', checkbox: 'checkbox-box', radio: 'radio-circle' }[kind];
+        if (kind === 'checkbox') visual.innerHTML = '<svg class="checkbox-icon" viewBox="0 0 24 24"></svg>';
+        if (kind === 'radio')    visual.innerHTML = '<svg class="radio-icon" viewBox="0 0 16 16"></svg>';
+        label.append(input, visual);
+        if (withText) {
+            const d = document.createElement('span');
+            d.className = 'switch-description';
+            d.innerHTML = '<span>Label</span><small>Дополнительная информация</small>';
+            label.append(d);
+        }
+        return label;
+    }
+
+    const PROPS = {
+        select: stage => {
+            const sel = createSelect({ state: 'expanded', filled: true });
+            stage.append(sel);
+
+            const field = sel.querySelector('.select-field');
+            const chip = sel.querySelector('.select-badge');
+            const menu = sel.querySelector('.select-menu');
+
+            return [
+                ['Высота поля', height(field)],
+                rowPad('Padding по бокам', field),
+                rowGap('Отступ между элементами', field),
+                ['Ширина обводки', '2.5 px'],
+                rowText('Текст', sel.querySelector('.select-value')),
+                rowSize('Иконки', sel.querySelector('.select-icon')),
+                ['Чипс «+N»', `высота ${height(chip)}`],
+                rowText('Текст чипса', chip),
+                ['Отступ списка от поля', px(getComputedStyle(menu).marginTop)]
+            ];
+        },
+
+        number: stage => {
+            const el = createNumber({ filled: true });
+            stage.append(el);
+            const btn = el.querySelector('.number-btn');
+
+            return [
+                ['Высота поля', height(el)],
+                rowPad('Padding по бокам', el),
+                rowGap('Отступ между элементами', el),
+                ['Ширина обводки', px(borderWidth(el))],
+                rowSize('Кнопка «+» и «−»', btn),
+                rowSize('Иконки «+» и «−»', btn.querySelector('svg')),
+                rowText('Текст', el.querySelector('.number-input'))
+            ];
+        },
+
+        switches: stage => {
+            const toggle = switchControl('toggle', true);
+            const checkbox = switchControl('checkbox', false);
+            const radio = switchControl('radio', false);
+            stage.append(toggle, checkbox, radio);
+
+            return [
+                rowSize('Toggle', toggle.querySelector('.toggle-track')),
+                rowSize('Checkbox', checkbox.querySelector('.checkbox-box')),
+                rowSize('Radiobutton', radio.querySelector('.radio-circle')),
+                rowSize('Иконка галочки', checkbox.querySelector('.checkbox-icon')),
+                rowSize('Иконка точки', radio.querySelector('.radio-icon')),
+                rowGap('Отступ между элементом и текстом', toggle),
+                rowText('Текст', toggle.querySelector('.switch-description > span')),
+                rowText('Дополнительный текст', toggle.querySelector('.switch-description small')),
+                rowGap('Отступ между текстами', toggle.querySelector('.switch-description'))
+            ];
+        },
+
+        menuitem: stage => {
+            const host = cloneOf('#miDemo');
+            if (!host) return [];
+            const wrap = document.querySelector('#miDemo').closest('.mi-wrap');
+            const root = wrap ? cloneOf('.mi-wrap') : host;
+            const mi = root.matches('.mi') ? root : root.querySelector('.mi');
+            const hint = mi.querySelector('.mi-hint');
+            if (hint) hint.style.display = 'block';       // подсказку замеряем, даже если она выключена
+            stage.append(root);
+
+            return [
+                ['Высота пункта', height(mi)],
+                rowPad('Padding по бокам', mi),
+                rowGap('Отступ между элементами', mi),
+                rowSize('Иконка слева', mi.querySelector('.mi-icon')),
+                rowSize('Иконка справа', mi.querySelector('.mi-caret')),
+                rowText('Текст', mi.querySelector('.mi-text')),
+                rowText('Дополнительный текст', hint)
+            ];
+        },
+
+        file: stage => {
+            const done = createFileItem({ state: 'uploaded' });
+            const busy = createFileItem({ state: 'uploading', progress: 30 });
+            stage.append(done, busy);
+
+            return [
+                ['Высота плашки', height(done)],
+                rowPad('Padding по бокам', done),
+                rowGap('Отступ между элементами', done),
+                rowSize('Иконка файла', done.querySelector('.file-icon')),
+                rowSize('Иконка закрытия', done.querySelector('.file-x svg')),
+                rowText('Имя файла', done.querySelector('.file-name')),
+                rowText('Процент загрузки', busy.querySelector('.file-percent')),
+                ['Высота полосы прогресса', height(busy.querySelector('.file-bar'))]
+            ];
+        },
+
+        input: stage => {
+            const el = cloneOf('#inputDemo');
+            if (!el) return [];
+            stage.append(el);
+
+            const box = el.querySelector('.field-box');
+            const input = el.querySelector('.field-input');
+            const bw = box ? borderWidth(box) : 0;
+            const bwInput = input ? borderWidth(input) : 0;
+
+            return [
+                box && ['Высота поля', height(box)],
+                box && rowPad('Padding по бокам', input && parseFloat(getComputedStyle(box).paddingLeft) ? box : input),
+                box && rowGap('Отступ между элементами', box),
+                (bw || bwInput) ? ['Ширина обводки', px(bw || bwInput)] : null,
+                input && rowText('Текст поля', input),
+                rowText('Подпись', el.querySelector('.field-label')),
+                rowText('Описание', el.querySelector('.field-desc')),
+                rowSize('Иконка у подписи', el.querySelector('.field-side-icon')),
+                rowSize('Иконка в поле', el.querySelector('.field-star'))
+            ];
+        },
+
+        textarea: stage => {
+            const el = cloneOf('#taDemo');
+            if (!el) return [];
+            const err = el.querySelector('.ta-error');
+            if (err) err.style.display = 'block';
+            stage.append(el);
+
+            const box = el.querySelector('.ta-box');
+            const tools = el.querySelector('.ta-toolbar');
+            const input = el.querySelector('.ta-input');
+
+            return [
+                box && ['Высота поля', height(box)],
+                box && ['Ширина обводки', px(borderWidth(box))],
+                input && rowPad('Padding текста по бокам', input),
+                tools && ['Высота тулбара', height(tools)],
+                tools && rowSize('Иконки тулбара', tools.querySelector('svg')),
+                tools && rowGap('Отступ между иконками', tools),
+                input && rowText('Текст', input),
+                rowText('Текст ошибки', err)
+            ];
+        }
+    };
+    
+
+    /* ---------- 5. Сборка таблиц ---------- */
+
+    function initSpecs() {
+        const bodies = document.querySelectorAll('[data-spec]');
+        const propBodies = document.querySelectorAll('[data-props]');
+        if (!bodies.length && !propBodies.length) return;
+
+        // Скрытая «сцена» нужна только для замеров
+        const stage = document.createElement('div');
+        stage.style.cssText = 'position:absolute;left:-9999px;top:0;width:600px;visibility:hidden;';
+        document.body.append(stage);
+
+        bodies.forEach(body => {
+            const make = SPECS[body.dataset.spec];
+            if (!make) return;
+
+            const cols = body.dataset.cols
+                ? body.dataset.cols.split(',').map(c => c.trim()).filter(c => COLS[c])
+                : DEFAULT_COLS;
+
+            const thead = body.closest('table')?.querySelector('thead');
+            if (thead) {
+                thead.innerHTML = '<tr>' + cols.map(c => `<th>${COLS[c].th}</th>`).join('') + '</tr>';
+            }
+
+            try {
+                body.innerHTML = make().map(v => specRow(v, stage, cols)).join('');
+            } catch (e) {
+                console.warn('Spec failed for', body.dataset.spec, e);
+            }
+        });
+
+        propBodies.forEach(body => {
+            const make = PROPS[body.dataset.props];
+            if (!make) return;
+            try {
+                body.innerHTML = make(stage)
+                    .filter(Boolean)
+                    .map(([label, value]) => `<tr><td><strong>${label}</strong></td><td>${value}</td></tr>`)
+                    .join('');
+            } catch (e) {
+                console.warn('Props failed for', body.dataset.props, e);
+            }
+        });
+
+        stage.remove();
+    }
+
+    /* ---------- Старт ---------- */
+
+    function start() {
+        document.querySelectorAll('[data-code-for]').forEach(initCodeBlock);
+        initSpecs();
+    }
+
+    // Шрифты влияют на ширину текста — ждём их загрузки
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(start);
+    else start();
 })();
