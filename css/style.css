@@ -3640,7 +3640,37 @@ select {
 .field-demo.st-error .field-desc {
   color: var(--red-90);
 }
+/* ==========================================
+   INPUT — SIZE M
+========================================== */
 
+.field-demo.field-m .field-input {
+  height: 36px;
+  border-width: 1.5px;
+  font-size: var(--body-s-size);
+  line-height: var(--body-s-line);
+  font-weight: var(--body-s-weight);
+}
+
+.field-demo.field-m .field-star {
+  width: 20px;
+  height: 20px;
+}
+
+/* Label */
+.field-demo.field-m .field-label {
+  font-size: var(--body-s-size);
+  line-height: var(--body-s-line);
+  font-weight: var(--body-s-weight);
+}
+
+/* Description */
+.field-demo.field-m .field-desc,
+.field-demo.field-m .field-description {
+  font-size: var(--body-s-size);
+  line-height: var(--body-s-line);
+  font-weight: var(--body-s-weight);
+}
 /* ==========================================
    TEXT AREA
    ========================================== */

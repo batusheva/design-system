@@ -685,6 +685,7 @@ if (badgePreview) {
     const demo = document.getElementById('inputDemo');
     const input = document.getElementById('demoInput');
     const stateSelect = document.getElementById('inputState');
+    const sizeSelect = document.getElementById('inputSize');
     const filledToggle = document.getElementById('inputFilledToggle');
     const labelToggle = document.getElementById('inputLabelToggle');
     const asteriskToggle = document.getElementById('inputAsteriskToggle');
@@ -697,6 +698,7 @@ if (badgePreview) {
     const STATES = ['st-hover', 'st-active', 'st-focus', 'st-disabled', 'st-success', 'st-error'];
     const CONTROLS = [
         stateSelect,
+        sizeSelect,
         filledToggle,
         labelToggle,
         asteriskToggle,
@@ -711,6 +713,8 @@ if (badgePreview) {
         input.value = filledToggle?.checked ? 'Text' : '';
 
         const state = stateSelect?.value || 'default';
+        const size = sizeSelect?.value || 'l';
+        demo.classList.toggle('field-m', size === 'm');
         if (state !== 'default') demo.classList.add(`st-${state}`);
 
         input.disabled = state === 'disabled';
