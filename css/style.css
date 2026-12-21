@@ -93,12 +93,12 @@
   /* Heading S */
   --heading-s-size: 24px;
   --heading-s-line: 28px;
-  --heading-s-weight: 600;
+  --heading-s-weight: 500;
 
   /* Heading XS */
   --heading-xs-size: 16px;
   --heading-xs-line: 22px;
-  --heading-xs-weight: 600;
+  --heading-xs-weight: 500;
 
   /* Caption M */
   --caption-m-size: 12px;
@@ -113,17 +113,17 @@
   /* Body L */
   --body-l-size: 20px;
   --body-l-line: 28px;
-  --body-l-weight: 500;
+  --body-l-weight: 400;
 
   /* Body M */
   --body-m-size: 16px;
   --body-m-line: 24px;
-  --body-m-weight: 500;
+  --body-m-weight: 400;
 
   /* Body S */
   --body-s-size: 14px;
   --body-s-line: 20px;
-  --body-s-weight: 500;
+  --body-s-weight: 400;
 
   --radius: 18px;
 }
@@ -3836,7 +3836,7 @@ select {
 }
 
 .select-field {
-  --sel-border: var(--neutral-35);
+  --sel-border: var(--neutral-20);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -3846,7 +3846,7 @@ select {
   border: 2.5px solid var(--sel-border);
   border-radius: 999px;
   background: var(--neutral-0);
-  color: var(--neutral-70);
+  color: var(--neutral-50);
   font-size: var(--heading-s-size);
   line-height: var(--heading-s-line);
   font-weight: var(--heading-s-weight);
@@ -3863,7 +3863,7 @@ select {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--neutral-70);
+  color: var(--neutral-50);
 }
 
 .select.is-filled .select-value { color: var(--neutral-100); }
@@ -3879,11 +3879,11 @@ select {
 
 /* States */
 .select:not(.is-disabled) .select-field:hover,
-.select.is-hover .select-field { --sel-border: var(--neutral-90); }
+.select.is-hover .select-field { --sel-border: var(--neutral-60); }
 
 .select-field:focus-visible,
 .select.is-focus .select-field {
-  --sel-border: var(--neutral-35);
+  --sel-border: var(--neutral-20);
   outline: 2px solid var(--secondary-90);
   outline-offset: 2px;
 }
@@ -5395,4 +5395,33 @@ html, body {
   background: transparent;
   border-color: transparent;
   color: var(--primary-60);
+}
+/* SELECT M */
+
+/* SELECT M */
+
+.select-m .select-field {
+    height: 36px;
+    border-width: 1.5px;
+    font-size: var(--body-s-size);
+    line-height: var(--body-s-line);
+    font-weight: var(--body-s-weight);
+}
+
+/* Иконки 20 × 20 px */
+.select-m .select-icon,
+.select-m .select-chevron {
+    width: 20px;
+    height: 20px;
+}
+
+.select-m .select-menu {
+    border: 1 px solid var(--neutral-35);
+}
+
+.select-m .select-option {
+    min-height: 36px;
+    font-size: var(--heading-xs-size);
+    line-height: var(--heading-xs-line);
+    font-weight: var(--heading-xs-weight);
 }
