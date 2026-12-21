@@ -710,7 +710,11 @@ if (badgePreview) {
 
     function update() {
         demo.classList.remove(...STATES);
-        input.value = filledToggle?.checked ? 'Text' : '';
+        const showAsterisk = asteriskToggle?.checked;
+input.value = filledToggle?.checked
+    ? `Text${showAsterisk ? ' *' : ''}`
+    : '';
+input.placeholder = `Text${showAsterisk ? ' *' : ''}`;
 
         const state = stateSelect?.value || 'default';
         const size = sizeSelect?.value || 'l';
@@ -721,8 +725,7 @@ if (badgePreview) {
 
         document.getElementById('inputLabelRow').style.display =
             labelToggle?.checked ? '' : 'none';
-        document.getElementById('inputAsterisk').style.display =
-            asteriskToggle?.checked ? '' : 'none';
+        
         document.getElementById('inputDescRow').style.display =
             descToggle?.checked ? '' : 'none';
         document.getElementById('inputStar').style.display =
@@ -881,19 +884,19 @@ const selectPreview = document.getElementById('selectPreview');
 
 if (selectPreview) {
     const selState = document.getElementById('selectState');
-    const selValue = document.getElementById('selectValue');
+    const selFilled = document.getElementById('selectFilled');
         const selSize = document.getElementById('selectSize');
 
     function updateSelectPreview() {
         selectPreview.innerHTML = '';
         selectPreview.append(createSelect({
     state: selState.value,
-    filled: selValue.value === 'filled',
+    filled: selFilled.checked,
     size: selSize.value
 }));
 
     }
-    [selState, selValue, selSize].forEach(c => c.addEventListener('change', updateSelectPreview));
+    [selState, selFilled, selSize].forEach(c => c.addEventListener('change', updateSelectPreview));
     updateSelectPreview();
 
     const matrix = document.getElementById('selectMatrix');
@@ -2155,27 +2158,61 @@ if (buttonCode && typeof demoButton !== 'undefined' && demoButton) {
         },
 
         input: stage => {
-            const el = cloneOf('#inputDemo');
-            if (!el) return [];
-            stage.append(el);
+    const large = cloneOf('#inputDemo');
+    const medium = cloneOf('#inputDemo');
 
-            const box = el.querySelector('.field-box');
-            const input = el.querySelector('.field-input');
-            const bw = box ? borderWidth(box) : 0;
-            const bwInput = input ? borderWidth(input) : 0;
+    if (!large || !medium) return [];
 
-            return [
-                box && ['Высота поля', height(box)],
-                box && rowPad('Padding по бокам', input && parseFloat(getComputedStyle(box).paddingLeft) ? box : input),
-                box && rowGap('Отступ между элементами', box),
-                (bw || bwInput) ? ['Ширина обводки', px(bw || bwInput)] : null,
-                input && rowText('Текст поля', input),
-                rowText('Подпись', el.querySelector('.field-label')),
-                rowText('Описание', el.querySelector('.field-desc')),
-                rowSize('Иконка у подписи', el.querySelector('.field-side-icon')),
-                rowSize('Иконка в поле', el.querySelector('.field-star'))
-            ];
-        },
+    large.classList.remove('field-m');
+    medium.classList.add('field-m');
+
+    stage.append(large, medium);
+
+    const measure = el => {
+        const box = el.querySelector('.field-box');
+        const input = el.querySelector('.field-input');
+        const bw = box ? borderWidth(box) : 0;
+        const bwInput = input ? borderWidth(input) : 0;
+
+        return [
+            box && ['Высота поля', height(box)],
+            box && rowPad(
+                'Padding по бокам',
+                input && parseFloat(getComputedStyle(box).paddingLeft)
+                    ? box
+                    : input
+            ),
+            box && rowGap('Отступ между элементами', box),
+            (bw || bwInput)
+                ? ['Ширина обводки', px(bw || bwInput)]
+                : null,
+            input && rowText('Текст поля', input),
+            rowText('Подпись', el.querySelector('.field-label')),
+            rowText('Описание', el.querySelector('.field-desc')),
+            rowSize(
+                'Иконка у подписи',
+                el.querySelector('.field-side-icon')
+            ),
+            rowSize(
+                'Иконка в поле',
+                el.querySelector('.field-star')
+            )
+        ];
+    };
+
+    const largeRows = measure(large);
+    const mediumRows = measure(medium);
+
+    return largeRows.map((row, index) => {
+        if (!row) return null;
+
+        return [
+            row[0],
+            row[1],
+            mediumRows[index]?.[1] || '—'
+        ];
+    });
+},
 
         textarea: stage => {
             const el = cloneOf('#taDemo');
@@ -2235,17 +2272,39 @@ if (buttonCode && typeof demoButton !== 'undefined' && demoButton) {
         });
 
         propBodies.forEach(body => {
-            const make = PROPS[body.dataset.props];
-            if (!make) return;
-            try {
-                body.innerHTML = make(stage)
-                    .filter(Boolean)
-                    .map(([label, value]) => `<tr><td><strong>${label}</strong></td><td>${value}</td></tr>`)
-                    .join('');
-            } catch (e) {
-                console.warn('Props failed for', body.dataset.props, e);
-            }
-        });
+    const make = PROPS[body.dataset.props];
+    if (!make) return;
+
+    try {
+        body.innerHTML = make(stage)
+            .filter(Boolean)
+            .map(row => {
+                if (body.dataset.props === 'input') {
+                    const [label, large, medium] = row;
+
+                    return `
+                        <tr>
+                            <td><strong>${label}</strong></td>
+                            <td>${large}</td>
+                            <td>${medium}</td>
+                        </tr>
+                    `;
+                }
+
+                const [label, value] = row;
+
+                return `
+                    <tr>
+                        <td><strong>${label}</strong></td>
+                        <td>${value}</td>
+                    </tr>
+                `;
+            })
+            .join('');
+    } catch (e) {
+        console.warn('Props failed for', body.dataset.props, e);
+    }
+});
 
         stage.remove();
     }
