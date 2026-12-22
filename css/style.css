@@ -5276,6 +5276,9 @@ html, body {
 .preview:has(.file-demo) {
   max-width: min(100%, 560px);
 }
+.preview:has(.upload-block) {
+  max-width: min(100%, 560px);
+}
 .controls {
   flex: 1 1 260px;           /* рядом — узкая колонка, внизу — на всю ширину */
   min-width: 0;
@@ -5515,4 +5518,10 @@ html, body {
     font-size: var(--heading-xs-size);
     line-height: var(--heading-xs-line);
     font-weight: var(--heading-xs-weight);
+}
+.icons-spec-title {
+  margin: 0 12px 8px;
+}
+.upload-code-section {
+  padding-top: 24px;
 }
