@@ -3738,7 +3738,7 @@ select:hover {
 }
 
 .ta-box {
-  border: 1.5px solid var(--neutral-30);
+  border: 2.5px solid var(--neutral-30);
   border-radius: 16px;
   background: var(--neutral-0);
   overflow: hidden;
@@ -5491,7 +5491,6 @@ html, body {
   border-color: transparent;
   color: var(--primary-60);
 }
-/* SELECT M */
 
 /* SELECT M */
 
@@ -5526,3 +5525,47 @@ html, body {
 .upload-code-section {
   padding-top: 24px;
 }
+
+/* Нативный select остаётся в DOM, но не виден */
+.native-select-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Список в панели настроек: на всю ширину и поверх контента */
+.select.select-control {
+  width: 100%;
+  max-width: none;
+}
+
+.select-control .select-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  max-height: 290px;
+  overflow-y: auto;
+  margin-top: 4px;
+  padding: 6px;
+  border: 1px solid var(--neutral-25);
+  border-radius: 12px;
+  scrollbar-width: thin;
+}
+
+/* Без иконок: только текст пункта */
+.select-control .select-option {
+  height: auto;
+  min-height: 36px;
+  padding: 0 12px;
+}
+
+.select-control .select-option.is-active-option { background: var(--primary-30); }
+.select-control .select-option.is-selected { background: var(--primary-30); color: var(--primary-90); }
+
+/* Значение в поле — основным цветом, как заполненное */
+.select-control .select-value { color: var(--neutral-100); }
