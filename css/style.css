@@ -1593,7 +1593,7 @@ select {
   border-radius: 999px;
   padding: 0 36px 0 11px;
   background-color: var(--neutral-0);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M6 9l6 6 6-6' stroke='%237066DC' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M6 9l6 6 6-6' stroke='%23989BB6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 14px center;
   appearance: none;
@@ -1602,7 +1602,17 @@ select {
   font-size: 12px;
   outline: none;
 }
+/* Select controls — Hover */
+select:hover {
+  border-color: var(--neutral-60);
+}
 
+/* Select controls — Active */
+.controls select:focus {
+  border-color: var(--primary-90);
+  outline: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M6 9l6 6 6-6' stroke='%237066DC' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
 .check-row {
   display: grid;
   grid-template-columns: 95px minmax(0, 1fr);
@@ -3948,7 +3958,14 @@ select {
 
 .select.is-active .select-field,
 .select.is-expanded .select-field { --sel-border: var(--primary-90); }
+.select.is-active .select-chevron,
+.select.is-expanded .select-chevron {
+  color: var(--primary-90);
+}
 
+.select.is-hover .select-chevron {
+  color: var(--primary-70);
+}
 .select.is-error .select-field { --sel-border: var(--red-100); }
 
 .select.is-disabled .select-field {
