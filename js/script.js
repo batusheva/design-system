@@ -331,12 +331,14 @@ const switchPreview = document.getElementById('switchPreview');
 const switchType = document.getElementById('switchType');
 const switchState = document.getElementById('switchState');
 const switchLabel = document.getElementById('switchLabel');
+const switchSize = document.getElementById('switchSize');
 
 if (
     switchPreview &&
     switchType &&
     switchState &&
-    switchLabel
+    switchLabel &&
+    switchSize
 ) {
     // SVG галочки из иконки пользователя
     const CHECK_ICON = `
@@ -363,6 +365,7 @@ if (
         const type = switchType.value;
         const state = switchState.value;
         const labelType = switchLabel.value;
+        const size = switchSize.value;
 
         // Очищаем предыдущий предпросмотр
         switchPreview.innerHTML = '';
@@ -372,6 +375,7 @@ if (
 
         const label = document.createElement('label');
         label.className = 'switch-control';
+        label.classList.add(`size-${size}`);
 
         // Тип компонента
         label.classList.add(type);
@@ -459,9 +463,10 @@ if (
 
     // Обновление при изменении настроек
     [
-        switchType,
-        switchState,
-        switchLabel
+    switchType,
+    switchState,
+    switchLabel,
+    switchSize
     ].forEach(control => {
         control.addEventListener('change', updateSwitchPreview);
     });
