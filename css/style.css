@@ -5232,6 +5232,9 @@ html, body {
 .preview.drag-drop {
   max-width: min(100%, 560px);
 }
+.preview:has(.file-demo) {
+  max-width: min(100%, 560px);
+}
 .controls {
   flex: 1 1 260px;           /* рядом — узкая колонка, внизу — на всю ширину */
   min-width: 0;
@@ -5301,6 +5304,7 @@ html, body {
 .home-card:hover .dd-mini { background: var(--primary-40); }
 
 /* File */
+
 .home-vis .file-item {
   max-width: 260px;
   height: 40px;
