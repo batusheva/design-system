@@ -786,7 +786,7 @@ const SEL_ICONS = {
 
 const SELECT_OPTIONS = ['Option 1', 'Option 2', 'Option 3', 'Option 4'];
 
-function createSelect({ state = 'default', filled = false, size = 'l' } = {}) {
+function createSelect({ state = 'default', filled = false, size = 'm' } = {}) {
     const selected = new Set(filled ? SELECT_OPTIONS.map((_, i) => i) : []);
 
     const root = document.createElement('div');
@@ -935,9 +935,10 @@ const NUM_ICONS = {
     plus: '<svg viewBox="808 0 24 24" fill="none"><path d="M820.75 11.25V5C820.75 4.80109 820.671 4.61032 820.53 4.46967C820.39 4.32902 820.199 4.25 820 4.25C819.801 4.25 819.61 4.32902 819.47 4.46967C819.329 4.61032 819.25 4.80109 819.25 5V11.25H813C812.801 11.25 812.61 11.329 812.47 11.4697C812.329 11.6103 812.25 11.8011 812.25 12C812.25 12.1989 812.329 12.3897 812.47 12.5303C812.61 12.671 812.801 12.75 813 12.75H819.25V19C819.253 19.1981 819.332 19.3874 819.473 19.5275C819.613 19.6676 819.802 19.7474 820 19.75C820.199 19.75 820.39 19.671 820.53 19.5303C820.671 19.3897 820.75 19.1989 820.75 19V12.75H827C827.199 12.75 827.39 12.671 827.53 12.5303C827.671 12.3897 827.75 12.1989 827.75 12C827.747 11.8019 827.668 11.6126 827.527 11.4725C827.387 11.3324 827.198 11.2526 827 11.25H820.75Z" fill="currentColor"></path></svg>'
 };
 
-function createNumber({ state = 'default', filled = false, min = 0, max = 99, step = 1 } = {}) {
+function createNumber({ state = 'default', filled = false, size = 'l', min = 0, max = 99, step = 1 } = {}) {
     const root = document.createElement('div');
     root.className = 'number-field';
+    if (size === 'm') root.classList.add('number-m');
     if (['hover', 'focus', 'active', 'disabled'].includes(state)) root.classList.add(`is-${state}`);
     const disabled = state === 'disabled';
 
@@ -991,12 +992,17 @@ const numberPreview = document.getElementById('numberPreview');
 if (numberPreview) {
     const numState = document.getElementById('numberState');
     const numValue = document.getElementById('numberValue');
+    const numSize = document.getElementById('numberSize');
 
     function updateNumberPreview() {
         numberPreview.innerHTML = '';
-        numberPreview.append(createNumber({ state: numState.value, filled: numValue.value === 'filled' }));
+        numberPreview.append(createNumber({
+  state: numState.value,
+  filled: numValue.value === 'filled',
+  size: numSize?.value || 'l'
+}));
     }
-    [numState, numValue].forEach(c => c.addEventListener('change', updateNumberPreview));
+    [numState, numValue, numSize].forEach(c => c?.addEventListener('change', updateNumberPreview));
     updateNumberPreview();
 
     const matrix = document.getElementById('numberMatrix');

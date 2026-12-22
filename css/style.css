@@ -1602,9 +1602,10 @@ select {
 }
 
 .check-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: 95px minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
+  gap: 12px;
   font-size: 12px;
   color: var(--neutral-40);
 }
@@ -2075,6 +2076,9 @@ select {
   align-items: flex-start;
   gap: 15px;
   margin-bottom: 14px;
+}
+.type-category-heading > div:first-child {
+  margin-left: 12px;
 }
 
 .type-category-heading h3 {
@@ -3563,7 +3567,7 @@ select {
 .field-input {
   width: 100%;
   height: 52px;
-  border: 2.5px solid var(--neutral-30);
+  border: 1.5px solid var(--neutral-30);
   border-radius: 30px;
   background: var(--neutral-0);
   padding: 0 44px 0 18px;
@@ -3699,7 +3703,7 @@ select {
 }
 
 .ta-box {
-  border: 2.5px solid var(--neutral-30);
+  border: 1.5px solid var(--neutral-30);
   border-radius: 16px;
   background: var(--neutral-0);
   overflow: hidden;
@@ -3827,7 +3831,7 @@ select {
 }
 
 .ta-input {
-  font-size: var(--body-l-size);
+  font-size: var(--body-M-size);
   min-height: 112px;
 }
 
@@ -3972,7 +3976,7 @@ select {
 .select-check svg { display: none; width: 12px; height: 12px; color: var(--primary-90); }
 .select-option.is-selected .select-check svg { display: block; }
 .select-field {
-    --sel-border-width: 2.5px;
+    --sel-border-width: 1.5px;
     border: var(--sel-border-width) solid var(--sel-border);
 }
 /* =========================================
@@ -3989,7 +3993,7 @@ select {
   max-width: 360px;
   height: 52px;
   padding: 0 12px;
-  border: 2.5px solid var(--num-border);
+ border: 1.5px solid var(--num-border);
   border-radius: 999px;
   background: var(--neutral-0);
   font-family: var(--font-family);
@@ -4067,6 +4071,18 @@ select {
 .number-field.is-disabled .number-input::placeholder {
   color: var(--neutral-30);
 }
+
+.number-field.number-m {
+  height: 36px;
+}
+/* SIZE M */
+
+.number-field.number-m .number-input {
+  font-size: var(--heading-xs-size);
+  line-height: var(--heading-xs-line);
+  font-weight: var(--heading-xs-weight);
+}
+
 /* Матрицы */
 .component-matrix.select-matrix { grid-template-columns: 120px repeat(2, minmax(280px, 1fr)); }
 .component-matrix.number-matrix { grid-template-columns: 120px repeat(2, minmax(260px, 1fr)); }
