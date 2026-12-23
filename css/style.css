@@ -3738,7 +3738,7 @@ select:hover {
 }
 
 .ta-box {
-  border: 2.5px solid var(--neutral-30);
+  border: 1.5px solid var(--neutral-30);
   border-radius: 16px;
   background: var(--neutral-0);
   overflow: hidden;
@@ -4380,7 +4380,7 @@ select:hover {
 .textarea-mini {
   width: 160px;
   height: 58px;
-  border: 2px solid var(--neutral-30);
+  border: 2ch solid var(--neutral-30);
   border-radius: 12px;
   background: var(--neutral-0);
   display: inline-block;
