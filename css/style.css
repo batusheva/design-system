@@ -3602,7 +3602,7 @@ select:hover {
 .field-input {
   width: 100%;
   height: 52px;
-  border: 1.5px solid var(--neutral-30);
+  border: 1.5px solid var(--neutral-20);
   border-radius: 30px;
   background: var(--neutral-0);
   padding: 0 44px 0 18px;
@@ -4026,7 +4026,7 @@ select:hover {
 ========================================= */
 
 .number-field {
-  --num-border: var(--neutral-35);
+  --num-border: var(--neutral-20);
   display: flex;
   align-items: center;
   gap: 8px;
