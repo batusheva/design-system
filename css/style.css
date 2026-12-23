@@ -2667,42 +2667,44 @@ select:hover {
   gap: 32px;
   align-items: center;
   padding: 0 0 30px;
+  font-family: var(--font-family);
 }
 
 .home-hero-title {
   font-size: var(--heading-xl-size);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  line-height: var(--heading-xl-line);
   font-weight: var(--heading-xl-weight);
   color: var(--neutral-90);
   margin: 16px 0 20px;
 }
 
-.home-hero-title span {
-  display: block;
-  color: var(--primary-90);
-}
-
+/* была несуществующая переменная --heading-xs-line-height */
 .home-hero-copy {
-  font-size: 15px;
-  line-height: 1.8;
+  font-size: var(--body-m-size);
+  line-height: var(--body-m-line);
+  font-weight: var(--body-m-weight);
   color: var(--neutral-40);
   max-width: 520px;
   margin: 0 0 26px;
+}
+
+.home-hero-note {
+  margin-top: 22px;
+  font-size: var(--caption-s-size);
+  line-height: var(--caption-s-line);
+  font-weight: var(--caption-s-weight);
+  text-transform: uppercase;
+  color: var(--neutral-35);
+}
+.home-hero-title span {
+  display: block;
+  color: var(--primary-90);
 }
 
 .home-hero-actions {
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
-}
-
-.home-hero-note {
-  margin-top: 22px;
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--neutral-35);
 }
 
 .home-art {
@@ -2774,23 +2776,48 @@ select:hover {
 }
 
 .home-card h3 {
-  font-size: 24px;
-  letter-spacing: -0.01em;
-  font-weight: 600;
+  font-size: var(--heading-s-size);
+  line-height: var(--heading-s-line);
+  font-weight: var(--heading-s-weight);
   color: var(--neutral-90);
   margin: 10px 0 8px;
   transition: color .2s ease;
 }
 
-.home-card:hover h3 {
-  color: var(--primary-90);
-}
-
 .home-card p {
-  font-size: 13px;
-  line-height: 1.7;
+  font-size: var(--body-s-size);
+  line-height: var(--body-s-line);
+  font-weight: var(--body-s-weight);
   color: var(--neutral-40);
   margin: 0;
+}
+
+.home-card-arrow {
+  align-self: flex-end;
+  color: var(--primary-90);
+  font-size: var(--body-l-size);
+  line-height: var(--body-l-line);
+  transition: transform .2s ease;
+}
+
+.home-type-sample {
+  font-size: var(--heading-l-size);
+  line-height: var(--heading-l-line);
+  font-weight: var(--heading-l-weight);
+  color: var(--primary-90);
+  margin-top: 16px;
+}
+
+.home-icons-row span {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: var(--primary-30);
+  color: var(--primary-90);
+  font-size: var(--body-l-size);
+  transition: transform .18s ease, background .18s ease;
 }
 
 .home-card-arrow {
@@ -2827,12 +2854,7 @@ select:hover {
 .home-card:hover .home-swatches i:nth-child(5) { transition-delay: .12s; }
 .home-card:hover .home-swatches i:nth-child(6) { transition-delay: .15s; }
 
-.home-type-sample {
-  font-size: 42px;
-  letter-spacing: -0.06em;
-  color: var(--primary-90);
-  margin-top: 16px;
-}
+
 
 .home-demo {
   display: flex;
@@ -2851,18 +2873,6 @@ select:hover {
   margin-top: 18px;
 }
 
-.home-icons-row span {
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  border-radius: 13px;
-  background: var(--primary-30);
-  color: var(--primary-90);
-  font-size: 19px;
-  transition: transform .18s ease, background .18s ease;
-}
-
 .home-card:hover .home-icons-row span {
   transform: translateY(-4px);
   background: var(--primary-40);
@@ -2876,15 +2886,16 @@ select:hover {
 .home-cta h2 {
   font-size: var(--heading-xl-size);
   line-height: var(--heading-xl-line);
-  letter-spacing: -0.02em;
+  font-weight: var(--heading-xl-weight);
   color: var(--neutral-90);
   margin: 14px 0;
 }
 
 .home-cta p {
-  font-size: 13px;
+  font-size: var(--body-m-size);
+  line-height: var(--body-m-line);
+  font-weight: var(--body-m-weight);
   color: var(--neutral-40);
-  line-height: 1.8;
   max-width: 480px;
   margin: 0 auto 24px;
 }
@@ -2919,8 +2930,9 @@ select:hover {
 }
 
 .banner-authors-label {
-  font-size: 10px;
-  letter-spacing: .16em;
+  font-size: var(--caption-s-size);
+  line-height: var(--caption-s-line);
+  font-weight: var(--caption-s-weight);
   text-transform: uppercase;
   color: var(--neutral-0);
   opacity: .75;
@@ -2929,7 +2941,7 @@ select:hover {
 .banner-authors-names {
   font-size: var(--heading-m-size);
   line-height: var(--heading-m-line);
-  font-weight: 500;
+  font-weight: var(--heading-m-weight);
   color: var(--neutral-0);
 }
 
@@ -3935,7 +3947,7 @@ select:hover {
   color: var(--neutral-50);
 }
 
-.select.is-filled .select-value { color: var(--neutral-100); }
+.select.is-filled .select-value { color: var(--neutral-90); }
 .select.is-filled .select-icon  { color: var(--neutral-80); }
 
 .select-badge { flex-shrink: 0; margin-right: -6px; }
@@ -5320,11 +5332,13 @@ html, body {
   height: 28px;
   padding: 0 10px;
   border-radius: 8px;
-  font-size: 12px;
-  font-weight: 500;
+  font-size: var(--caption-m-size);
+  line-height: var(--caption-m-line);
+  font-weight: var(--caption-m-weight);
   color: var(--neutral-70);
   transition: background .18s ease, color .18s ease;
 }
+
 .menu-mini-row.is-selected { color: var(--primary-90); background: var(--primary-30); }
 .home-card:hover .menu-mini-row:nth-child(2) { background: var(--neutral-20); }
 
@@ -5337,15 +5351,17 @@ html, body {
   padding: 0 20px;
   box-sizing: border-box;
   border-radius: 999px;
-  /* border: 1.5px dashed var(--neutral-20); */
-  background: var(--neutral-10);
-  font-size: 12px;
-  font-weight: 500;
+  border: 1.5px dashed var(--primary-70);
+  background: var(--primary-40);
+  font-size: var(--caption-m-size);
+  line-height: var(--caption-m-line);
+  font-weight: var(--caption-m-weight);
   color: var(--neutral-60);
   transition: background .18s ease;
 }
+
+.dd-mini b { font-weight: var(--caption-m-weight); color: var(--primary-90); }
 .dd-mini svg { width: 20px; height: 20px; flex-shrink: 0; }
-.dd-mini b { font-weight: 500; color: var(--primary-90); }
 .home-card:hover .dd-mini { background: var(--primary-40); }
 
 /* File */
@@ -5568,4 +5584,4 @@ html, body {
 .select-control .select-option.is-selected { background: var(--primary-30); color: var(--primary-90); }
 
 /* Значение в поле — основным цветом, как заполненное */
-.select-control .select-value { color: var(--neutral-100); }
+.select-control .select-value { color: var(--neutral-90); }
