@@ -1388,12 +1388,12 @@ p {
 }
 
 /* States */
-.demo-button.state-hover {
+.demo-button:is(.state-hover, :hover:not(:disabled)) {
   background: var(--primary-70);
   transform: translateY(-2px);
 }
 
-.demo-button.state-active {
+.demo-button:is(.state-active, :active:not(:disabled)) {
   background: var(--primary-100);
   transform: scale(.97);
 }
@@ -1445,42 +1445,32 @@ p {
 
   padding: 8px 17px;
 }
-
-/* Outline style */
+/* OUTLINE */
 .demo-button.style-outline {
-    background: transparent;
-    border: var(--button-border-width) solid var(--primary-90);
-    color: var(--primary-90);
-    box-shadow: none;
+  background: transparent;
+  border: var(--button-border-width) solid var(--primary-90);
+  color: var(--primary-90);
+  box-shadow: none;
 }
 
-/* Hover */
-.demo-button.style-outline.state-hover {
-    background: transparent;
-    color: var(--primary-70);
-    border-color: var(--primary-70);
+.demo-button.style-outline:is(.state-hover, :hover:not(:disabled)) {
+  background: transparent;
+  color: var(--primary-70);
+  border-color: var(--primary-70);
 }
 
-/* Active */
-.demo-button.style-outline.state-active {
-    background: transparent;
-    color: var(--primary-100);
-    border-color: var(--primary-100);
+.demo-button.style-outline:is(.state-active, :active:not(:disabled)) {
+  background: transparent;
+  color: var(--primary-100);
+  border-color: var(--primary-100);
 }
 
-/* Disabled */
-.demo-button.style-outline.state-disabled {
-    background: transparent;
-    color: var(--primary-50);
-    border-color: var(--primary-50);
+.demo-button.style-outline:is(.state-disabled, :disabled) {
+  background: transparent;
+  color: var(--primary-50);
+  border-color: var(--primary-50);
 }
 
-.demo-button.style-outline.state-focus {
-  
-    background: transparent;
-    color: var(--primary-100);
-    border-color: var(--secondary-90);
-}
 /* SECONDARY */
 .demo-button.style-secondary {
   background: var(--secondary-90);
@@ -1488,15 +1478,15 @@ p {
   box-shadow: 0 5px 12px rgba(182, 106, 210, .15);
 }
 
-.demo-button.style-secondary.state-hover {
+.demo-button.style-secondary:is(.state-hover, :hover:not(:disabled)) {
   background: var(--secondary-80);
 }
 
-.demo-button.style-secondary.state-active {
+.demo-button.style-secondary:is(.state-active, :active:not(:disabled)) {
   background: var(--secondary-100);
 }
 
-.demo-button.style-secondary.state-disabled {
+.demo-button.style-secondary:is(.state-disabled, :disabled) {
   background: var(--secondary-20);
   color: var(--neutral-0);
   box-shadow: none;
@@ -1509,15 +1499,15 @@ p {
   box-shadow: 0 5px 12px rgba(37, 40, 62, .15);
 }
 
-.demo-button.style-accent.state-hover {
+.demo-button.style-accent:is(.state-hover, :hover:not(:disabled)) {
   background: var(--neutral-80);
 }
 
-.demo-button.style-accent.state-active {
+.demo-button.style-accent:is(.state-active, :active:not(:disabled)) {
   background: var(--neutral-100);
 }
 
-.demo-button.style-accent.state-disabled {
+.demo-button.style-accent:is(.state-disabled, :disabled) {
   background: var(--neutral-30);
   color: var(--neutral-0);
   box-shadow: none;
@@ -1531,34 +1521,44 @@ p {
   box-shadow: none;
 }
 
-.demo-button.style-link.state-hover {
+.demo-button.style-link:is(.state-hover, :hover:not(:disabled)) {
   background: transparent;
   color: var(--neutral-60);
 }
 
-.demo-button.style-link.state-active {
+.demo-button.style-link:is(.state-active, :active:not(:disabled)) {
   background: transparent;
   color: var(--neutral-90);
 }
 
-.demo-button.style-link.state-disabled {
+.demo-button.style-link:is(.state-disabled, :disabled) {
   background: transparent;
   color: var(--neutral-25);
   box-shadow: none;
 }
 
-/* FOCUS — общий стиль для всех вариантов */
-.demo-button.state-focus {
+/* FOCUS: единый стиль для всех вариантов (должен быть в конце файла) */
+.demo-button:is(.state-focus, :focus-visible) {
   outline: none;
   box-shadow:
     0 0 0 var(--button-focus-width) var(--neutral-0),
     0 0 0 calc(var(--button-focus-width) * 2) var(--secondary-90);
 }
 
-/* Для Link оставляем прозрачный фон */
-.demo-button.style-link.state-focus {
+.demo-button.style-outline:is(.state-focus, :focus-visible) {
+  background: transparent;
+  color: var(--primary-100);
+  border-color: var(--secondary-90);
+}
+
+.demo-button.style-link:is(.state-focus, :focus-visible) {
   background: transparent;
   color: var(--neutral-40);
+}
+
+/* Кнопки в галерее состояний только показывают состояние, они не реагируют на мышь */
+.state-item .demo-button {
+  pointer-events: none;
 }
 
 .preview-caption {
@@ -3738,7 +3738,7 @@ select:hover {
 }
 
 .ta-box {
-  border: 1.5px solid var(--neutral-30);
+  border: 2.5px solid var(--neutral-30);
   border-radius: 16px;
   background: var(--neutral-0);
   overflow: hidden;
@@ -5491,7 +5491,6 @@ html, body {
   border-color: transparent;
   color: var(--primary-60);
 }
-/* SELECT M */
 
 /* SELECT M */
 
@@ -5526,3 +5525,47 @@ html, body {
 .upload-code-section {
   padding-top: 24px;
 }
+
+/* Нативный select остаётся в DOM, но не виден */
+.native-select-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Список в панели настроек: на всю ширину и поверх контента */
+.select.select-control {
+  width: 100%;
+  max-width: none;
+}
+
+.select-control .select-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  max-height: 290px;
+  overflow-y: auto;
+  margin-top: 4px;
+  padding: 6px;
+  border: 1px solid var(--neutral-25);
+  border-radius: 12px;
+  scrollbar-width: thin;
+}
+
+/* Без иконок: только текст пункта */
+.select-control .select-option {
+  height: auto;
+  min-height: 36px;
+  padding: 0 12px;
+}
+
+.select-control .select-option.is-active-option { background: var(--primary-30); }
+.select-control .select-option.is-selected { background: var(--primary-30); color: var(--primary-90); }
+
+/* Значение в поле — основным цветом, как заполненное */
+.select-control .select-value { color: var(--neutral-100); }

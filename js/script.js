@@ -1740,16 +1740,10 @@ if (buttonCode && typeof demoButton !== 'undefined' && demoButton) {
             const r = b.getBoundingClientRect();
             const cs = getComputedStyle(b);
             const svg = b.querySelector('svg');
-            const sr = svg ? svg.getBoundingClientRect() : { width: 0, height: 0 };
-            const pt = num(cs.paddingTop), pr = num(cs.paddingRight);
             const radius = parseFloat(cs.borderTopLeftRadius);
-            const round = radius >= r.width / 2 - 0.5;
             return `<tr>
                 <td><strong>${name}</strong><br><span class="token">${cls}</span></td>
                 <td>${num(r.width)} × ${num(r.height)} px</td>
-                <td>${num(sr.width)} × ${num(sr.height)} px</td>
-                <td>${pt} × ${pr}</td>
-                <td>${round ? 'Круг' : num(radius) + ' px'}</td>
                 <td>${when}</td>
             </tr>`;
         }).join('');
@@ -2095,20 +2089,35 @@ if (buttonCode && typeof demoButton !== 'undefined' && demoButton) {
             ];
         },
 
+                // Number: размеры L (по умолчанию) и M (класс number-m).
+        // Строка: [параметр, значение L, значение M]
         number: stage => {
-            const el = createNumber({ filled: true });
-            stage.append(el);
-            const btn = el.querySelector('.number-btn');
+            const build = cls => {
+                const el = createNumber({ filled: true });
+                if (cls) el.classList.add(cls);
+                stage.append(el);
+                const btn = el.querySelector('.number-btn');
+                return [
+                    ['Высота поля', height(el)],
+                    rowPad('Padding по бокам', el),
+                    rowGap('Отступ между элементами', el),
+                    ['Ширина обводки', px(borderWidth(el))],
+                    rowSize('Кнопка «+» и «−»', btn),
+                    rowSize('Иконки «+» и «−»', btn.querySelector('svg')),
+                    rowText('Текст', el.querySelector('.number-input'))
+                ];
+            };
 
-            return [
-                ['Высота поля', height(el)],
-                rowPad('Padding по бокам', el),
-                rowGap('Отступ между элементами', el),
-                ['Ширина обводки', px(borderWidth(el))],
-                rowSize('Кнопка «+» и «−»', btn),
-                rowSize('Иконки «+» и «−»', btn.querySelector('svg')),
-                rowText('Текст', el.querySelector('.number-input'))
-            ];
+            const L = build('');
+            const M = build('number-m');
+
+            // Склеиваем по строкам: пропускаем строку, если её нет в обоих размерах
+            return L.map((row, i) => {
+                const m = M[i];
+                if (!row && !m) return null;
+                const label = (row || m)[0];
+                return [label, row ? row[1] : '—', m ? m[1] : '—'];
+            });
         },
 
         switches: stage => {
@@ -2237,8 +2246,8 @@ if (buttonCode && typeof demoButton !== 'undefined' && demoButton) {
             const input = el.querySelector('.ta-input');
 
             return [
-                box && ['Высота поля', height(box)],
-                box && ['Ширина обводки', px(borderWidth(box))],
+                box && ['Высота поля', '160px'],
+                box && ['Ширина обводки', '2.5px'],
                 input && rowPad('Padding текста по бокам', input),
                 tools && ['Высота тулбара', height(tools)],
                 tools && rowSize('Иконки тулбара', tools.querySelector('svg')),
@@ -2290,7 +2299,7 @@ if (buttonCode && typeof demoButton !== 'undefined' && demoButton) {
         body.innerHTML = make(stage)
             .filter(Boolean)
             .map(row => {
-                if (body.dataset.props === 'input') {
+                if (['input', 'number'].includes(body.dataset.props))  {
                     const [label, large, medium] = row;
 
                     return `
@@ -2329,5 +2338,162 @@ if (buttonCode && typeof demoButton !== 'undefined' && demoButton) {
 
     // Шрифты влияют на ширину текста — ждём их загрузки
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(start);
+    else start();
+})();
+
+/* =========================================
+   CONTROLS: свой выпадающий список вместо нативного <select>
+   Работает на всех страницах с playground.
+   Нативный <select> остаётся в DOM (скрыт), поэтому весь старый код,
+   который читает select.value и слушает 'change', продолжает работать.
+   Добавить в КОНЕЦ script.js.
+========================================= */
+
+(function () {
+
+    const CHEVRONS = (typeof SEL_ICONS !== 'undefined')
+        ? SEL_ICONS.down + SEL_ICONS.up
+        : '<svg class="select-chevron down" viewBox="0 0 24 24" fill="none"><path d="M7 10l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+          '<svg class="select-chevron up" viewBox="0 0 24 24" fill="none"><path d="M7 14l5-5 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+    const openMenus = new Set();
+
+    function closeAll(except) {
+        openMenus.forEach(api => { if (api !== except) api.close(); });
+    }
+
+    document.addEventListener('click', e => {
+        openMenus.forEach(api => { if (!api.root.contains(e.target)) api.close(); });
+    });
+
+    function enhance(native) {
+        if (native.dataset.enhanced) return;
+        native.dataset.enhanced = '1';
+
+        const options = [...native.options];
+
+        const root = document.createElement('div');
+        root.className = 'select select-m select-control is-filled';
+
+        const field = document.createElement('div');
+        field.className = 'select-field';
+        field.setAttribute('role', 'combobox');
+        field.setAttribute('aria-haspopup', 'listbox');
+        field.setAttribute('aria-expanded', 'false');
+        field.tabIndex = native.disabled ? -1 : 0;
+        field.innerHTML = '<span class="select-value"></span>' + CHEVRONS;
+
+        const menu = document.createElement('ul');
+        menu.className = 'select-menu';
+        menu.setAttribute('role', 'listbox');
+
+        const items = options.map((opt, i) => {
+            const li = document.createElement('li');
+            li.className = 'select-option';
+            li.setAttribute('role', 'option');
+            li.textContent = opt.textContent.trim();
+            li.addEventListener('click', () => choose(i));
+            menu.append(li);
+            return li;
+        });
+
+        let activeIndex = native.selectedIndex;
+
+        function render() {
+            const sel = native.selectedIndex;
+            field.querySelector('.select-value').textContent = options[sel]?.textContent.trim() || '';
+            items.forEach((li, i) => {
+                li.classList.toggle('is-selected', i === sel);
+                li.setAttribute('aria-selected', i === sel);
+            });
+        }
+
+        function highlight(i) {
+            activeIndex = (i + items.length) % items.length;
+            items.forEach((li, k) => li.classList.toggle('is-active-option', k === activeIndex));
+            items[activeIndex].scrollIntoView?.({ block: 'nearest' });
+        }
+
+        function open() {
+            if (native.disabled) return;
+            closeAll(api);
+            root.classList.add('is-expanded');
+            field.setAttribute('aria-expanded', 'true');
+            openMenus.add(api);
+            highlight(native.selectedIndex);
+        }
+
+        function close() {
+            root.classList.remove('is-expanded');
+            field.setAttribute('aria-expanded', 'false');
+            items.forEach(li => li.classList.remove('is-active-option'));
+            openMenus.delete(api);
+        }
+
+        function choose(i) {
+            if (native.selectedIndex !== i) {
+                native.selectedIndex = i;
+                // старый код слушает именно нативный select
+                native.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+            render();
+            close();
+            field.focus();
+        }
+
+        const api = { root, close };
+
+        field.addEventListener('click', () => (root.classList.contains('is-expanded') ? close() : open()));
+
+        field.addEventListener('keydown', e => {
+            const isOpen = root.classList.contains('is-expanded');
+            switch (e.key) {
+                case 'Enter':
+                case ' ':
+                    e.preventDefault();
+                    isOpen ? choose(activeIndex) : open();
+                    break;
+                case 'ArrowDown':
+                    e.preventDefault();
+                    isOpen ? highlight(activeIndex + 1) : open();
+                    break;
+                case 'ArrowUp':
+                    e.preventDefault();
+                    isOpen ? highlight(activeIndex - 1) : open();
+                    break;
+                case 'Escape':
+                    if (isOpen) { e.preventDefault(); close(); }
+                    break;
+                case 'Tab':
+                    close();
+                    break;
+            }
+        });
+
+        // Клик по подписи фокусирует наш список
+        if (native.id) {
+            document.querySelector(`label[for="${native.id}"]`)?.addEventListener('click', e => {
+                e.preventDefault();
+                field.focus();
+            });
+        }
+
+        // Если значение поменяли программно и вызвали change — обновляем отображение
+        native.addEventListener('change', render);
+
+        native.classList.add('native-select-hidden');
+        native.tabIndex = -1;
+        native.setAttribute('aria-hidden', 'true');
+
+        root.append(field, menu);
+        native.insertAdjacentElement('afterend', root);
+        render();
+    }
+
+    function start() {
+        document.querySelectorAll('.controls select').forEach(enhance);
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
     else start();
 })();
